@@ -5,44 +5,47 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Arc: building a scalable, AI-ready design system at Upstox. One unified system for app, web, and marketing, with layered variables, machine-readable tokens, and a relink-don't-rebuild architecture."
+      content="How we built Arc, the AI-ready design system at Upstox: one system for app, web and marketing, with layered variables, tokens machines can read, and a relink-don't-rebuild setup."
     />
     <meta name="theme-color" content="#050505" />
     <title>Arc Design System · Upstox | Siddharth</title>
     <link
       rel="icon"
       type="image/svg+xml"
-      href="./assets/favicons/fav-light.svg"
+      href="/assets/favicons/fav-light.svg"
       media="(prefers-color-scheme: light)"
     />
     <link
       rel="icon"
       type="image/svg+xml"
-      href="./assets/favicons/fav-dark.svg"
+      href="/assets/favicons/fav-dark.svg"
       media="(prefers-color-scheme: dark)"
     />
-    <link rel="icon" type="image/svg+xml" href="./assets/favicons/fav-dark.svg" />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicons/fav-dark.svg" />
     <script>
-      (function () {
-        try {
-          var stored = localStorage.getItem("theme");
-          var theme =
-            stored === "light" || stored === "dark"
-              ? stored
-              : window.matchMedia("(prefers-color-scheme: light)").matches
-                ? "light"
-                : "dark";
-          document.documentElement.setAttribute("data-theme", theme);
-        } catch (e) {
-          document.documentElement.setAttribute("data-theme", "dark");
-        }
-      })();
-      /* Decide the loader's fate before first paint, so a repeat visit
-         never flashes the panel. is-loading also gates the page's
+      /* Decide the loader's fate before first paint: it plays on every
+         fresh load and refresh, and is skipped only when arriving through
+         one of our own links (the page transition covers that) or under
+         reduced motion. is-loading also gates the page's
          reveal animations so they do not play behind it. */
+      /* js: the reveal styles may hide content before the module runs.
+         Watchdog: if the scripts never start (network error, very old
+         browser), show the plain page after 8s instead of hidden sections. */
+      document.documentElement.classList.add("js");
+      setTimeout(function () {
+        if (!window.__sidBooted) document.documentElement.classList.remove("js", "pt-enter");
+      }, 8000);
       (function () {
         try {
-          var seen = sessionStorage.getItem("sid:loaded") === "1";
+          /* Arriving through one of our own links: cover the page from the
+             first frame; the page transition lifts this sheet away. */
+          var viaLink = sessionStorage.getItem("sid:pt") === "1";
+          if (viaLink) {
+            sessionStorage.removeItem("sid:pt");
+            if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+              document.documentElement.classList.add("pt-enter");
+          }
+          var seen = viaLink;
           var still = window.matchMedia("(prefers-reduced-motion: reduce)")
             .matches;
           document.documentElement.classList.add(
@@ -57,26 +60,24 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="preload"
-      href="./assets/fonts/tiempos/TiemposHeadline-Bold.otf"
-      as="font"
-      type="font/otf"
-      crossorigin
-    />
-    <link
-      rel="preload"
       as="style"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700&display=swap"
       onload="this.onload=null;this.rel='stylesheet'"
     />
     <noscript>
       <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700&display=swap"
         rel="stylesheet"
       />
     </noscript>
-    <link rel="stylesheet" href="styles.css?v=123" />
-    <link rel="stylesheet" href="case-study.css?v=26" />
-    <script defer src="script.js?v=42"></script>
+    <!-- Paint dark from the very first frame (before any stylesheet) -->
+    <style>html{background:#050505;color-scheme:dark}</style>
+    <link rel="stylesheet" href="/src/styles/site.css" />
+    <link rel="stylesheet" href="/src/styles/case-study.css" />
+    <link rel="stylesheet" href="/src/styles/cursor.css" />
+    <link rel="stylesheet" href="/src/styles/case-particles.css" />
+    <link rel="stylesheet" href="/src/styles/containers.css" />
+    <script type="module" src="/src/case.js"></script>
     <!-- Microsoft Clarity -->
     <script type="text/javascript">
       (function(c,l,a,r,i,t,y){
@@ -87,55 +88,50 @@
     </script>
     <noscript><style>.site-loader{display:none !important}</style></noscript>
   </head>
-  <body>
+  <body class="cs-theme-arc">
     <a class="skip-link" href="#top">Skip to content</a>
     <div class="site-loader" data-loader aria-hidden="true">
-      <div class="site-loader__mark">
-        <img class="site-loader__logo" src="./assets/Sid-logo.svg" alt="" />
-      </div>
       <p class="site-loader__count">
         <span data-loader-num>0</span><span class="site-loader__pct">%</span>
       </p>
     </div>
-    <canvas id="code-rain" aria-hidden="true"></canvas>
+    <canvas class="webgl" aria-hidden="true"></canvas>
     <div class="site-shell">
 
       <!-- ===== Header ===== -->
       <header class="site-header">
         <nav class="floating-nav glass-panel" aria-label="Primary navigation">
           <a class="nav-logo" href="/" aria-label="Siddharth home">
-            <img class="logo-mark" src="./assets/Sid-logo.svg" alt="Siddharth logo" />
+            <img class="logo-mark" src="/assets/Sid-logo.svg" alt="Siddharth logo" width="53" height="44" />
           </a>
           <div class="nav-links">
-            <a href="/work"><span data-text="Work">Work</span></a>
-            <a href="/highlights"><span data-text="Highlights">Highlights</span></a>
-            <a href="/about"><span data-text="About">About</span></a>
-            <a href="https://drive.google.com/file/d/1tf4_a-trdSXjQFLbAFXDJW-W_ELM4SUa/view?usp=drive_link" target="_blank" rel="noopener"><span data-text="Resume">Resume</span></a>
+            <a data-slot="nav-link" href="/work"><span data-text="Work">Work</span></a>
+            <a data-slot="nav-link" href="/highlights"><span data-text="Highlights">Highlights</span></a>
+            <a data-slot="nav-link" href="/about"><span data-text="About">About</span></a>
+            <a data-slot="nav-link" href="https://drive.google.com/file/d/1tf4_a-trdSXjQFLbAFXDJW-W_ELM4SUa/view?usp=drive_link" target="_blank" rel="noopener noreferrer"><span data-text="Resume">Resume</span></a>
           </div>
           <div class="nav-actions">
-            <button class="theme-toggle" type="button" aria-label="Switch to light theme">
-              <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5" />
-                <path
-                  d="M12 2.5V5M12 19v2.5M21.5 12H19M5 12H2.5M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8M18.7 18.7l-1.8-1.8M7.1 7.1L5.3 5.3"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                />
-              </svg>
-              <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path
-                  d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linejoin="round"
-                />
+            <button class="sound-toggle" type="button" data-sound-toggle data-sound="swoosh" aria-label="Turn sound off" aria-pressed="false">
+              <svg data-muted="false" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <mask id="sound-mask">
+                  <rect width="24" height="24" fill="white" />
+                  <path class="sound-slash" d="M2 2 22 22" pathLength="1" stroke="black" stroke-width="4" />
+                </mask>
+                <g mask="url(#sound-mask)">
+                  <path class="sound-speaker" d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" />
+                  <path class="sound-wave sound-wave-inner" d="M16 9a5 5 0 0 1 0 6" />
+                  <path class="sound-wave sound-wave-outer" d="M19.364 18.364a9 9 0 0 0 0-12.728" />
+                </g>
+                <path class="sound-slash" d="M2 2 22 22" pathLength="1" />
               </svg>
             </button>
-            <a class="button button-primary nav-cta magnetic" href="/contact">Get in touch</a>
+            <!-- Copy the email from any page, same chip as the home nav
+                 (site.css); hidden at 820px and below (the drawer has its own). -->
+            <a class="button button-primary nav-cta magnetic" data-slot="button" href="/contact">Get in touch</a>
           <button
             class="nav-toggle"
             type="button"
+            data-slot="drawer-trigger"
             aria-expanded="false"
             aria-controls="mobile-drawer"
             aria-label="Open navigation menu"
@@ -154,10 +150,26 @@
         </nav>
         <div class="mobile-drawer-shell" id="mobile-drawer">
           <div class="mobile-drawer glass-panel">
-            <a class="mobile-drawer-link" href="/work">Work</a>
-            <a class="mobile-drawer-link" href="/highlights">Highlights</a>
-            <a class="mobile-drawer-link" href="/about">About</a>
-            <a class="mobile-drawer-link" href="https://drive.google.com/file/d/1tf4_a-trdSXjQFLbAFXDJW-W_ELM4SUa/view?usp=drive_link" target="_blank" rel="noopener">Resume</a>
+            <a class="mobile-drawer-link" data-slot="drawer-link" href="/work">Work</a>
+            <a class="mobile-drawer-link" data-slot="drawer-link" href="/highlights">Highlights</a>
+            <a class="mobile-drawer-link" data-slot="drawer-link" href="/about">About</a>
+            <a class="mobile-drawer-link" data-slot="drawer-link" href="https://drive.google.com/file/d/1tf4_a-trdSXjQFLbAFXDJW-W_ELM4SUa/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Resume</a>
+            <button class="mobile-drawer-copy copy-button" data-sound="copy" type="button" data-copy="siddharthsingawne@gmail.com" aria-label="Copy email to clipboard">
+              <span class="mobile-drawer-copy-text">
+                <span class="copy-text" data-idle="Copy email" data-done="Email copied">Copy email</span>
+                <span class="mobile-drawer-copy-address">siddharthsingawne@gmail.com</span>
+              </span>
+              <span class="mobile-drawer-copy-icon" aria-hidden="true">
+                <svg class="copy-icon copy-icon-default" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666" />
+                  <path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1" />
+                </svg>
+                <svg class="copy-icon copy-icon-check" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12l5 5l10 -10" />
+                </svg>
+              </span>
+              <span class="sr-only copy-live" aria-live="polite"></span>
+            </button>
             <a class="button button-primary mobile-drawer-cta" href="/contact">Get in touch</a>
           </div>
         </div>
@@ -184,11 +196,16 @@
           <div class="cs-doc__body">
 
             <!-- ===== Cover ===== -->
+            <a class="cs-back-link cs-work-link" href="/work">
+              <span aria-hidden="true">&larr;</span>
+              <span>Work</span>
+            </a>
             <header class="cs-hero cs-doc-hero" data-reveal>
-              <h2 class="cs-hero__title">Arc Design System</h2>
-              <p class="cs-hero__intro">Building a scalable design system at Upstox: one unified, AI-ready system for app, web, and marketing.</p>
+              <h1 class="cs-hero__title">Arc Design System</h1>
+              <p class="cs-hero__intro">One AI-ready design system for Upstox&apos;s app, web and marketing, built to scale.</p>
               <div class="cs-hero__image cs-hero__image--media">
-                <img class="cs-hero__media" src="./assets/covers/DS.webp?v=2" alt="Arc Design System preview" decoding="async" onerror="this.style.display='none'" />
+                <img class="cs-hero__media" src="/assets/covers/DS.webp?v=2" width="1169" height="730" alt="Arc Design System preview" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false" />
+                <p class="cs-hero__fallback" hidden>Arc Design System preview (image unavailable)</p>
               </div>
               <div class="cs-meta cs-meta--row">
                 <div class="cs-meta__item">
@@ -207,13 +224,25 @@
                   <div class="cs-meta__label">Skills</div>
                   <div class="cs-meta__value">Design Systems, Tokens &amp; Components, Governance</div>
                 </div>
+                <div class="cs-meta__item cs-meta__item--outcome">
+                  <div class="cs-meta__label">Outcome</div>
+                  <div class="cs-meta__value">55% shorter developer build time</div>
+                </div>
               </div>
+              <dl class="cs-tldr">
+                <dt class="cs-tldr__key">Problem</dt>
+                <dd class="cs-tldr__val">Mobile, web and marketing had drifted into their own visual languages: two design systems, none for marketing, and 15 to 20 designers with no shared source of truth.</dd>
+                <dt class="cs-tldr__key">My role</dt>
+                <dd class="cs-tldr__val">Design System Designer in a team of three, over 4 months. Together we built layered L0&ndash;L2 variables, layered components, and kebab-case tokens that AI tools can read.</dd>
+                <dt class="cs-tldr__key">Outcome</dt>
+                <dd class="cs-tldr__val"><strong>55%</strong> shorter average developer build time after the L0&ndash;L2 variables shipped, and <strong>25+</strong> designers using the component library daily.</dd>
+              </dl>
             </header>
 
             <!-- ===== Context ===== -->
             <section class="cs-section" id="context" data-reveal>
               <span class="cs-eyebrow">Context</span>
-              <h3 class="cs-section-title">Multi-platform. Multi-product. Growing teams.</h3>
+              <h2 class="cs-section-title">Products and platforms multiplied. So did we.</h2>
               <div class="cs-card-grid" data-stagger>
                 <div class="cs-card">
                   <div class="cs-card__tag">Three surfaces</div>
@@ -225,7 +254,7 @@
                 </div>
                 <div class="cs-card">
                   <div class="cs-card__tag">15 to 20 designers</div>
-                  <p class="cs-card__text">Design output scaled fast. The shared source of truth did not scale with it.</p>
+                  <p class="cs-card__text">Design output grew fast. The shared source of truth didn&apos;t keep up.</p>
                 </div>
               </div>
             </section>
@@ -233,19 +262,19 @@
             <!-- ===== The Breaking Point ===== -->
             <section class="cs-section" id="breaking-point" data-reveal>
               <span class="cs-eyebrow">The Breaking Point</span>
-              <h3 class="cs-section-title">By early 2025, the design ecosystem reached a breaking point.</h3>
+              <h2 class="cs-section-title">By early 2025, things had started to break.</h2>
               <div class="cs-card-grid" data-stagger>
                 <div class="cs-card">
                   <div class="cs-card__tag">Inconsistency</div>
-                  <p class="cs-card__text">The same UI element existed in several forms at once, and no two surfaces agreed.</p>
+                  <p class="cs-card__text">The same UI element came in several versions, and no two surfaces agreed.</p>
                 </div>
                 <div class="cs-card">
                   <div class="cs-card__tag">Rework</div>
-                  <p class="cs-card__text">Components were overridden instead of reused, so every screen started over.</p>
+                  <p class="cs-card__text">Components got overridden, not reused, so every screen started from scratch.</p>
                 </div>
                 <div class="cs-card">
                   <div class="cs-card__tag">Developer pain</div>
-                  <p class="cs-card__text">The same components were rebuilt again and again, from raw values, not tokens.</p>
+                  <p class="cs-card__text">Developers kept rebuilding the same components from raw values instead of tokens.</p>
                 </div>
               </div>
             </section>
@@ -253,7 +282,7 @@
             <!-- ===== Core Problems ===== -->
             <section class="cs-section" id="problems" data-reveal>
               <span class="cs-eyebrow">Core Problems</span>
-              <h3 class="cs-section-title">Five problems.</h3>
+              <h2 class="cs-section-title">Five problems.</h2>
               <div class="cs-card-grid" data-stagger>
                 <div class="cs-card">
                   <div class="cs-card__tag">01</div>
@@ -263,7 +292,7 @@
                 <div class="cs-card">
                   <div class="cs-card__tag">02</div>
                   <div class="cs-card__title">No scalability</div>
-                  <p class="cs-card__text">Components overloaded with variants, and nothing built for future brands.</p>
+                  <p class="cs-card__text">Components overloaded with variants. Nothing ready for future brands.</p>
                 </div>
                 <div class="cs-card">
                   <div class="cs-card__tag">03</div>
@@ -273,12 +302,12 @@
                 <div class="cs-card">
                   <div class="cs-card__tag">04</div>
                   <div class="cs-card__title">Override culture</div>
-                  <p class="cs-card__text">Complex components were overridden instead of reused, so the system drifted.</p>
+                  <p class="cs-card__text">Teams overrode complex components instead of reusing them, and the system drifted.</p>
                 </div>
                 <div class="cs-card">
                   <div class="cs-card__tag">05</div>
                   <div class="cs-card__title">No governance</div>
-                  <p class="cs-card__text">No quality bar for new components, no ownership, no education.</p>
+                  <p class="cs-card__text">No quality bar for new components, no owners, and no one teaching the system.</p>
                 </div>
               </div>
             </section>
@@ -286,8 +315,8 @@
             <!-- ===== Constraints ===== -->
             <section class="cs-section" id="constraints" data-reveal>
               <span class="cs-eyebrow">Constraints</span>
-              <h3 class="cs-section-title">Built under real pressure.</h3>
-              <p class="cs-section-subtitle">We had to prove value fast, or risk losing momentum entirely.</p>
+              <h2 class="cs-section-title">We built it under pressure.</h2>
+              <p class="cs-section-subtitle">We had to show value fast or lose momentum.</p>
               <div class="cs-card-grid" data-stagger>
                 <div class="cs-card">
                   <div class="cs-card__tag">Time</div>
@@ -295,7 +324,7 @@
                 </div>
                 <div class="cs-card">
                   <div class="cs-card__tag">Stakeholder buy-in</div>
-                  <p class="cs-card__text">It generated no revenue, so every hour of it needed justification.</p>
+                  <p class="cs-card__text">It made no revenue, so we had to justify every hour spent on it.</p>
                 </div>
                 <div class="cs-card">
                   <div class="cs-card__tag">Tool limitations</div>
@@ -303,7 +332,7 @@
                 </div>
                 <div class="cs-card">
                   <div class="cs-card__tag">Technical</div>
-                  <p class="cs-card__text">Heavy reliance on Lottie made motion expensive at runtime.</p>
+                  <p class="cs-card__text">We leaned hard on Lottie, which made motion expensive at runtime.</p>
                 </div>
               </div>
             </section>
@@ -311,12 +340,12 @@
             <!-- ===== The Journey ===== -->
             <section class="cs-section" id="journey" data-reveal>
               <span class="cs-eyebrow">The Journey</span>
-              <h3 class="cs-section-title">Audit. Brainstorm. Failures. Learnings.</h3>
+              <h2 class="cs-section-title">How we got there, mistakes included.</h2>
               <div class="cs-card-grid" data-stagger>
                 <div class="cs-card">
                   <div class="cs-card__tag">01</div>
                   <div class="cs-card__title">Audit</div>
-                  <p class="cs-card__text">Every screen screenshotted, every component dumped, all motion reviewed.</p>
+                  <p class="cs-card__text">We screenshotted every screen, pulled every component and reviewed all the motion.</p>
                 </div>
                 <div class="cs-card">
                   <div class="cs-card__tag">02</div>
@@ -343,7 +372,7 @@
             <!-- ===== The System ===== -->
             <section class="cs-section" id="system" data-reveal>
               <span class="cs-eyebrow">The System</span>
-              <h3 class="cs-section-title">Layered variables. Layered components.</h3>
+              <h2 class="cs-section-title">Layered variables. Layered components.</h2>
 
               <h3 class="cs-eyebrow">Variables</h3>
               <div class="cs-card-grid" data-stagger>
@@ -376,26 +405,26 @@
                 </div>
                 <div class="cs-card">
                   <div class="cs-card__title">Compositions</div>
-                  <p class="cs-card__text">Full components built from the two layers above, then code connected by developers and checked in VQA (visual QA) before they ship.</p>
+                  <p class="cs-card__text">Full components built from the two layers above. Developers code-connect them, and they&apos;re checked in VQA (visual QA) before they ship.</p>
                 </div>
               </div>
 
-              <p class="cs-section-subtitle" style="margin-top: var(--space-2xl); margin-bottom: 0;">One structure unified app and web, enabled viewport scaling, and made global updates instant.</p>
+              <p class="cs-section-subtitle" style="margin-top: var(--space-2xl); margin-bottom: 0;">One structure now covers app and web. It scales across viewports, and global updates land instantly.</p>
             </section>
 
             <!-- ===== Motion & AI ===== -->
             <section class="cs-section" id="motion-ai" data-reveal>
               <span class="cs-eyebrow">Motion &amp; AI</span>
-              <h3 class="cs-section-title">Tokens a machine can read.</h3>
-              <p class="cs-section-subtitle">Standardizing every variable to kebab-case (<code>lowercase-words-separated-by-dashes</code>) was the single decision that unlocked reliable AI parsing.</p>
+              <h2 class="cs-section-title">Tokens a machine can read.</h2>
+              <p class="cs-section-subtitle">Moving every variable to kebab-case (<code>lowercase-words-separated-by-dashes</code>) is what finally let AI tools parse them reliably.</p>
               <div class="cs-card-grid" data-stagger>
                 <div class="cs-card">
                   <div class="cs-card__tag">Motion tokens</div>
-                  <p class="cs-card__text">Easing, opacity, scale, and timing, standardized and annotated so MCP can read them. The motion designer stopped recreating interactions.</p>
+                  <p class="cs-card__text">Easing, opacity, scale, and timing, standardized and annotated so MCP can read them. Our motion designer no longer rebuilds interactions from scratch.</p>
                 </div>
                 <div class="cs-card">
                   <div class="cs-card__tag">AI in the workflow</div>
-                  <p class="cs-card__text">MCP lets developers pull design context straight into code. It also lets designers connect Claude to test new variable structures and generate AI-ready components. Prototyping happens directly in Figma Make.</p>
+                  <p class="cs-card__text">Developers use MCP to pull design context straight into code. Designers use it to connect Claude, test new variable structures and generate AI-ready components. Prototyping happens right in Figma Make.</p>
                 </div>
               </div>
             </section>
@@ -403,12 +432,12 @@
             <!-- ===== Scalability ===== -->
             <section class="cs-section" id="scalability" data-reveal>
               <span class="cs-eyebrow">Scalability</span>
-              <h3 class="cs-section-title">Relink, don&apos;t rebuild.</h3>
-              <p class="cs-section-subtitle">New brands, new themes, and new platforms are additions to the system, not rewrites of it.</p>
+              <h2 class="cs-section-title">Relink, don&apos;t rebuild.</h2>
+              <p class="cs-section-subtitle">A new brand, theme or platform gets added to the system. Nothing gets rewritten.</p>
               <div class="cs-card-grid" data-stagger>
                 <div class="cs-card">
                   <div class="cs-card__tag">Variables</div>
-                  <p class="cs-card__text">A funnel structure. A new surface is added by relinking collections.</p>
+                  <p class="cs-card__text">Variables funnel down, so adding a surface just means relinking collections.</p>
                 </div>
                 <div class="cs-card">
                   <div class="cs-card__tag">Components</div>
@@ -424,12 +453,12 @@
             <!-- ===== Impact ===== -->
             <section class="cs-section" id="impact" data-reveal>
               <span class="cs-eyebrow">Impact</span>
-              <h3 class="cs-section-title">Time saved. Trust built.</h3>
-              <p class="cs-section-subtitle">The goal was to shorten the path from product conception to release.</p>
+              <h2 class="cs-section-title">Time saved. Trust built.</h2>
+              <p class="cs-section-subtitle">The goal: get from product idea to release faster.</p>
               <div class="cs-metrics" data-stagger>
                 <div class="cs-metric-card">
                   <div class="cs-metric-card__number">55%</div>
-                  <div class="cs-metric-card__label">Average developer build time reduced, after the layered L0-L2 variable structure shipped</div>
+                  <div class="cs-metric-card__label">Shorter average developer build time, once the layered L0-L2 variables shipped</div>
                 </div>
                 <div class="cs-metric-card">
                   <div class="cs-metric-card__number">25+</div>
@@ -438,14 +467,14 @@
               </div>
               <div class="cs-constraints" style="margin-top: var(--space-xl)">
                 <span class="cs-constraints__key">What changed</span>
-                <p>PMs prototype directly in Figma Make. Developers generate code through MCP and Code Connect. Overrides, rework, and manual QA all dropped, and developers stopped rebuilding what already existed.</p>
+                <p>PMs now prototype in Figma Make. Developers generate code through MCP and Code Connect. There are fewer overrides, less rework and less manual QA, and nobody rebuilds what already exists.</p>
               </div>
             </section>
 
             <!-- ===== Learnings ===== -->
             <section class="cs-section" id="learnings" data-reveal>
               <span class="cs-eyebrow">Learnings</span>
-              <h3 class="cs-section-title">What worked, what didn&apos;t.</h3>
+              <h2 class="cs-section-title">What worked, what didn&apos;t.</h2>
 
               <h3 class="cs-eyebrow">What worked</h3>
               <div class="cs-content cs-prose">
@@ -477,31 +506,43 @@
         </div>
 
         <!-- ===== Project Nav ===== -->
-        <div class="cs-project-nav cs-container" data-reveal>
-          <a class="cs-back-link" href="/homepage">
-            <span aria-hidden="true">&larr;</span>
-            <span>Previous project: Homepage Reimagined</span>
+        <!-- The four case studies loop: Account Opening leads back to Options. -->
+        <nav class="cs-project-nav cs-container" aria-label="More case studies" data-reveal>
+          <a class="cs-next-card cs-next-card--prev" href="/homepage">
+            <span class="cs-next-card__thumb">
+              <img src="/assets/covers/Home%20page.webp?v=2" srcset="/assets/covers/Home%20page-800.webp 800w, /assets/covers/Home%20page.webp?v=2 1800w" sizes="(min-width: 1520px) 152px, (min-width: 960px) 10vw, 96px" alt="" width="1800" height="1124" loading="lazy" decoding="async" />
+            </span>
+            <span class="cs-next-card__text">
+              <span class="cs-next-card__dir"><span aria-hidden="true">&larr;</span> Previous project</span>
+              <span class="cs-next-card__title">Homepage Reimagined</span>
+            </span>
           </a>
-          <a class="cs-back-link" href="/accountopening">
-            <span>Next project: Simplifying Account Opening</span>
-            <span aria-hidden="true">&rarr;</span>
+          <a class="cs-next-card cs-next-card--next" href="/accountopening">
+            <span class="cs-next-card__thumb">
+              <img src="/assets/covers/Account%20opening.webp?v=2" srcset="/assets/covers/Account%20opening-800.webp 800w, /assets/covers/Account%20opening.webp?v=2 1800w" sizes="(min-width: 1520px) 152px, (min-width: 960px) 10vw, 96px" alt="" width="1800" height="1124" loading="lazy" decoding="async" />
+            </span>
+            <span class="cs-next-card__text">
+              <span class="cs-next-card__dir">Next project <span aria-hidden="true">&rarr;</span></span>
+              <span class="cs-next-card__title">Simplifying Account Opening</span>
+            </span>
           </a>
-        </div>
+        </nav>
 
         <!-- ===== Closing ===== -->
         <section class="section closing-section cs-closing" id="contact" data-reveal>
           <div class="closing-panel glass-panel">
             <h2>Let&rsquo;s have a word?</h2>
             <p>
-              I take on freelance work and full-time roles. Fintech, healthtech,
-              and messy product problems especially welcome.
+              I&rsquo;m open to freelance work, full-time roles, or just a good
+              product problem. Got one worth solving? I&rsquo;d love to hear
+              about it.
             </p>
             <div class="closing-actions">
-              <a class="button button-primary magnetic" href="mailto:siddharthsingawne@gmail.com">
-                siddharthsingawne@gmail.com
+              <a class="button button-primary magnetic" data-slot="button" href="mailto:siddharthsingawne@gmail.com">
+                siddharthsingawne<wbr>@gmail.com
               </a>
               <button
-                class="button button-icon copy-button"
+                class="button button-icon copy-button" data-sound="copy"
                 type="button"
                 data-copy="siddharthsingawne@gmail.com"
                 aria-label="Copy email to clipboard"
@@ -604,7 +645,7 @@
             <span class="footer-arrow" aria-hidden="true"></span>
           </a>
         </div>
-        <p class="footer-note">Designed + Vibe Coded by Siddharth</p>
+        <p class="footer-note">This site uses Microsoft Clarity for anonymous usage analytics.</p>
       </footer>
     </div>
 
@@ -617,26 +658,58 @@
         links.forEach(function (l) { map[l.getAttribute("href").slice(1)] = l; });
         var visible = {};
         var order = Object.keys(map);
+        /* The deepest section in the band wins (a section scrolled to
+           lands at the band's top edge while the previous one still
+           shows). An empty band (a gap between sections, the footer, or a
+           jump that skipped past them) falls back to the last section
+           whose top has passed the band; above the first section (on the
+           cover) nothing is current, so the highlight clears instead of
+           going stale. */
+        var current;
+        function update() {
+          var active = null;
+          for (var i = order.length - 1; i >= 0; i--) {
+            if (visible[order[i]]) { active = order[i]; break; }
+          }
+          for (var j = order.length - 1; !active && j >= 0; j--) {
+            var sec = document.getElementById(order[j]);
+            if (sec && sec.getBoundingClientRect().top <= 110) active = order[j];
+          }
+          if (active === current) return;
+          current = active;
+          links.forEach(function (l) {
+            var on = l === map[active];
+            l.classList.toggle("is-active", on);
+            /* Screen readers hear which section is current, not just a colour change. */
+            if (on) l.setAttribute("aria-current", "true");
+            else l.removeAttribute("aria-current");
+          });
+        }
         var obs = new IntersectionObserver(
           function (entries) {
             entries.forEach(function (e) {
-              if (e.isIntersecting) visible[e.target.id] = true;
+              if (e.isIntersecting && e.intersectionRect.height > 0) visible[e.target.id] = true;
               else delete visible[e.target.id];
             });
-            var active = null;
-            for (var i = 0; i < order.length; i++) {
-              if (visible[order[i]]) { active = order[i]; break; }
-            }
-            links.forEach(function (l) { l.classList.remove("is-active"); });
-            if (active && map[active]) map[active].classList.add("is-active");
+            update();
           },
-          { rootMargin: "-100px 0px -55% 0px", threshold: 0 }
+          { rootMargin: "-110px 0px -55% 0px", threshold: 0 }
         );
         order.forEach(function (id) {
           var el = document.getElementById(id);
           if (el) obs.observe(el);
         });
+        /* The observer only fires when a section enters or leaves the band,
+           so a jump between two empty-band spots (footer to cover) would
+           skip it. A light, frame-throttled scroll check covers that. */
+        var queued = false;
+        window.addEventListener("scroll", function () {
+          if (queued) return;
+          queued = true;
+          requestAnimationFrame(function () { queued = false; update(); });
+        }, { passive: true });
       })();
     </script>
+    <div class="cursor" aria-hidden="true"></div>
   </body>
 </html>

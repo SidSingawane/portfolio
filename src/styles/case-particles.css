@@ -1,0 +1,67 @@
+/* ─────────────────────────────────────────────────────────────
+   Case-study pages: the few engine rules they need on top of the
+   original site.css + case-study.css (loaded by src/case.js).
+   The engine's base.css is NOT loaded on these pages, so the canvas and
+   scroll-lock rules are copied here.
+   ───────────────────────────────────────────────────────────── */
+
+/* The WebGL canvas sits fixed behind all page content (it replaces the old
+   2D #code-rain canvas, same place in the markup and the same z-index 0).
+   100% width = the page without its scrollbar. 100lvh = the tallest the
+   mobile viewport gets, so the canvas doesn't resize (and the 3D doesn't
+   jump) every time the browser's toolbar slides in or out. The renderer
+   measures this exact box, so the image is never stretched.
+   Stacking: .site-shell comes after it in the markup and is positioned, so
+   the header, content and footer always paint on top; body's black
+   background propagates to the page canvas, so it never covers this one. */
+canvas.webgl {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  z-index: 0;
+  display: block;
+  pointer-events: none;
+}
+
+/* No WebGL: the page works exactly as before, just without particles. */
+html.no-webgl canvas.webgl {
+  display: none;
+}
+
+/* Lenis does the smooth scrolling. The old styles.css asked the browser for
+   its own smooth scrolling on <html>; should that ever come back it would
+   fight Lenis on anchor jumps, so it's switched off while Lenis runs. */
+html.lenis {
+  scroll-behavior: auto;
+}
+
+/* Reserve the scrollbar's space even while scrolling is locked (loading
+   screen), so the layout doesn't shift sideways when it unlocks. */
+html {
+  scrollbar-gutter: stable;
+}
+
+/* While loading, the page can't scroll (SmoothScroll.stop() adds this).
+   `hidden` keeps the reserved scrollbar gutter, so nothing shifts. With
+   Lenis running, SmoothScroll.stop() also gets lenis.css'
+   `.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip }`, whose
+   specificity (0,3,0) beats plain html.scroll-locked (0,1,1) — the middle
+   selector (0,3,1) wins it back. */
+html.scroll-locked,
+html.scroll-locked.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Only the root is locked: if <body> got overflow:hidden too it would become
+   its own scroll box, and the sticky nav (with the mobile drawer inside it)
+   would jump back to the top of the document — so site.css's
+   `body.nav-open { overflow: hidden }` is undone while the root is locked. */
+html.scroll-locked body,
+html.lenis-stopped body {
+  overflow: visible;
+}
+
+/* (the cursor's z-index above the page-transition sheet lives in cursor.css) */

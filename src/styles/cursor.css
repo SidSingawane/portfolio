@@ -1,0 +1,88 @@
+/* ── Custom cursor (mouse/trackpad only — removed on touch) ── */
+html.has-custom-cursor,
+html.has-custom-cursor * {
+  cursor: none !important;
+}
+
+/* One white dot. mix-blend-mode: difference INVERTS whatever is underneath:
+   it shows white over the dark page and dark over white text, and when it
+   grows over a link it turns that area into a negative. (The blend sits on
+   this element itself — on a child it would only blend inside its parent.)
+   Position + size are one transform from Cursor.js (a fixed box scaled
+   to the current size); the faint trailing disc is drawn
+   in the 3D scene (CursorDisc.js). */
+.cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  mix-blend-mode: difference;
+  z-index: 9999; /* above the page-transition sheet (9000) */
+  pointer-events: none;
+  opacity: 0; /* fades in on the first mouse move */
+  transform-origin: 50% 50%; /* scaled from its centre (Cursor.js) */
+  will-change: transform;
+}
+
+/* The circle has to fit a label (data-cursor-label): it centres it and
+   clips it to the circle, so the words are uncovered as it grows instead
+   of spilling out of a small dot. */
+.cursor {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Black inside the white dot: through the dot's difference blend the words
+   show the page itself, cut out of the inverted circle, so they stay
+   legible over dark panels and bright cover images alike. */
+.cursor-label {
+  flex: none;
+  white-space: nowrap;
+  color: #000;
+  font-family: var(--body-font, system-ui, sans-serif);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity 140ms ease-out;
+}
+
+/* In a beat after the circle starts to grow, so the words land on a
+   circle that already fits them; out at once, ahead of the shrink. */
+.cursor.has-label .cursor-label {
+  opacity: 1;
+  transition: opacity 220ms ease-out 70ms;
+}
+
+.cursor.is-still .cursor-label {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-label,
+  .cursor.has-label .cursor-label {
+    transition: none;
+  }
+}
+
+/* The faint disc trailing the dot (CursorDisc.js): above the page and the
+   cards, just under the dot. Position, size and opacity come from JS. */
+.cursor-disc {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: #fff;
+  z-index: 9998;
+  pointer-events: none;
+  will-change: transform;
+}

@@ -1,0 +1,252 @@
+/* ─────────────────────────────────────────────────────────────
+   One fill for every container on every page: pure black at 40%,
+   so the particles and dust read faintly through the panels.
+   Every selector starts with `html` so these rules win over the
+   per-component gradients in site.css and case-study.css whatever
+   order the stylesheets end up in (the production build bundles and
+   reorders them; load order alone isn't enough).
+   ───────────────────────────────────────────────────────────── */
+:root {
+  --container-fill: rgba(0, 0, 0, 0.4);
+}
+
+html .glass-panel,
+html .floating-nav::before,
+html .project-card,
+html .bento-item,
+html .stat-chip,
+html .memory-card,
+html .cs-card,
+html .cs-metric-card,
+html .cs-quote-card,
+html .cs-opportunity-card,
+html .cs-tldr,
+html .cs-next-card {
+  background: var(--container-fill);
+}
+
+/* No shadows anywhere on the site: depth comes from the particles, the
+   borders and the panels' blur. */
+*,
+*::before,
+*::after {
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+/* Every card frosts what's behind it the same, light amount (6px), so the
+   particles still show through as a soft shimmer. (The cards frost
+   harder, as glass: see "Glass cards" at the end of this file. The
+   memory-strip photos keep this.) */
+html .about-copy,
+html .stat-card,
+html .testimonial-card,
+html .closing-panel,
+html .memory-card,
+html .project-card,
+html .bento-item,
+html .cs-card,
+html .cs-metric-card,
+html .cs-quote-card,
+html .cs-opportunity-card,
+html .cs-tldr,
+html .cs-next-card {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+/* The floating nav pill sits over moving content, so it frosts heavily:
+   text scrolling underneath turns to a soft blur instead of colliding
+   with the nav labels. */
+html .site-header.is-scrolled .floating-nav::before,
+html .mobile-drawer {
+  -webkit-backdrop-filter: blur(24px) saturate(1.2);
+  backdrop-filter: blur(24px) saturate(1.2);
+}
+
+/* The nav itself never paints a fill or frost: both sit on its ::before
+   (above), which fades in with opacity (site.css) so the pill's look
+   never animates through background or layout. */
+html .site-header .floating-nav {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* At the top of the page (not yet scrolled) the desktop nav is just the
+   links on the page itself: no fill, no frost, no border — the hero and the
+   particles show straight through. The ::before's opacity is 0 here
+   (site.css); on phones it stays 1, so the pill is filled at the top too. */
+@media (min-width: 821px) {
+  html .site-header:not(.is-scrolled) .floating-nav {
+    border-color: transparent;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Typed custom properties for the values JS writes every frame
+   (cardGlow.js, navRim.js, depthGauge.js).
+
+   inherits: false is the point. An unregistered custom property is
+   inherited, so changing it on a card restyles every element inside
+   the card on every pointer move. Not inherited, a change stays on the
+   element itself; the ::after that actually paints the arc pulls the
+   value in with an explicit `inherit` below, and only it gets
+   restyled with the card.
+
+   The initial values match the old var() fallbacks (a registered
+   property always has a value, so those fallbacks never apply now),
+   so nothing looks different. Browsers without @property just keep
+   ordinary inherited custom properties, as before.
+   ───────────────────────────────────────────────────────────── */
+@property --glow-on {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --glow-start {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --rim-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 210deg;
+}
+
+@property --rim-on {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --depth {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+/* The pseudo-elements that paint with these values (site.css: the card
+   glow ring and the nav's specular rim) take them from their host. */
+[data-glow]::after {
+  --glow-on: inherit;
+  --glow-start: inherit;
+}
+
+.floating-nav::after {
+  --rim-angle: inherit;
+  --rim-on: inherit;
+}
+
+/* The memory strip's marquee stops while it is off screen
+   (pauseOffscreen.js): its cards frost what is behind them, so every
+   frame of the loop re-blurs the backdrop even when nobody can see it.
+   It picks up from the same spot when it scrolls back in. */
+html .memory-rail.is-offscreen {
+  animation-play-state: paused;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Glass cards (every page): frosted glass lit from above.
+     1. A see-through fill (half the backdrop shows through) under a
+        heavy 24px frost, so whatever passes behind a card — the
+        particle shapes, the stars — turns into soft light, not dots.
+     2. A faint wash of light across the top of the glass. (Part of the
+        fill: the site has no box-shadows, see above.)
+     3. A silver rim over the 1px border: bright along the top edge,
+        fading down the sides. It's the card's ::before (::after is the
+        pointer glow, cardGlow.js) and brightens on hover.
+   The case-study cards have no border (case-study.css flattens them),
+   so their rim runs along the inside edge instead.
+   ───────────────────────────────────────────────────────────── */
+:root {
+  --card-glass-fill:
+    linear-gradient(180deg, rgb(255 255 255 / 0.06) 0%, rgb(255 255 255 / 0.015) 32%, rgb(255 255 255 / 0) 62%),
+    rgb(6 8 14 / 0.5);
+  --card-glass-frost: blur(24px) saturate(1.4);
+  /* full strength (hover); the resting rim is this at 70% opacity */
+  --card-rim: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 0.6) 0%,
+    rgb(255 255 255 / 0.2) 20%,
+    rgb(255 255 255 / 0.07) 55%,
+    rgb(255 255 255 / 0.1) 100%
+  );
+}
+
+html :is(
+    .project-card, .bento-item, .about-copy, .stat-card, .testimonial-card, .closing-panel,
+    .cs-card, .cs-metric-card, .cs-quote-card, .cs-opportunity-card, .cs-tldr, .cs-next-card
+  ) {
+  background: var(--card-glass-fill);
+  border-color: transparent;
+  -webkit-backdrop-filter: var(--card-glass-frost);
+  backdrop-filter: var(--card-glass-frost);
+}
+
+/* The rim needs the card as its containing block. cardGlow.js only marks
+   cards (and so positions them) on mouse/trackpad devices, so position
+   them here too; :where() keeps this at zero specificity, so a card's
+   own position always wins. */
+:where(
+  .project-card, .bento-item, .about-copy, .stat-card, .testimonial-card, .closing-panel,
+  .cs-card, .cs-metric-card, .cs-quote-card, .cs-opportunity-card, .cs-tldr, .cs-next-card
+) {
+  position: relative;
+}
+
+html :is(
+    .project-card, .bento-item, .about-copy, .stat-card, .testimonial-card, .closing-panel,
+    .cs-card, .cs-metric-card, .cs-quote-card, .cs-opportunity-card, .cs-tldr, .cs-next-card
+  )::before {
+  content: "";
+  position: absolute;
+  inset: var(--rim-inset, -1px);
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--card-rim);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0.7;
+  transition: opacity 240ms ease;
+  pointer-events: none;
+}
+
+/* The rim runs along the inside edge where there's no border to sit on:
+   the Highlights tiles clip to their padding box (overflow: hidden) and
+   their media fills the tile, so there it also sits above the media and
+   its scrim (like the glow ring, site.css); the case-study cards are
+   borderless. */
+html #highlights .bento-item,
+html :is(.cs-card, .cs-metric-card, .cs-quote-card, .cs-opportunity-card, .cs-tldr, .cs-next-card) {
+  --rim-inset: 0;
+}
+
+html #highlights .bento-item::before {
+  z-index: 3;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html :is(
+    .project-card, .bento-item, .about-copy, .stat-card, .testimonial-card, .closing-panel,
+    .cs-card, .cs-metric-card, .cs-quote-card, .cs-opportunity-card, .cs-tldr, .cs-next-card
+  ):hover {
+    border-color: transparent;
+  }
+
+  html :is(
+    .project-card, .bento-item, .about-copy, .stat-card, .testimonial-card, .closing-panel,
+    .cs-card, .cs-metric-card, .cs-quote-card, .cs-opportunity-card, .cs-tldr, .cs-next-card
+  ):hover::before {
+    opacity: 1;
+  }
+}

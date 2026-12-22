@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Homepage Reimagined at Upstox: how I rebuilt the home screen so each kind of trader sees the right widgets at the right time."
+    />
+    <meta name="theme-color" content="#050505" />
+    <title>Homepage Reimagined · Upstox | Siddharth</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/assets/favicons/fav-light.svg"
+      media="(prefers-color-scheme: light)"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/assets/favicons/fav-dark.svg"
+      media="(prefers-color-scheme: dark)"
+    />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicons/fav-dark.svg" />
+    <script>
+      /* Decide the loader's fate before first paint: it plays on every
+         fresh load and refresh, and is skipped only when arriving through
+         one of our own links (the page transition covers that) or under
+         reduced motion. is-loading also gates the page's
+         reveal animations so they do not play behind it. */
+      /* js: the reveal styles may hide content before the module runs.
+         Watchdog: if the scripts never start (network error, very old
+         browser), show the plain page after 8s instead of hidden sections. */
+      document.documentElement.classList.add("js");
+      setTimeout(function () {
+        if (!window.__sidBooted) document.documentElement.classList.remove("js", "pt-enter");
+      }, 8000);
+      (function () {
+        try {
+          /* Arriving through one of our own links: cover the page from the
+             first frame; the page transition lifts this sheet away. */
+          var viaLink = sessionStorage.getItem("sid:pt") === "1";
+          if (viaLink) {
+            sessionStorage.removeItem("sid:pt");
+            if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+              document.documentElement.classList.add("pt-enter");
+          }
+          var seen = viaLink;
+          var still = window.matchMedia("(prefers-reduced-motion: reduce)")
+            .matches;
+          document.documentElement.classList.add(
+            seen || still ? "loader-skip" : "is-loading"
+          );
+        } catch (e) {
+          document.documentElement.classList.add("loader-skip");
+        }
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700&display=swap"
+      onload="this.onload=null;this.rel='stylesheet'"
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+    <!-- Paint dark from the very first frame (before any stylesheet) -->
+    <style>html{background:#050505;color-scheme:dark}</style>
+    <link rel="stylesheet" href="/src/styles/site.css" />
+    <link rel="stylesheet" href="/src/styles/case-study.css" />
+    <link rel="stylesheet" href="/src/styles/cursor.css" />
+    <link rel="stylesheet" href="/src/styles/case-particles.css" />
+    <link rel="stylesheet" href="/src/styles/containers.css" />
+    <script type="module" src="/src/case.js"></script>
+    <!-- Microsoft Clarity -->
+    <script type="text/javascript">
+      (function(c,l,a,r,i,t,y){
+          c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+          t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+          y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      })(window, document, "clarity", "script", "ykuixge69c");
+    </script>
+    <noscript><style>.site-loader{display:none !important}</style></noscript>
+  </head>
+  <body class="cs-theme-homepage">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <div class="site-loader" data-loader aria-hidden="true">
+      <p class="site-loader__count">
+        <span data-loader-num>0</span><span class="site-loader__pct">%</span>
+      </p>
+    </div>
+    <canvas class="webgl" aria-hidden="true"></canvas>
+    <div class="site-shell">
+
+      <!-- ===== Header ===== -->
+      <header class="site-header">
+        <nav class="floating-nav glass-panel" aria-label="Primary navigation">
+          <a class="nav-logo" href="/" aria-label="Siddharth home">
+            <img class="logo-mark" src="/assets/Sid-logo.svg" alt="Siddharth logo" width="53" height="44" />
+          </a>
+          <div class="nav-links">
+            <a data-slot="nav-link" href="/work"><span data-text="Work">Work</span></a>
+            <a data-slot="nav-link" href="/highlights"><span data-text="Highlights">Highlights</span></a>
+            <a data-slot="nav-link" href="/about"><span data-text="About">About</span></a>
+            <a data-slot="nav-link" href="https://drive.google.com/file/d/1tf4_a-trdSXjQFLbAFXDJW-W_ELM4SUa/view?usp=drive_link" target="_blank" rel="noopener noreferrer"><span data-text="Resume">Resume</span></a>
+          </div>
+          <div class="nav-actions">
+            <button class="sound-toggle" type="button" data-sound-toggle data-sound="swoosh" aria-label="Turn sound off" aria-pressed="false">
+              <svg data-muted="false" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <mask id="sound-mask">
+                  <rect width="24" height="24" fill="white" />
+                  <path class="sound-slash" d="M2 2 22 22" pathLength="1" stroke="black" stroke-width="4" />
+                </mask>
+                <g mask="url(#sound-mask)">
+                  <path class="sound-speaker" d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" />
+                  <path class="sound-wave sound-wave-inner" d="M16 9a5 5 0 0 1 0 6" />
+                  <path class="sound-wave sound-wave-outer" d="M19.364 18.364a9 9 0 0 0 0-12.728" />
+                </g>
+                <path class="sound-slash" d="M2 2 22 22" pathLength="1" />
+              </svg>
+            </button>
+            <!-- Copy the email from any page, same chip as the home nav
+                 (site.css); hidden at 820px and below (the drawer has its own). -->
+            <a class="button button-primary nav-cta magnetic" data-slot="button" href="/contact">Get in touch</a>
+          <button
+            class="nav-toggle"
+            type="button"
+            data-slot="drawer-trigger"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+            aria-label="Open navigation menu"
+          >
+            <span class="sr-only">Toggle navigation menu</span>
+            <svg class="nav-toggle-icon nav-toggle-icon-menu" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 5L16 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M4 12L20 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M4 19L12 19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <svg class="nav-toggle-icon nav-toggle-icon-close" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M18 6L6.00081 17.9992M17.9992 18L6 6.00085" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          </div>
+        </nav>
+        <div class="mobile-drawer-shell" id="mobile-drawer">
+          <div class="mobile-drawer glass-panel">
+            <a class="mobile-drawer-link" data-slot="drawer-link" href="/work">Work</a>
+            <a class="mobile-drawer-link" data-slot="drawer-link" href="/highlights">Highlights</a>
+            <a class="mobile-drawer-link" data-slot="drawer-link" href="/about">About</a>
+            <a class="mobile-drawer-link" data-slot="drawer-link" href="https://drive.google.com/file/d/1tf4_a-trdSXjQFLbAFXDJW-W_ELM4SUa/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Resume</a>
+            <button class="mobile-drawer-copy copy-button" data-sound="copy" type="button" data-copy="siddharthsingawne@gmail.com" aria-label="Copy email to clipboard">
+              <span class="mobile-drawer-copy-text">
+                <span class="copy-text" data-idle="Copy email" data-done="Email copied">Copy email</span>
+                <span class="mobile-drawer-copy-address">siddharthsingawne@gmail.com</span>
+              </span>
+              <span class="mobile-drawer-copy-icon" aria-hidden="true">
+                <svg class="copy-icon copy-icon-default" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666" />
+                  <path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1" />
+                </svg>
+                <svg class="copy-icon copy-icon-check" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12l5 5l10 -10" />
+                </svg>
+              </span>
+              <span class="sr-only copy-live" aria-live="polite"></span>
+            </button>
+            <a class="button button-primary mobile-drawer-cta" href="/contact">Get in touch</a>
+          </div>
+        </div>
+      </header>
+      <div class="mobile-drawer-backdrop" aria-hidden="true"></div>
+
+      <main id="top" tabindex="-1">
+        <div class="cs-doc">
+
+          <!-- ===== Sticky table of contents ===== -->
+          <nav class="cs-toc" aria-label="Case study sections">
+            <a class="cs-toc__link" href="#overview">Overview</a>
+            <a class="cs-toc__link" href="#problem">Problem</a>
+            <a class="cs-toc__link" href="#opportunity">Opportunity</a>
+            <a class="cs-toc__link" href="#solution">Solution</a>
+            <a class="cs-toc__link" href="#core-flows">Key Changes</a>
+            <a class="cs-toc__link" href="#research">Research</a>
+            <a class="cs-toc__link" href="#exploring">Exploring the Landscape</a>
+            <a class="cs-toc__link" href="#prototyping">Prototyping &amp; Testing</a>
+            <a class="cs-toc__link" href="#decisions">Design Decisions</a>
+            <a class="cs-toc__link" href="#constraints">Constraints</a>
+            <a class="cs-toc__link" href="#impact">Impact</a>
+            <a class="cs-toc__link" href="#reflection">Reflection</a>
+          </nav>
+
+          <div class="cs-doc__body">
+
+            <!-- ===== Cover ===== -->
+            <a class="cs-back-link cs-work-link" href="/work">
+              <span aria-hidden="true">&larr;</span>
+              <span>Work</span>
+            </a>
+            <header class="cs-hero cs-doc-hero" data-reveal>
+              <h1 class="cs-hero__title">Homepage Reimagined</h1>
+              <p class="cs-hero__intro">Eighteen months of feature launches had quietly turned the Upstox home screen into a parking lot. I rebuilt it for three very different traders sharing one crowded screen.</p>
+              <div class="cs-hero__image cs-hero__image--media">
+                <img class="cs-hero__media" src="/assets/covers/Home%20page.webp?v=2" srcset="/assets/covers/Home%20page-800.webp 800w, /assets/covers/Home%20page-1200.webp 1200w, /assets/covers/Home%20page.webp?v=2 1800w" sizes="(max-width: 820px) calc(100vw - 42px), min(70vw, 1002px)" width="1800" height="1124" alt="Homepage Reimagined preview" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false" />
+                <p class="cs-hero__fallback" hidden>Homepage Reimagined preview (image unavailable)</p>
+              </div>
+              <div class="cs-meta cs-meta--row">
+                <div class="cs-meta__item">
+                  <div class="cs-meta__label">Role</div>
+                  <div class="cs-meta__value">Product Designer</div>
+                </div>
+                <div class="cs-meta__item">
+                  <div class="cs-meta__label">Timeline</div>
+                  <div class="cs-meta__value">3 Weeks</div>
+                </div>
+                <div class="cs-meta__item">
+                  <div class="cs-meta__label">Team</div>
+                  <div class="cs-meta__value">Design, PM, Engineering, Research</div>
+                </div>
+                <div class="cs-meta__item">
+                  <div class="cs-meta__label">Skills</div>
+                  <div class="cs-meta__value">Product Design, Interaction, Visual Design</div>
+                </div>
+                <div class="cs-meta__item cs-meta__item--outcome">
+                  <div class="cs-meta__label">Outcome</div>
+                  <div class="cs-meta__value">2.3&times; orders after landing on the homepage</div>
+                </div>
+              </div>
+              <dl class="cs-tldr">
+                <dt class="cs-tldr__key">Problem</dt>
+                <dd class="cs-tldr__val">About eighteen months of launches had piled widgets onto the Upstox home screen. Every widget carried the same weight, so nothing stood out, and the whole screen slowed people down when it should have helped them find things.</dd>
+                <dt class="cs-tldr__key">My role</dt>
+                <dd class="cs-tldr__val">Product Designer over 3 weeks, with PM, engineering and research: compared nine Indian investing apps, sorted every widget on our own screen, then re-ordered the stack.</dd>
+                <dt class="cs-tldr__key">Outcome</dt>
+                <dd class="cs-tldr__val">In a staged Android rollout, measured against the old screen: <strong>2.3&times;</strong> orders placed after landing on the homepage and <strong>3&times;</strong> impressions, with <strong>0</strong> new widgets added.</dd>
+              </dl>
+            </header>
+
+            <!-- ===== Overview ===== -->
+            <section class="cs-section" id="overview" data-reveal>
+              <span class="cs-eyebrow">Overview</span>
+              <h2 class="cs-section-title">Turn a pile of widgets into a system.</h2>
+              <p class="cs-section-subtitle">The Upstox home screen is where every trader starts their day, and where every product team wants their newest widget. Over three weeks I re-ordered the same widgets around what each cohort actually opens the app to do.</p>
+              <div class="cs-card-grid" data-stagger>
+                <div class="cs-card">
+                  <div class="cs-card__title">Audit the pile</div>
+                  <p class="cs-card__text">Compared nine Indian investing apps with our own screen for how easy each homepage was to read and move through.</p>
+                </div>
+                <div class="cs-card">
+                  <div class="cs-card__title">Re-order, don&apos;t add</div>
+                  <p class="cs-card__text">Gave each widget a role, then let the stack re-order around the person opening the app instead of bolting on anything new.</p>
+                </div>
+                <div class="cs-card">
+                  <div class="cs-card__title">Ship on Android</div>
+                  <p class="cs-card__text">Rolled out in stages with zero new widgets, to prove hierarchy alone could move the numbers.</p>
+                </div>
+              </div>
+            </section>
+
+            <!-- ===== Problem ===== -->
+            <section class="cs-section" id="problem" data-reveal>
+              <span class="cs-eyebrow">Problem</span>
+              <h2 class="cs-section-title">Every launch bolted another widget onto the same screen.</h2>
+              <div class="cs-content cs-prose">
+                <p>Over about eighteen months the home screen piled up. Each widget had earned its slot. Put together, they made it slower to find anything. The research kept landing on the same five problems:</p>
+                <ul>
+                  <li>Nobody could find anything. Even long-time users opened a widget just to check what it did.</li>
+                  <li>Widgets looked alike. Momentum Gainers and Trending Options were, at a glance, the same card.</li>
+                  <li>Time-sensitive moments were invisible. No cue when the market moved or a stock broke out.</li>
+                  <li>The whole screen read like a list. No obvious starting point, no sense of what to look at first.</li>
+                  <li>Nothing was grouped by why you&apos;d use it. Discovery sat next to referrals sat next to portfolio summaries.</li>
+                </ul>
+              </div>
+            </section>
+
+            <!-- ===== Opportunity ===== -->
+            <section class="cs-section" id="opportunity" data-reveal>
+              <span class="cs-eyebrow">Opportunity</span>
+              <h2 class="cs-section-title">A crowded screen was about to get much more traffic.</h2>
+              <p class="cs-section-subtitle">Even in the mess, engagement was climbing fast. A broken screen was about to become a much bigger broken screen. If we were going to fix the entry point, it had to be now.</p>
+              <div class="cs-card-grid" data-stagger>
+                <div class="cs-card">
+                  <div class="cs-card__tag">01</div>
+                  <div class="cs-card__title">Rising impressions</div>
+                  <p class="cs-card__text">Impressions were up 3x period-over-period on Android. Far more people were landing on a screen with no hierarchy.</p>
+                </div>
+                <div class="cs-card">
+                  <div class="cs-card__tag">02</div>
+                  <div class="cs-card__title">Doubling clicks</div>
+                  <p class="cs-card__text">Clicks on the homepage had doubled, but nothing guided them. More attention, still no sense of where to look.</p>
+                </div>
+                <div class="cs-card">
+                  <div class="cs-card__tag">03</div>
+                  <div class="cs-card__title">Climbing conversion</div>
+                  <p class="cs-card__text">Order conversion was up 2.3x. Fix the layout now and that gain compounds. Wait, and it quietly caps out.</p>
+                </div>
+              </div>
+            </section>
+
+            <!-- ===== Solution ===== -->
+            <section class="cs-section" id="solution" data-reveal>
+              <span class="cs-eyebrow">Solution</span>
+              <h2 class="cs-section-title">One screen, re-ordered around who&apos;s opening it.</h2>
+              <p class="cs-section-subtitle">Same widgets, now with roles and a real hierarchy, ordered by why each trader opens the app. Anchor first, then what&apos;s worth showing, then everything else on demand.</p>
+              <div class="cs-visual cs-visual--hero cs-shots cs-shots--3"><figure class="cs-phone" aria-labelledby="hp-cap-1"><div class="cs-phone__screen"><span class="cs-phone__media"><img src="/assets/hp/hp-tab-stocks.webp?v=1" width="720" height="1600" alt="Stocks tab of home: shortcuts, then Movers and Shakers with today&apos;s gainers" loading="lazy" decoding="async" /></span></div><figcaption class="cs-phone__cap"><span class="cs-phone__label" id="hp-cap-1">Stocks opens on movers</span></figcaption></figure><figure class="cs-phone cs-phone--video" aria-labelledby="hp-cap-2"><div class="cs-phone__screen"><span class="cs-phone__media"><img src="/assets/hp/hp-tabs-poster.webp?v=1" width="720" height="1600" alt="" loading="lazy" decoding="async" /><video muted loop playsinline preload="none" data-src="/assets/hp/hp-tabs.mp4?v=1" aria-hidden="true"></video></span></div><figcaption class="cs-phone__cap"><button class="cs-phone__toggle" type="button" hidden data-cursor="36" aria-label="Play recording: One home, tab by tab"><span class="cs-phone__icon" aria-hidden="true"></span></button><span class="cs-phone__label" id="hp-cap-2">One home, tab by tab</span></figcaption></figure><figure class="cs-phone" aria-labelledby="hp-cap-3"><div class="cs-phone__screen"><span class="cs-phone__media"><img src="/assets/hp/hp-tab-commod.webp?v=1" width="720" height="1600" alt="Commodities tab of home: contracts expiring soon, then Movers and Shakers" loading="lazy" decoding="async" /></span></div><figcaption class="cs-phone__cap"><span class="cs-phone__label" id="hp-cap-3">Commodities opens on expiries</span></figcaption></figure></div>
+              <div class="cs-flow">
+                <div class="cs-flow__node">
+                  <div class="cs-flow__node-title">Asset Grid</div>
+                  <div class="cs-flow__node-desc">Fast access, sorted to fit you</div>
+                </div>
+                <div class="cs-flow__connector"></div>
+                <div class="cs-flow__node">
+                  <div class="cs-flow__node-title">Holdings</div>
+                  <div class="cs-flow__node-desc">How your portfolio&apos;s doing today</div>
+                </div>
+                <div class="cs-flow__connector"></div>
+                <div class="cs-flow__node">
+                  <div class="cs-flow__node-title">Wallet</div>
+                  <div class="cs-flow__node-desc">Money in, money out</div>
+                </div>
+                <div class="cs-flow__connector"></div>
+                <div class="cs-flow__node">
+                  <div class="cs-flow__node-title">Advisory</div>
+                  <div class="cs-flow__node-desc">Ideas from analysts you can name</div>
+                </div>
+                <div class="cs-flow__connector"></div>
+                <div class="cs-flow__node">
+                  <div class="cs-flow__node-title">Smartlists</div>
+                  <div class="cs-flow__node-desc">Ready-made ideas to browse</div>
+                </div>
+                <div class="cs-flow__connector"></div>
+                <div class="cs-flow__node">
+                  <div class="cs-flow__node-title">Orders &amp; IPO</div>
+                  <div class="cs-flow__node-desc">Pick up where you left off</div>
+                </div>
+                <div class="cs-flow__connector"></div>
+                <div class="cs-flow__node">
+                  <div class="cs-flow__node-title">Offers</div>
+                  <div class="cs-flow__node-desc">Always in the same spot, at the bottom</div>
+                </div>
+              </div>
+            </section>
+
+            <!-- ===== Key Changes ===== -->
+            <section class="cs-section" id="core-flows" data-reveal>
+              <span class="cs-eyebrow">Key Changes</span>
+              <h2 class="cs-section-title">Six moves, no new widgets.</h2>
+              <p class="cs-section-subtitle">Each one changed how the page reads without adding anything to it.</p>
+              <p class="cs-media-note">Screens and recordings are from the UAT build of the Android app; prices, balances and P&amp;L in them are test data.</p>
+
+              <div class="cs-solution-block" data-reveal>
+                <div class="cs-solution-block__label">
+                  <div class="cs-solution-block__number">01</div>
+                  <div class="cs-solution-block__tag">Anchor</div>
+                </div>
+                <div class="cs-solution-block__body">
+                  <h3>Asset Grid as the anchor</h3>
+                  <p>A small grid of quick actions sits right at the top. Its shape never changes, but its contents shift with what you actually use. New launches like IPO and NCD get a small tag on the grid instead of a full banner across the screen.</p>
+                  <div class="cs-solution-block__visual cs-shots cs-shots--1"><figure class="cs-phone" aria-labelledby="hp-cap-4"><div class="cs-phone__screen"><span class="cs-phone__media"><img src="/assets/hp/hp-grid.webp?v=1" width="720" height="1600" alt="Upstox home with the quick-actions grid near the top: EGR, MTF, IPO, Advisory, Global Markets, Chart 360 and Scalper" loading="lazy" decoding="async" /></span></div><figcaption class="cs-phone__cap"><span class="cs-phone__label" id="hp-cap-4">Quick actions, same shape every day</span></figcaption></figure></div>
+                </div>
+              </div>
+
+              <div class="cs-solution-block" data-reveal>
+                <div class="cs-solution-block__label">
+                  <div class="cs-solution-block__number">02</div>
+                  <div class="cs-solution-block__tag">Summary</div>
+                </div>
+                <div class="cs-solution-block__body">
+                  <h3>Holdings as a summary, not a tab</h3>
+                  <p>The homepage version of Holdings is a small card. Today versus lifetime, one number, a link to the full screen. It&apos;s the daily check-in. For the deep audit, the full screen is still there for anyone who wants to sit with it.</p>
+                  <div class="cs-solution-block__visual cs-shots cs-shots--1"><figure class="cs-phone" aria-labelledby="hp-cap-5"><div class="cs-phone__screen"><span class="cs-phone__media"><img src="/assets/hp/hp-portfolio.webp?v=2" width="720" height="1600" alt="Home feed with the IPO card and the Portfolio (Today) summary, figures blurred" loading="lazy" decoding="async" /></span></div><figcaption class="cs-phone__cap"><span class="cs-phone__label" id="hp-cap-5">Today&apos;s P&amp;L at a glance</span></figcaption></figure></div>
+                </div>
+              </div>
+
+              <div class="cs-solution-block" data-reveal>
+                <div class="cs-solution-block__label">
+                  <div class="cs-solution-block__number">03</div>
+                  <div class="cs-solution-block__tag">Trust hero</div>
+                </div>
+                <div class="cs-solution-block__body">
+                  <h3>Advisory looks the way it performs</h3>
+                  <p>Heavier type, a byline from the analyst, and enough space around it that your eye stops there. The card itself didn&apos;t get bigger. It just got the visual weight it had already earned.</p>
+                  <div class="cs-solution-block__visual cs-shots cs-shots--1"><figure class="cs-phone" aria-labelledby="hp-cap-6"><div class="cs-phone__screen"><span class="cs-phone__media"><img src="/assets/hp/hp-advisory.webp?v=1" width="720" height="1600" alt="Advisory card by SEBI experts on home, with entry price, target, stop-loss and a Buy button" loading="lazy" decoding="async" /></span></div><figcaption class="cs-phone__cap"><span class="cs-phone__label" id="hp-cap-6">Weight, byline and space</span></figcaption></figure></div>
+                </div>
+              </div>
+
+              <div class="cs-solution-block" data-reveal>
+                <div class="cs-solution-block__label">
+                  <div class="cs-solution-block__number">04</div>
+                  <div class="cs-solution-block__tag">Pattern</div>
+                </div>
+                <div class="cs-solution-block__body">
+                  <h3>Every list gets its own look</h3>
+                  <p>Vertical, horizontal, and tabbed lists each got their own visual signature. Momentum Gainers and Trending Options stopped reading as the same widget. Different backgrounds, card weight, and icon shape tell them apart before you read the title.</p>
+                  <div class="cs-solution-block__visual cs-shots cs-shots--3"><figure class="cs-phone" aria-labelledby="hp-cap-7"><div class="cs-phone__screen"><span class="cs-phone__media"><img src="/assets/hp/hp-gainers.webp?v=1" width="720" height="1600" alt="Momentum Gainers as horizontal cards, followed by Trending Options as a tabbed list" loading="lazy" decoding="async" /></span></div><figcaption class="cs-phone__cap"><span class="cs-phone__label" id="hp-cap-7">Horizontal cards</span></figcaption></figure><figure class="cs-phone" aria-labelledby="hp-cap-8"><div class="cs-phone__screen"><span class="cs-phone__media"><img src="/assets/hp/hp-list-vertical.webp?v=1" width="720" height="1600" alt="Intraday Screeners and Trending commodities shown as vertical lists" loading="lazy" decoding="async" /></span></div><figcaption class="cs-phone__cap"><span class="cs-phone__label" id="hp-cap-8">Vertical lists</span></figcaption></figure><figure class="cs-phone" aria-labelledby="hp-cap-9"><div class="cs-phone__screen"><span class="cs-phone__media"><img src="/assets/hp/hp-tab-options.webp?v=1" width="720" height="1600" alt="Options tab of home: option chain shortcuts as cards, then Momentum Gainers" loading="lazy" decoding="async" /></span></div><figcaption class="cs-phone__cap"><span class="cs-phone__label" id="hp-cap-9">Cards for the chain</span></figcaption></figure></div>
+                </div>
+              </div>
+
+              <div class="cs-solution-block" data-reveal>
+                <div class="cs-solution-block__label">
+                  <div class="cs-solution-block__number">05</div>
+                  <div class="cs-solution-block__tag">Zone</div>
+                </div>
+                <div class="cs-solution-block__body">
+                  <h3>All the promos in one predictable place</h3>
+                  <p>Referrals, offers, and UpLearn share one treatment and one spot near the bottom. People learn where they live, and they stop getting interrupted.</p>
+                  <div class="cs-solution-block__visual cs-shots cs-shots--1"><figure class="cs-phone cs-phone--video" aria-labelledby="hp-cap-10"><div class="cs-phone__screen"><span class="cs-phone__media"><img src="/assets/hp/hp-promos-scroll-poster.webp?v=1" width="720" height="1600" alt="" loading="lazy" decoding="async" /><video muted loop playsinline preload="none" data-src="/assets/hp/hp-promos-scroll.mp4?v=1" aria-hidden="true"></video></span></div><figcaption class="cs-phone__cap"><button class="cs-phone__toggle" type="button" hidden data-cursor="36" aria-label="Play recording: Promos share one stretch"><span class="cs-phone__icon" aria-hidden="true"></span></button><span class="cs-phone__label" id="hp-cap-10">Promos share one stretch</span></figcaption></figure></div>
+                </div>
+              </div>
+
+              <div class="cs-solution-block" data-reveal>
+                <div class="cs-solution-block__label">
+                  <div class="cs-solution-block__number">06</div>
+                  <div class="cs-solution-block__tag">Recovery</div>
+                </div>
+                <div class="cs-solution-block__body">
+                  <h3>Bring people back to the orders they forgot</h3>
+                  <p>Untriggered orders convert really well. When someone comes back after a day away, they see the ones still open with a timestamp and a soft nudge. For people who haven&apos;t come back yet, a push notification does the same job.</p>
+                  <div class="cs-solution-block__visual cs-shots cs-shots--1"><figure class="cs-phone" aria-labelledby="hp-cap-11"><div class="cs-phone__screen"><span class="cs-phone__media"><img src="/assets/hp/hp-recovery.webp?v=1" width="720" height="1600" alt="You left something behind: a TCS card showing the change since last viewed, with Trade now" loading="lazy" decoding="async" /></span></div><figcaption class="cs-phone__cap"><span class="cs-phone__label" id="hp-cap-11">You left something behind</span></figcaption></figure></div>
+                </div>
+              </div>
+            </section>
+
+            <!-- ===== Research ===== -->
+            <section class="cs-section" id="research" data-reveal>
+              <span class="cs-eyebrow">Research</span>
+              <h2 class="cs-section-title">Three kinds of trader, three different questions.</h2>
+              <p class="cs-section-subtitle">The same screen, opened by three cohorts with very different things in their head.</p>
+              <div class="cs-card-grid" data-stagger>
+                <div class="cs-card">
+                  <div class="cs-card__tag">Segment 01</div>
+                  <div class="cs-card__title">Active F&amp;O Traders</div>
+                  <div class="cs-card__label">Who they are</div>
+                  <p class="cs-card__text">Daily derivatives traders. Live inside the options smartlists, commodities, and their untriggered orders.</p>
+                  <div class="cs-card__label">What they want</div>
+                  <p class="cs-card__text">Speed. Two taps to a live instrument, three to a placed order. Don&apos;t make them scroll.</p>
+                  <div class="cs-card__label">What&apos;s in their way</div>
+                  <p class="cs-card__text">The Learn banners, the IPO promos, all the polite things between them and their tools.</p>
+                </div>
+                <div class="cs-card">
+                  <div class="cs-card__tag">Segment 02</div>
+                  <div class="cs-card__title">Active Non-F&amp;O Traders</div>
+                  <div class="cs-card__label">Who they are</div>
+                  <p class="cs-card__text">Regular equity investors. Hold portfolios, watch sectoral movers, read the odd advisory.</p>
+                  <div class="cs-card__label">What they want</div>
+                  <p class="cs-card__text">Ideas they can trust, something to compare against what they hold, a quick way to act on it.</p>
+                  <div class="cs-card__label">What&apos;s in their way</div>
+                  <p class="cs-card__text">Everything is derivatives-first. Their tools sit six scrolls down.</p>
+                </div>
+                <div class="cs-card">
+                  <div class="cs-card__tag">Segment 03</div>
+                  <div class="cs-card__title">New Investors</div>
+                  <div class="cs-card__label">Who they are</div>
+                  <p class="cs-card__text">First six months on Upstox. Still learning what an SIP does, unsure what to look at first.</p>
+                  <div class="cs-card__label">What they want</div>
+                  <p class="cs-card__text">Somewhere to start, small trades to practise on, a screen that doesn&apos;t make them feel behind.</p>
+                  <div class="cs-card__label">What&apos;s in their way</div>
+                  <p class="cs-card__text">Everything looks the same and everything is a number. They need scaffolding before depth.</p>
+                </div>
+              </div>
+              <div class="cs-quote" data-reveal>
+                <p class="cs-quote__text">&ldquo;Density is the easy answer. Hierarchy is the design problem.&rdquo;</p>
+                <p class="cs-quote__source">Audit note, week two</p>
+              </div>
+            </section>
+
+            <!-- ===== Exploring the Landscape ===== -->
+            <section class="cs-section" id="exploring" data-reveal>
+              <span class="cs-eyebrow">Exploring the Landscape</span>
+              <h2 class="cs-section-title">Every app picked calm or busy. Nobody managed both.</h2>
+              <div class="cs-compare-grid" data-stagger>
+                <div class="cs-card">
+                  <div class="cs-card__tag">Clean and airy</div>
+                  <div class="cs-card__title">Groww</div>
+                  <div class="cs-card__label">What they got right</div>
+                  <p class="cs-card__text">Everything grouped into calm blocks. You always know where you are, and the screen breathes.</p>
+                  <div class="cs-card__label">What they didn&apos;t</div>
+                  <p class="cs-card__text">Cards look like things to read rather than tap. No signal about what&apos;s hot right now, and the tab bar hogs the bottom.</p>
+                </div>
+                <div class="cs-card">
+                  <div class="cs-card__tag">Busy and full</div>
+                  <div class="cs-card__title">Angel One</div>
+                  <div class="cs-card__label">What they got right</div>
+                  <p class="cs-card__text">Everything is one tap away, colour cues work, and if you know what you want you&apos;ll find it.</p>
+                  <div class="cs-card__label">What they didn&apos;t</div>
+                  <p class="cs-card__text">If you don&apos;t already know, you&apos;re lost. Promos keep interrupting, and no single thing leads the eye.</p>
+                </div>
+                <div class="cs-card">
+                  <div class="cs-card__tag">Ambitious and unfocused</div>
+                  <div class="cs-card__title">HDFC Sky</div>
+                  <div class="cs-card__label">What they got right</div>
+                  <p class="cs-card__text">A proper section for promotions so they don&apos;t leak everywhere, and research shows up early, which reads as trust.</p>
+                  <div class="cs-card__label">What they didn&apos;t</div>
+                  <p class="cs-card__text">Too many products fight for the same space, long paragraphs where a line would do, and it&apos;s not clear what&apos;s tappable.</p>
+                </div>
+              </div>
+
+              <h3 class="cs-eyebrow" style="margin-top: var(--space-2xl)">What the audit told us</h3>
+              <div class="cs-card-grid" data-stagger>
+                <div class="cs-card">
+                  <div class="cs-card__title">Density trains blindness</div>
+                  <p class="cs-card__text">Apps that packed everything in taught users to ignore the promotional bits, then failed when a real promo dropped.</p>
+                </div>
+                <div class="cs-card">
+                  <div class="cs-card__title">Airy hides depth</div>
+                  <p class="cs-card__text">Beautiful, spacious apps buried the analytical depth serious traders needed to go deep.</p>
+                </div>
+                <div class="cs-card">
+                  <div class="cs-card__title">Nobody served the whole ladder</div>
+                  <p class="cs-card__text">No single home screen worked from first-week user all the way to daily options trader.</p>
+                </div>
+              </div>
+            </section>
+
+            <!-- ===== Prototyping & Testing ===== -->
+            <section class="cs-section" id="prototyping" data-reveal>
+              <span class="cs-eyebrow">Prototyping &amp; Testing</span>
+              <h2 class="cs-section-title">Three versions went to research. A fourth came from what won.</h2>
+              <p class="cs-section-subtitle">Twelve traders, four from each cohort, moderated prototype walkthroughs one screen at a time.</p>
+
+              <div class="cs-timeline">
+                <div class="cs-timeline__item">
+                  <div class="cs-timeline__version">V1</div>
+                  <div class="cs-timeline__label">The gentle rewrite</div>
+                  <p class="cs-timeline__text">Same widgets, same order. Only type weights and spacing changed. A cleaner quick-actions grid, a stronger Advisory tab, and the F&amp;O and MTF buttons moved next to the indices they belong to.</p>
+                </div>
+                <div class="cs-timeline__item">
+                  <div class="cs-timeline__version">V2.1</div>
+                  <div class="cs-timeline__label">Same shape, more room</div>
+                  <p class="cs-timeline__text">Kept the structure, loosened the spacing in the quick tiles, cleaned up the portfolio alignment. Different styles for the pill lists, plus new social proof on the Advisory cards.</p>
+                </div>
+                <div class="cs-timeline__item">
+                  <div class="cs-timeline__version">V2.2</div>
+                  <div class="cs-timeline__label">Quieter buttons</div>
+                  <p class="cs-timeline__text">Softened the big primary CTAs like Activate F&amp;O and Add Funds so they stopped competing with the content underneath. Colour, weight, and border all dialled down.</p>
+                </div>
+                <div class="cs-timeline__item">
+                  <div class="cs-timeline__version">V3</div>
+                  <div class="cs-timeline__label">The shipped mix</div>
+                  <p class="cs-timeline__text">V1&apos;s quick-access grid, V2.1&apos;s Advisory, V2.2&apos;s quieter buttons. Nothing new. Just the parts of each version that earned their keep.</p>
+                </div>
+              </div>
+
+              <div class="cs-quote-cards" data-stagger>
+                <div class="cs-quote-card">
+                  <p class="cs-quote-card__text">&ldquo;I want my options smartlist when I open the app. Everything else can come after.&rdquo;</p>
+                  <span class="cs-quote-card__source">Active F&amp;O trader, 4 years</span>
+                </div>
+                <div class="cs-quote-card">
+                  <p class="cs-quote-card__text">&ldquo;I never knew the IPO widget was a widget. It looked like a banner.&rdquo;</p>
+                  <span class="cs-quote-card__source">New investor, 3 months</span>
+                </div>
+                <div class="cs-quote-card">
+                  <p class="cs-quote-card__text">&ldquo;Show me which of these tips actually worked. Numbers, not promises.&rdquo;</p>
+                  <span class="cs-quote-card__source">Active non-F&amp;O trader, 2 years</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- ===== Design Decisions ===== -->
+            <section class="cs-section" id="decisions" data-reveal>
+              <span class="cs-eyebrow">Design Decisions</span>
+              <h2 class="cs-section-title">The two calls that shaped the layout.</h2>
+              <p class="cs-section-subtitle">Where new launches go, and how Advisory stands out without growing.</p>
+
+              <div class="cs-solution-block" data-reveal>
+                <div class="cs-solution-block__label">
+                  <div class="cs-solution-block__number">01</div>
+                  <div class="cs-solution-block__tag">Anchor</div>
+                </div>
+                <div class="cs-solution-block__body">
+                  <h3>A tag on the grid, not another banner</h3>
+                  <div class="cs-decision">
+                    <div class="cs-decision__row"><span class="cs-decision__key">Decision</span><p>Give launches a tag on the existing quick-actions grid instead of their own banner.</p></div>
+                    <div class="cs-decision__row"><span class="cs-decision__key">Why</span><p>Banners were the root of the banner-blindness problem, and each new one trained people to ignore the top of the page faster. A tag on a widget people already scan rides the attention that&apos;s there instead of fighting for new attention.</p></div>
+                    <div class="cs-decision__row"><span class="cs-decision__key">Rejected</span><p>A rotating banner carousel. It tested worst of all; people learned to scroll past the whole strip within a session.</p></div>
+                  </div>
+                  <div class="cs-solution-block__visual cs-shots cs-shots--1"><figure class="cs-phone" aria-labelledby="hp-cap-12"><div class="cs-phone__screen"><span class="cs-phone__media"><img src="/assets/hp/hp-grid.webp?v=1" width="720" height="1600" alt="Upstox home with the quick-actions grid near the top: EGR, MTF, IPO, Advisory, Global Markets, Chart 360 and Scalper" loading="lazy" decoding="async" /></span></div><figcaption class="cs-phone__cap"><span class="cs-phone__label" id="hp-cap-12">IPO lives on the grid</span></figcaption></figure></div>
+                </div>
+              </div>
+
+              <div class="cs-solution-block" data-reveal>
+                <div class="cs-solution-block__label">
+                  <div class="cs-solution-block__number">02</div>
+                  <div class="cs-solution-block__tag">Trust hero</div>
+                </div>
+                <div class="cs-solution-block__body">
+                  <h3>Advisory earns weight, not size</h3>
+                  <div class="cs-decision">
+                    <div class="cs-decision__row"><span class="cs-decision__key">Decision</span><p>Give Advisory heavier type, a visible byline, and room around it instead of making the card bigger.</p></div>
+                    <div class="cs-decision__row"><span class="cs-decision__key">Why</span><p>Advisory had the best click-to-order rate on the whole page, so it needed to draw the eye. Weight and space earn attention where raw size only adds noise.</p></div>
+                    <div class="cs-decision__row"><span class="cs-decision__key">Rejected</span><p>Scaling the card up. That would have made Advisory fight for real estate when weight and spacing could do the job quietly.</p></div>
+                  </div>
+                  <div class="cs-solution-block__visual cs-shots cs-shots--2 cs-shots--zoom"><figure class="cs-phone" aria-labelledby="hp-cap-13"><div class="cs-phone__screen"><span class="cs-phone__media"><img src="/assets/hp/hp-options.webp?v=1" width="720" height="1600" alt="Trending Options list with expiry and Call or Put tabs, above the Advisory section" loading="lazy" decoding="async" /></span></div><figcaption class="cs-phone__cap"><span class="cs-phone__label" id="hp-cap-13">What sits above it</span></figcaption></figure><figure class="cs-phone" aria-labelledby="hp-cap-14"><div class="cs-phone__screen"><span class="cs-phone__media"><img src="/assets/hp/hp-advisory.webp?v=1" width="720" height="1600" alt="Advisory card by SEBI experts on home, with entry price, target, stop-loss and a Buy button" loading="lazy" decoding="async" /></span></div><figcaption class="cs-phone__cap"><span class="cs-phone__label" id="hp-cap-14">Advisory, given weight</span></figcaption></figure></div>
+                </div>
+              </div>
+            </section>
+
+            <!-- ===== Designing within Constraints ===== -->
+            <section class="cs-section" id="constraints" data-reveal>
+              <span class="cs-eyebrow">Designing within Constraints</span>
+              <h2 class="cs-section-title">What the redesign couldn&apos;t change.</h2>
+
+              <div class="cs-challenge" data-reveal>
+                <div class="cs-challenge__content">
+                  <div class="cs-challenge__number">01</div>
+                  <div class="cs-challenge__title">Everything wanted to be first</div>
+                  <p class="cs-challenge__text">Every widget had a real reason to be there, and nobody would let us delete anything, so the fix had to be ranking. Cutting was off the table. I sorted every widget into one of three buckets: anchor (used every session), hero (worth being shown to), or supporting (there when you need it). That ranking held across every version we drew.</p>
+                </div>
+                <div class="cs-challenge__visual"></div>
+              </div>
+
+              <div class="cs-challenge cs-challenge--reverse" data-reveal>
+                <div class="cs-challenge__content">
+                  <div class="cs-challenge__number">02</div>
+                  <div class="cs-challenge__title">One screen, three different traders</div>
+                  <p class="cs-challenge__text">An F&amp;O trader wants their options smartlist first; a new investor wants somewhere to start. Building three separate homepages was a bad idea, so I built one with a re-orderable stack that ships tuned to the person opening it. The layout stays familiar. Only the order moves.</p>
+                </div>
+                <div class="cs-challenge__visual"></div>
+              </div>
+
+              <div class="cs-challenge" data-reveal>
+                <div class="cs-challenge__content">
+                  <div class="cs-challenge__number">03</div>
+                  <div class="cs-challenge__title">No new widgets on the table</div>
+                  <p class="cs-challenge__text">Leadership had to see that hierarchy alone could move the numbers before funding more real estate, and every promo team still needed a home for launches. So deleting widgets was never an option. The whole job was re-ordering the ones we already had.</p>
+                </div>
+                <div class="cs-challenge__visual"></div>
+              </div>
+            </section>
+
+            <!-- ===== Impact ===== -->
+            <section class="cs-section" id="impact" data-reveal>
+              <span class="cs-eyebrow">Impact</span>
+              <h2 class="cs-section-title">First rollout on Android, against the old screen.</h2>
+              <p class="cs-section-subtitle">Shipped as a staged rollout on Android, measured against the previous design.</p>
+              <div class="cs-metrics" data-stagger>
+                <div class="cs-metric-card">
+                  <div class="cs-metric-card__number">3&times;</div>
+                  <div class="cs-metric-card__label">Impressions period-over-period on Android</div>
+                </div>
+                <div class="cs-metric-card">
+                  <div class="cs-metric-card__number">2.3&times;</div>
+                  <div class="cs-metric-card__label">Orders placed after landing on the homepage</div>
+                </div>
+                <div class="cs-metric-card">
+                  <div class="cs-metric-card__number">0</div>
+                  <div class="cs-metric-card__label">New widgets added to prove the hierarchy worked</div>
+                </div>
+              </div>
+            </section>
+
+            <!-- ===== Reflection ===== -->
+            <section class="cs-section" id="reflection" data-reveal>
+              <span class="cs-eyebrow">Reflection</span>
+              <h2 class="cs-section-title">What the redesign taught me.</h2>
+              <div class="cs-learnings">
+                <div class="cs-learning" data-reveal>
+                  <div class="cs-learning__number"></div>
+                  <div>
+                    <h3 class="cs-learning__title">Density is a design problem, not a content one</h3>
+                    <p class="cs-learning__text">We didn&apos;t take out a single widget. We just changed how they related to each other.</p>
+                  </div>
+                </div>
+                <div class="cs-learning" data-reveal>
+                  <div class="cs-learning__number"></div>
+                  <div>
+                    <h3 class="cs-learning__title">Different traders want different defaults, not different apps</h3>
+                    <p class="cs-learning__text">Personalising the order beats building three homepages. It got us most of the value for a fraction of the build.</p>
+                  </div>
+                </div>
+                <div class="cs-learning" data-reveal>
+                  <div class="cs-learning__number"></div>
+                  <div>
+                    <h3 class="cs-learning__title">Clicks lie; conversion tells you what to promote</h3>
+                    <p class="cs-learning__text">Advisory had fewer clicks than the indices widget, but far more of them became orders. That ratio reshuffled the whole hierarchy.</p>
+                  </div>
+                </div>
+                <div class="cs-learning" data-reveal>
+                  <div class="cs-learning__number"></div>
+                  <div>
+                    <h3 class="cs-learning__title">Banner blindness ends when you stop spraying banners</h3>
+                    <p class="cs-learning__text">Put every promo in one predictable zone and people learn where it is. They stop ignoring it, because it stops interrupting them.</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+          </div>
+        </div>
+
+        <!-- ===== Project Nav ===== -->
+        <!-- The four case studies loop: Account Opening leads back to Options. -->
+        <nav class="cs-project-nav cs-container" aria-label="More case studies" data-reveal>
+          <a class="cs-next-card cs-next-card--prev" href="/optionsstrategy">
+            <span class="cs-next-card__thumb">
+              <img src="/assets/covers/Strategy.webp?v=2" srcset="/assets/covers/Strategy-800.webp 800w, /assets/covers/Strategy.webp?v=2 1800w" sizes="(min-width: 1520px) 152px, (min-width: 960px) 10vw, 96px" alt="" width="1800" height="1124" loading="lazy" decoding="async" />
+            </span>
+            <span class="cs-next-card__text">
+              <span class="cs-next-card__dir"><span aria-hidden="true">&larr;</span> Previous project</span>
+              <span class="cs-next-card__title">Options Strategy Builder</span>
+            </span>
+          </a>
+          <a class="cs-next-card cs-next-card--next" href="/arcds">
+            <span class="cs-next-card__thumb">
+              <img src="/assets/covers/DS.webp?v=2" alt="" width="1169" height="730" loading="lazy" decoding="async" />
+            </span>
+            <span class="cs-next-card__text">
+              <span class="cs-next-card__dir">Next project <span aria-hidden="true">&rarr;</span></span>
+              <span class="cs-next-card__title">Arc Design System</span>
+            </span>
+          </a>
+        </nav>
+        <!-- ===== Closing ===== -->
+        <section class="section closing-section cs-closing" id="contact" data-reveal>
+          <div class="closing-panel glass-panel">
+            <h2>Let&rsquo;s have a word?</h2>
+            <p>
+              I&rsquo;m open to freelance projects, full-time opportunities, and
+              interesting product challenges. Got a problem worth solving?
+              I&rsquo;d love to hear about it.
+            </p>
+            <div class="closing-actions">
+              <a class="button button-primary magnetic" data-slot="button" href="mailto:siddharthsingawne@gmail.com">
+                siddharthsingawne<wbr>@gmail.com
+              </a>
+              <button
+                class="button button-icon copy-button" data-sound="copy"
+                type="button"
+                data-copy="siddharthsingawne@gmail.com"
+                aria-label="Copy email to clipboard"
+              >
+                <svg
+                  class="copy-icon copy-icon-default"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                  <path d="M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666" />
+                  <path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1" />
+                </svg>
+                <svg
+                  class="copy-icon copy-icon-check"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                  <path d="M5 12l5 5l10 -10" />
+                </svg>
+                <span class="sr-only copy-live" aria-live="polite"></span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+
+      </main>
+
+      <!-- ===== Footer ===== -->
+      <footer class="site-footer">
+        <div class="footer-social-rail">
+          <a class="footer-social-link" href="https://www.linkedin.com/in/siddharthsingawne/" target="_blank" rel="noopener noreferrer">
+            <span class="footer-social-label">
+              <svg class="footer-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                <path d="M8 11v5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M8 8v.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M12 16v-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M16 16v-3a2 2 0 1 0 -4 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>LinkedIn</span>
+            </span>
+            <span class="footer-arrow" aria-hidden="true"></span>
+          </a>
+          <a class="footer-social-link" href="https://medium.com/@bhaweshsingawne29/typography-is-not-decoration-its-direction-3109166b928f" target="_blank" rel="noopener noreferrer">
+            <span class="footer-social-label">
+              <svg class="footer-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                <path d="M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M15 16C16.1046 16 17 14.2091 17 12C17 9.79086 16.1046 8 15 8C13.8954 8 13 9.79086 13 12C13 14.2091 13.8954 16 15 16Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M20 16C20.5523 16 21 14.2091 21 12C21 9.79086 20.5523 8 20 8C19.4477 8 19 9.79086 19 12C19 14.2091 19.4477 16 20 16Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Medium</span>
+            </span>
+            <span class="footer-arrow" aria-hidden="true"></span>
+          </a>
+          <a class="footer-social-link" href="https://dribbble.com/Siddharth_Singawne" target="_blank" rel="noopener noreferrer">
+            <span class="footer-social-label">
+              <svg class="footer-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                <path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M9 3.6c5 6 7 10.5 7.5 16.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M6.4 19c3.5 -3.5 6 -6.5 14.5 -6.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M3.1 10.75c5 0 9.814 -.38 15.314 -5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Dribbble</span>
+            </span>
+            <span class="footer-arrow" aria-hidden="true"></span>
+          </a>
+          <a class="footer-social-link" href="https://www.behance.net/sdesign9" target="_blank" rel="noopener noreferrer">
+            <span class="footer-social-label">
+              <svg class="footer-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                <path d="M3 18v-12h4.5a3 3 0 0 1 0 6a3 3 0 0 1 0 6h-4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M3 12l4.5 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M14 13h7a3.5 3.5 0 0 0 -7 0v2a3.5 3.5 0 0 0 6.64 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M16 6l3 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Behance</span>
+            </span>
+            <span class="footer-arrow" aria-hidden="true"></span>
+          </a>
+        </div>
+        <p class="footer-note">This site uses Microsoft Clarity for anonymous usage analytics.</p>
+      </footer>
+    </div>
+
+    <script>
+      /* Scroll-spy: highlight the active section in the case-study ToC. */
+      (function () {
+        var links = Array.prototype.slice.call(document.querySelectorAll(".cs-toc__link"));
+        if (!links.length || !("IntersectionObserver" in window)) return;
+        var map = {};
+        links.forEach(function (l) { map[l.getAttribute("href").slice(1)] = l; });
+        var visible = {};
+        var order = Object.keys(map);
+        /* The deepest section in the band wins (a section scrolled to
+           lands at the band's top edge while the previous one still
+           shows). An empty band (a gap between sections, the footer, or a
+           jump that skipped past them) falls back to the last section
+           whose top has passed the band; above the first section (on the
+           cover) nothing is current, so the highlight clears instead of
+           going stale. */
+        var current;
+        function update() {
+          var active = null;
+          for (var i = order.length - 1; i >= 0; i--) {
+            if (visible[order[i]]) { active = order[i]; break; }
+          }
+          for (var j = order.length - 1; !active && j >= 0; j--) {
+            var sec = document.getElementById(order[j]);
+            if (sec && sec.getBoundingClientRect().top <= 110) active = order[j];
+          }
+          if (active === current) return;
+          current = active;
+          links.forEach(function (l) {
+            var on = l === map[active];
+            l.classList.toggle("is-active", on);
+            /* Screen readers hear which section is current, not just a colour change. */
+            if (on) l.setAttribute("aria-current", "true");
+            else l.removeAttribute("aria-current");
+          });
+        }
+        var obs = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (e) {
+              if (e.isIntersecting && e.intersectionRect.height > 0) visible[e.target.id] = true;
+              else delete visible[e.target.id];
+            });
+            update();
+          },
+          { rootMargin: "-110px 0px -55% 0px", threshold: 0 }
+        );
+        order.forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) obs.observe(el);
+        });
+        /* The observer only fires when a section enters or leaves the band,
+           so a jump between two empty-band spots (footer to cover) would
+           skip it. A light, frame-throttled scroll check covers that. */
+        var queued = false;
+        window.addEventListener("scroll", function () {
+          if (queued) return;
+          queued = true;
+          requestAnimationFrame(function () { queued = false; update(); });
+        }, { passive: true });
+      })();
+    </script>
+    <div class="cursor" aria-hidden="true"></div>
+      <script>
+      /* Phone screens. Recordings load when they come into view and play
+         while visible; each has its own pause/play button (WCAG 2.2.2), and
+         under reduced motion they wait for a press. Without this script the
+         posters still show (they are plain lazy images) and the pause
+         buttons stay hidden. (The click-to-enlarge view was removed on
+         2026-12-06 at the user's ask.) */
+      (function () {
+        var figs = Array.prototype.slice.call(document.querySelectorAll(".cs-phone"));
+        if (!figs.length) return;
+        var root = document.documentElement;
+        var mq = window.matchMedia ? matchMedia("(prefers-reduced-motion: reduce)") : null;
+        var calm = !!(mq && mq.matches);
+        var recs = [];
+
+        function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        function load(v) { if (!v.getAttribute("src")) v.src = v.getAttribute("data-src"); }
+        function label(rec, playing) {
+          rec.btn.setAttribute("aria-label", (playing ? "Pause recording: " : "Play recording: ") + rec.cap);
+          rec.btn.classList.toggle("is-paused", !playing);
+        }
+        /* Play a clip that is on screen, unless the visitor paused it, motion
+           is reduced, or the enlarged view is open. */
+        function auto(rec) {
+          if (rec.visible && !rec.held) { load(rec.v); play(rec.v); }
+        }
+        function recOf(v) {
+          for (var i = 0; i < recs.length; i++) if (recs[i].v === v) return recs[i];
+          return null;
+        }
+
+        figs.forEach(function (fig) {
+          var v = fig.querySelector("video");
+          if (!v) return;
+          var rec = {
+            v: v,
+            btn: fig.querySelector(".cs-phone__toggle"),
+            cap: fig.querySelector(".cs-phone__label").textContent,
+            held: calm,
+            visible: false
+          };
+          recs.push(rec);
+          rec.btn.hidden = false;
+          label(rec, false);
+          v.addEventListener("play", function () { label(rec, true); });
+          v.addEventListener("pause", function () { label(rec, false); });
+          rec.btn.addEventListener("click", function () {
+            if (v.paused) { rec.held = false; load(v); play(v); }
+            else { rec.held = true; v.pause(); }
+          });
+        });
+
+        if ("IntersectionObserver" in window) {
+          var seen = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+              var rec = recOf(e.target);
+              if (!rec) return;
+              rec.visible = e.isIntersecting;
+              if (rec.visible) auto(rec); else rec.v.pause();
+            });
+          }, { threshold: 0.35 });
+          recs.forEach(function (r) { seen.observe(r.v); });
+        }
+
+        /* The motion preference can change during a visit. */
+        function motionChanged() {
+          calm = mq.matches;
+          recs.forEach(function (r) { r.held = calm; if (calm) r.v.pause(); else auto(r); });
+        }
+        if (mq) {
+          if (mq.addEventListener) mq.addEventListener("change", motionChanged);
+          else if (mq.addListener) mq.addListener(motionChanged);
+        }
+
+      })();
+    </script>
+  </body>
+</html>

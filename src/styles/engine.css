@@ -1,0 +1,139 @@
+/* ─────────────────────────────────────────────────────────────
+   Particle-engine layer on top of the site's own styles (site.css):
+   the WebGL canvas, scroll locking, the hero entrance, the engine's
+   SplitText reveal and the inverting cursor dot.
+   ───────────────────────────────────────────────────────────── */
+
+/* The WebGL canvas sits fixed behind all HTML content (.site-shell paints
+   above it). 100% width = the page without its scrollbar. 100lvh = the
+   tallest the mobile viewport gets, so the canvas doesn't resize (and the
+   3D doesn't jump) every time the browser's toolbar slides in or out. */
+canvas.webgl {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  z-index: 0;
+  display: block;
+  pointer-events: none;
+}
+
+/* Reserve the scrollbar's space even while scrolling is locked (entrance,
+   mobile drawer), so the layout doesn't shift sideways and text doesn't re-split. */
+html {
+  scrollbar-gutter: stable;
+}
+
+/* While locked, the page can't scroll. `hidden` (not Lenis' own `clip`)
+   keeps the reserved scrollbar gutter, so nothing shifts. (The compound
+   selector outranks lenis.css's `.lenis:not(.lenis-autoToggle).lenis-stopped`.)
+   Only the root is locked: if <body> got overflow:hidden too it would become
+   its own scroll box, and the sticky nav (with the mobile drawer inside it)
+   would jump back to the top of the document — hence the override of
+   site.css's `body.nav-open { overflow: hidden }` below. */
+html.scroll-locked,
+html.scroll-locked.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+html.scroll-locked body,
+html.lenis-stopped body {
+  overflow: visible;
+}
+
+/* Until the dust has gathered into the hero scene, the page is hidden
+   (main.js fades it in halfway through the gather). */
+html.is-intro .site-header,
+html.is-intro main,
+html.is-intro .site-footer {
+  opacity: 0;
+}
+
+/* Sections receive focus after a jump (so keyboard users continue from
+   there) — no outline around a whole section though. */
+section[tabindex='-1']:focus,
+main[tabindex='-1']:focus {
+  outline: none;
+}
+
+/* With WebGL the particle scenes are drawn exactly where these pictures are
+   laid out (config: sections.hero.anchor), so the
+   picture itself is hidden. */
+html.has-webgl .hero-launch {
+  visibility: hidden;
+}
+
+/* Inside the hero the blue "You" cursor takes over from the dot (and the
+   trailing disc, see CursorDisc.js). Visibility, because GSAP animates the
+   dot's opacity inline. */
+html.cursor-in-hero .cursor {
+  visibility: hidden;
+}
+
+/* ── Engine SplitText (headings with [data-split]) ──
+   Each line is a clipping mask the words rise out of. Tiempos and Google Sans
+   Flex glyphs overhang their boxes (descenders, commas, the last
+   letter's right edge), so the mask is padded and pulled back with equal
+   negative margins — the layout doesn't move, nothing gets trimmed. */
+.tr-line-mask {
+  padding: 0.04em 0.14em 0.16em;
+  margin: -0.04em -0.14em -0.16em;
+  /* The words rise vertically, so only the vertical axis needs the clip.
+     SplitText writes overflow: clip inline; leaving x visible means a word
+     wider than the line (very large text sizes) is never cut off at the
+     side. (clip, unlike hidden, may pair with visible.) */
+  overflow-x: visible !important;
+  overflow-y: clip !important;
+}
+
+/* The site's own splitter put a fixed 0.28em between words; SplitText keeps
+   the plain space, which the tight display tracking narrows to ~0.13em.
+   Widen it back: 0.28em − the space's advance (0.222em Google Sans Flex /
+   0.201em Tiempos) − the letter-spacing. */
+[data-split='heading'] {
+  word-spacing: 0.1em;
+}
+
+.about-copy h3[data-split] {
+  word-spacing: 0.08em;
+}
+
+.hero h1[data-split] {
+  word-spacing: 0.124em;
+}
+
+/* An invisible copy of the headline (app.js) stands in for the mirrored
+   headline the hero used to have below the berg, so the hero's grid rows —
+   and the berg's place under the headline on phones — stay as they were. */
+.hero .hero-row-spacer {
+  visibility: hidden;
+  pointer-events: none;
+  width: min(100%, calc(var(--max-width) + 120px));
+  max-width: var(--max-width);
+  margin: clamp(-140px, -3vw, -30px) auto 0;
+  padding: 0 var(--gutter);
+}
+
+/* The hero headline paints a vertical gradient through background-clip:
+   text. Each word is moved on its own layer, so the clip has to live on the
+   word itself (on the h1 the moving words would render blank).
+   Only once the scripts run (html.js): without them, or if the engine fails
+   to load (main.js and the head watchdog remove .js), the words are never
+   split, and the h1 keeps its own gradient so the headline stays visible. */
+html.js .hero h1[data-split] {
+  background: none;
+}
+
+.hero h1 .tr-word {
+  background-image: linear-gradient(180deg, var(--display-grad-top) 0%, var(--display-grad-bottom) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  /* background-clip:text only paints inside the padding box: extend it over
+     the serif's descenders and overhangs, then cancel the layout impact. */
+  padding: 0 0.14em 0.16em;
+  margin: 0 -0.14em -0.16em;
+}

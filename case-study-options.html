@@ -5,44 +5,47 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Case study on the Options Strategy Builder at Upstox: a decision tool for retail options traders that gets built inside the trading flow, not next to it."
+      content="Case study on the Options Strategy Builder at Upstox, a decision tool for retail options traders that lives right inside the trading flow."
     />
     <meta name="theme-color" content="#050505" />
     <title>Options Strategy Builder · Upstox | Siddharth</title>
     <link
       rel="icon"
       type="image/svg+xml"
-      href="./assets/favicons/fav-light.svg"
+      href="/assets/favicons/fav-light.svg"
       media="(prefers-color-scheme: light)"
     />
     <link
       rel="icon"
       type="image/svg+xml"
-      href="./assets/favicons/fav-dark.svg"
+      href="/assets/favicons/fav-dark.svg"
       media="(prefers-color-scheme: dark)"
     />
-    <link rel="icon" type="image/svg+xml" href="./assets/favicons/fav-dark.svg" />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicons/fav-dark.svg" />
     <script>
-      (function () {
-        try {
-          var stored = localStorage.getItem("theme");
-          var theme =
-            stored === "light" || stored === "dark"
-              ? stored
-              : window.matchMedia("(prefers-color-scheme: light)").matches
-                ? "light"
-                : "dark";
-          document.documentElement.setAttribute("data-theme", theme);
-        } catch (e) {
-          document.documentElement.setAttribute("data-theme", "dark");
-        }
-      })();
-      /* Decide the loader's fate before first paint, so a repeat visit
-         never flashes the panel. is-loading also gates the page's
+      /* Decide the loader's fate before first paint: it plays on every
+         fresh load and refresh, and is skipped only when arriving through
+         one of our own links (the page transition covers that) or under
+         reduced motion. is-loading also gates the page's
          reveal animations so they do not play behind it. */
+      /* js: the reveal styles may hide content before the module runs.
+         Watchdog: if the scripts never start (network error, very old
+         browser), show the plain page after 8s instead of hidden sections. */
+      document.documentElement.classList.add("js");
+      setTimeout(function () {
+        if (!window.__sidBooted) document.documentElement.classList.remove("js", "pt-enter");
+      }, 8000);
       (function () {
         try {
-          var seen = sessionStorage.getItem("sid:loaded") === "1";
+          /* Arriving through one of our own links: cover the page from the
+             first frame; the page transition lifts this sheet away. */
+          var viaLink = sessionStorage.getItem("sid:pt") === "1";
+          if (viaLink) {
+            sessionStorage.removeItem("sid:pt");
+            if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+              document.documentElement.classList.add("pt-enter");
+          }
+          var seen = viaLink;
           var still = window.matchMedia("(prefers-reduced-motion: reduce)")
             .matches;
           document.documentElement.classList.add(
@@ -57,26 +60,24 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="preload"
-      href="./assets/fonts/tiempos/TiemposHeadline-Bold.otf"
-      as="font"
-      type="font/otf"
-      crossorigin
-    />
-    <link
-      rel="preload"
       as="style"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700&display=swap"
       onload="this.onload=null;this.rel='stylesheet'"
     />
     <noscript>
       <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700&display=swap"
         rel="stylesheet"
       />
     </noscript>
-    <link rel="stylesheet" href="styles.css?v=123" />
-    <link rel="stylesheet" href="case-study.css?v=26" />
-    <script defer src="script.js?v=42"></script>
+    <!-- Paint dark from the very first frame (before any stylesheet) -->
+    <style>html{background:#050505;color-scheme:dark}</style>
+    <link rel="stylesheet" href="/src/styles/site.css" />
+    <link rel="stylesheet" href="/src/styles/case-study.css" />
+    <link rel="stylesheet" href="/src/styles/cursor.css" />
+    <link rel="stylesheet" href="/src/styles/case-particles.css" />
+    <link rel="stylesheet" href="/src/styles/containers.css" />
+    <script type="module" src="/src/case.js"></script>
     <!-- Microsoft Clarity -->
     <script type="text/javascript">
       (function(c,l,a,r,i,t,y){
@@ -87,55 +88,50 @@
     </script>
     <noscript><style>.site-loader{display:none !important}</style></noscript>
   </head>
-  <body>
+  <body class="cs-theme-options">
     <a class="skip-link" href="#top">Skip to content</a>
     <div class="site-loader" data-loader aria-hidden="true">
-      <div class="site-loader__mark">
-        <img class="site-loader__logo" src="./assets/Sid-logo.svg" alt="" />
-      </div>
       <p class="site-loader__count">
         <span data-loader-num>0</span><span class="site-loader__pct">%</span>
       </p>
     </div>
-    <canvas id="code-rain" aria-hidden="true"></canvas>
+    <canvas class="webgl" aria-hidden="true"></canvas>
     <div class="site-shell">
 
       <!-- ===== Header ===== -->
       <header class="site-header">
         <nav class="floating-nav glass-panel" aria-label="Primary navigation">
           <a class="nav-logo" href="/" aria-label="Siddharth home">
-            <img class="logo-mark" src="./assets/Sid-logo.svg" alt="Siddharth logo" />
+            <img class="logo-mark" src="/assets/Sid-logo.svg" alt="Siddharth logo" width="53" height="44" />
           </a>
           <div class="nav-links">
-            <a href="/work"><span data-text="Work">Work</span></a>
-            <a href="/highlights"><span data-text="Highlights">Highlights</span></a>
-            <a href="/about"><span data-text="About">About</span></a>
-            <a href="https://drive.google.com/file/d/1tf4_a-trdSXjQFLbAFXDJW-W_ELM4SUa/view?usp=drive_link" target="_blank" rel="noopener"><span data-text="Resume">Resume</span></a>
+            <a data-slot="nav-link" href="/work"><span data-text="Work">Work</span></a>
+            <a data-slot="nav-link" href="/highlights"><span data-text="Highlights">Highlights</span></a>
+            <a data-slot="nav-link" href="/about"><span data-text="About">About</span></a>
+            <a data-slot="nav-link" href="https://drive.google.com/file/d/1tf4_a-trdSXjQFLbAFXDJW-W_ELM4SUa/view?usp=drive_link" target="_blank" rel="noopener noreferrer"><span data-text="Resume">Resume</span></a>
           </div>
           <div class="nav-actions">
-            <button class="theme-toggle" type="button" aria-label="Switch to light theme">
-              <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5" />
-                <path
-                  d="M12 2.5V5M12 19v2.5M21.5 12H19M5 12H2.5M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8M18.7 18.7l-1.8-1.8M7.1 7.1L5.3 5.3"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                />
-              </svg>
-              <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path
-                  d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linejoin="round"
-                />
+            <button class="sound-toggle" type="button" data-sound-toggle data-sound="swoosh" aria-label="Turn sound off" aria-pressed="false">
+              <svg data-muted="false" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <mask id="sound-mask">
+                  <rect width="24" height="24" fill="white" />
+                  <path class="sound-slash" d="M2 2 22 22" pathLength="1" stroke="black" stroke-width="4" />
+                </mask>
+                <g mask="url(#sound-mask)">
+                  <path class="sound-speaker" d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" />
+                  <path class="sound-wave sound-wave-inner" d="M16 9a5 5 0 0 1 0 6" />
+                  <path class="sound-wave sound-wave-outer" d="M19.364 18.364a9 9 0 0 0 0-12.728" />
+                </g>
+                <path class="sound-slash" d="M2 2 22 22" pathLength="1" />
               </svg>
             </button>
-            <a class="button button-primary nav-cta magnetic" href="/contact">Get in touch</a>
+            <!-- Copy the email from any page, same chip as the home nav
+                 (site.css); hidden at 820px and below (the drawer has its own). -->
+            <a class="button button-primary nav-cta magnetic" data-slot="button" href="/contact">Get in touch</a>
           <button
             class="nav-toggle"
             type="button"
+            data-slot="drawer-trigger"
             aria-expanded="false"
             aria-controls="mobile-drawer"
             aria-label="Open navigation menu"
@@ -154,10 +150,26 @@
         </nav>
         <div class="mobile-drawer-shell" id="mobile-drawer">
           <div class="mobile-drawer glass-panel">
-            <a class="mobile-drawer-link" href="/work">Work</a>
-            <a class="mobile-drawer-link" href="/highlights">Highlights</a>
-            <a class="mobile-drawer-link" href="/about">About</a>
-            <a class="mobile-drawer-link" href="https://drive.google.com/file/d/1tf4_a-trdSXjQFLbAFXDJW-W_ELM4SUa/view?usp=drive_link" target="_blank" rel="noopener">Resume</a>
+            <a class="mobile-drawer-link" data-slot="drawer-link" href="/work">Work</a>
+            <a class="mobile-drawer-link" data-slot="drawer-link" href="/highlights">Highlights</a>
+            <a class="mobile-drawer-link" data-slot="drawer-link" href="/about">About</a>
+            <a class="mobile-drawer-link" data-slot="drawer-link" href="https://drive.google.com/file/d/1tf4_a-trdSXjQFLbAFXDJW-W_ELM4SUa/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Resume</a>
+            <button class="mobile-drawer-copy copy-button" data-sound="copy" type="button" data-copy="siddharthsingawne@gmail.com" aria-label="Copy email to clipboard">
+              <span class="mobile-drawer-copy-text">
+                <span class="copy-text" data-idle="Copy email" data-done="Email copied">Copy email</span>
+                <span class="mobile-drawer-copy-address">siddharthsingawne@gmail.com</span>
+              </span>
+              <span class="mobile-drawer-copy-icon" aria-hidden="true">
+                <svg class="copy-icon copy-icon-default" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666" />
+                  <path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1" />
+                </svg>
+                <svg class="copy-icon copy-icon-check" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12l5 5l10 -10" />
+                </svg>
+              </span>
+              <span class="sr-only copy-live" aria-live="polite"></span>
+            </button>
             <a class="button button-primary mobile-drawer-cta" href="/contact">Get in touch</a>
           </div>
         </div>
@@ -185,11 +197,16 @@
           <div class="cs-doc__body">
 
             <!-- ===== Cover ===== -->
+            <a class="cs-back-link cs-work-link" href="/work">
+              <span aria-hidden="true">&larr;</span>
+              <span>Work</span>
+            </a>
             <header class="cs-hero cs-doc-hero" data-reveal>
-              <h2 class="cs-hero__title">Options Strategy Builder</h2>
-              <p class="cs-hero__intro">A place inside Upstox where options traders can put a strategy together, see what it&apos;s risking, and place the order. All on one screen.</p>
+              <h1 class="cs-hero__title">Options Strategy Builder</h1>
+              <p class="cs-hero__intro">A place inside Upstox where options traders can put a strategy together, see what it&apos;s risking, and place the order, without leaving the app.</p>
               <div class="cs-hero__image cs-hero__image--media">
-                <img class="cs-hero__media" src="./assets/covers/Strategy.webp?v=2" alt="Options Strategy Builder preview" decoding="async" onerror="this.style.display='none'" />
+                <img class="cs-hero__media" src="/assets/covers/Strategy.webp?v=2" srcset="/assets/covers/Strategy-800.webp 800w, /assets/covers/Strategy-1200.webp 1200w, /assets/covers/Strategy.webp?v=2 1800w" sizes="(max-width: 820px) calc(100vw - 42px), min(70vw, 1002px)" width="1800" height="1124" alt="Options Strategy Builder preview" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false" />
+                <p class="cs-hero__fallback" hidden>Options Strategy Builder preview (image unavailable)</p>
               </div>
               <div class="cs-meta cs-meta--row">
                 <div class="cs-meta__item">
@@ -208,26 +225,38 @@
                   <div class="cs-meta__label">Skills</div>
                   <div class="cs-meta__value">Product Design, Interaction, Prototyping</div>
                 </div>
+                <div class="cs-meta__item cs-meta__item--outcome">
+                  <div class="cs-meta__label">Outcome</div>
+                  <div class="cs-meta__value">228K+ orders in the first quarter</div>
+                </div>
               </div>
+              <dl class="cs-tldr">
+                <dt class="cs-tldr__key">Problem</dt>
+                <dd class="cs-tldr__val">Traders planned options trades on Sensibull and only came to Upstox to place them. Greeks, payoff graphs, margin and premium were spread across three screens.</dd>
+                <dt class="cs-tldr__key">My role</dt>
+                <dd class="cs-tldr__val">The one designer on a team with a PM and two engineers, over 7 weeks: research with 18 traders, five rounds of prototypes, and the builder that shipped.</dd>
+                <dt class="cs-tldr__key">Outcome</dt>
+                <dd class="cs-tldr__val"><strong>228K+ orders</strong> through the builder and <strong>84% new-user adoption</strong> among traders who tried it, in the first quarter. It launched alongside an education push, so the builder was a necessary part of the result, though not the only cause.</dd>
+              </dl>
             </header>
 
             <!-- ===== Overview ===== -->
             <section class="cs-section" id="overview" data-reveal>
               <span class="cs-eyebrow">Overview</span>
-              <h3 class="cs-section-title">Bring the whole options trade onto one screen.</h3>
-              <p class="cs-section-subtitle">Upstox traders were planning in one app and placing in another. Over seven weeks, my job was to collapse that into a single place to build a strategy, judge the risk, and execute.</p>
+              <h2 class="cs-section-title">Bring the whole options trade into Upstox.</h2>
+              <p class="cs-section-subtitle">Upstox traders were planning in one app and placing in another. My job, over seven weeks, was to turn building a strategy, checking its risk and placing it into one flow inside Upstox.</p>
               <div class="cs-card-grid" data-stagger>
                 <div class="cs-card">
                   <div class="cs-card__title">Research</div>
-                  <p class="cs-card__text">Sat with 18 traders across skill levels to find exactly where the flow broke.</p>
+                  <p class="cs-card__text">Sat with 18 traders across skill levels to see where the flow broke down.</p>
                 </div>
                 <div class="cs-card">
                   <div class="cs-card__title">Prototype &amp; test</div>
                   <p class="cs-card__text">Built and tested five rounds, binning whatever didn&apos;t earn its place on the screen.</p>
                 </div>
                 <div class="cs-card">
-                  <div class="cs-card__title">Ship one screen</div>
-                  <p class="cs-card__text">Collapsed plan-and-place into a single builder that runs on the existing execution stack.</p>
+                  <div class="cs-card__title">Ship one flow</div>
+                  <p class="cs-card__text">Folded planning and placing into one builder, running on the existing execution stack.</p>
                 </div>
               </div>
             </section>
@@ -235,12 +264,12 @@
             <!-- ===== Problem ===== -->
             <section class="cs-section" id="problem" data-reveal>
               <span class="cs-eyebrow">Problem</span>
-              <h3 class="cs-section-title">Analysis and execution lived in two different apps.</h3>
+              <h2 class="cs-section-title">Analysis and execution lived in two different apps.</h2>
               <div class="cs-content cs-prose">
-                <p>Upstox users came to trade options and immediately opened Sensibull in another tab to plan the trade: analysis in one app, execution in another, context lost in between. We watched it session after session.</p>
+                <p>Upstox users came to trade options and straight away opened Sensibull in another tab to plan the trade. They analysed in one app, placed in the other, and lost the thread in between. We saw it in session after session.</p>
                 <ul>
                   <li>People planned their trades on Sensibull. We only got the click at the end.</li>
-                  <li>Every switch between tools broke concentration and lost context.</li>
+                  <li>Each switch between tools broke their focus, and context got lost.</li>
                   <li>Greeks, payoff graphs, margin, and premium were spread across three screens.</li>
                   <li>Users trusted us to place the order, not to help them decide what to place.</li>
                 </ul>
@@ -250,23 +279,23 @@
             <!-- ===== Opportunity ===== -->
             <section class="cs-section" id="opportunity" data-reveal>
               <span class="cs-eyebrow">Opportunity</span>
-              <h3 class="cs-section-title">Own the plan-to-execute gap.</h3>
-              <p class="cs-section-subtitle">Weekly expiries had pulled a new generation of retail traders onto mobile, and the tooling hadn&apos;t kept up. Whoever closed the gap between planning and placing first would own that trader.</p>
+              <h2 class="cs-section-title">Own the plan-to-execute gap.</h2>
+              <p class="cs-section-subtitle">Weekly expiries had pulled a new generation of retail traders onto mobile, and the tooling hadn&apos;t kept up. Whoever closed the gap between planning and placing would own that trader.</p>
               <div class="cs-card-grid" data-stagger>
                 <div class="cs-card">
                   <div class="cs-card__tag">01</div>
                   <div class="cs-card__title">Capture the whole trade</div>
-                  <p class="cs-card__text">We only saw the final click. Bring the planning in and we own the full journey, not just the last step.</p>
+                  <p class="cs-card__text">We only saw the final click. Bring the planning in too, and the whole journey happens with us.</p>
                 </div>
                 <div class="cs-card">
                   <div class="cs-card__tag">02</div>
                   <div class="cs-card__title">Earn decision trust</div>
-                  <p class="cs-card__text">Traders trusted Upstox to execute, not to help them decide. Closing that gap deepens the relationship.</p>
+                  <p class="cs-card__text">Traders trusted Upstox to execute, not to help them decide. Help with the deciding and they rely on us for more.</p>
                 </div>
                 <div class="cs-card">
                   <div class="cs-card__tag">03</div>
                   <div class="cs-card__title">Ride the wave</div>
-                  <p class="cs-card__text">A new crowd was entering options every week. First mover on plan-and-place keeps them here.</p>
+                  <p class="cs-card__text">A new crowd was entering options every week. Getting plan-and-place right keeps them here.</p>
                 </div>
               </div>
             </section>
@@ -274,9 +303,9 @@
             <!-- ===== Solution ===== -->
             <section class="cs-section" id="solution" data-reveal>
               <span class="cs-eyebrow">Solution</span>
-              <h3 class="cs-section-title">One screen to build, read the risk, and place the order.</h3>
-              <p class="cs-section-subtitle">The Strategy Builder lets a trader construct a multi-leg strategy, watch the payoff curve react, check the risk, and place the whole basket without ever opening a second app.</p>
-              <div class="cs-visual cs-visual--hero"></div>
+              <h2 class="cs-section-title">Build it, read the risk, place it. Without leaving Upstox.</h2>
+              <p class="cs-section-subtitle">The Strategy Builder lets a trader pick legs straight from the option chain, read the payoff, Greeks and margin for the whole strategy, and review every order in one summary before placing, without opening a second app.</p>
+              <div class="cs-visual cs-visual--hero cs-shots cs-shots--3"><figure class="cs-phone" aria-labelledby="osb-cap-1"><div class="cs-phone__screen"><span class="cs-phone__media"><img src="/assets/osb/osb-chain.webp?v=2" width="720" height="1600" alt="option chain with Buy and Sell open on two strikes and four legs added" loading="lazy" decoding="async" /></span></div><figcaption class="cs-phone__cap"><span class="cs-phone__label" id="osb-cap-1">Pick legs on the chain</span></figcaption></figure><figure class="cs-phone" aria-labelledby="osb-cap-2"><div class="cs-phone__screen"><span class="cs-phone__media"><img src="/assets/osb/osb-scrub.webp?v=2" width="720" height="1600" alt="payoff graph of an Iron Condor, scrubbed to show the index value and P&amp;L at that point" loading="lazy" decoding="async" /></span></div><figcaption class="cs-phone__cap"><span class="cs-phone__label" id="osb-cap-2">Read the payoff</span></figcaption></figure><figure class="cs-phone" aria-labelledby="osb-cap-3"><div class="cs-phone__screen"><span class="cs-phone__media"><img src="/assets/osb/osb-summary.webp?v=2" width="720" height="1600" alt="order summary with four orders, trade value, charges and a Swipe to place order(s) control" loading="lazy" decoding="async" /></span></div><figcaption class="cs-phone__cap"><span class="cs-phone__label" id="osb-cap-3">Review the summary</span></figcaption></figure></div>
               <div class="cs-flow">
                 <div class="cs-flow__node">
                   <div class="cs-flow__node-title">Underlying</div>
@@ -313,42 +342,43 @@
             <!-- ===== Core Flows ===== -->
             <section class="cs-section" id="core-flows" data-reveal>
               <span class="cs-eyebrow">Core Flows</span>
-              <h3 class="cs-section-title">The flows that make it work.</h3>
-              <p class="cs-section-subtitle">Five moves cover almost everything a trader does in the builder.</p>
+              <h2 class="cs-section-title">The flows that make it work.</h2>
+              <p class="cs-section-subtitle">Five moves take a trader from opening the builder to sending the order.</p>
+              <p class="cs-media-note">The recordings are trimmed for length, and the touch marks were added afterwards.</p>
 
               <div class="cs-solution-block" data-reveal>
                 <div class="cs-solution-block__label">
                   <div class="cs-solution-block__number">01</div>
-                  <div class="cs-solution-block__tag">Workspace</div>
+                  <div class="cs-solution-block__tag">Entry</div>
                 </div>
                 <div class="cs-solution-block__body">
-                  <h3>A screen just for building</h3>
-                  <p>Full screen, one job. Traders add legs one at a time and the layout tightens as they go. Plenty of room at the start, a working cockpit by leg four.</p>
-                  <div class="cs-solution-block__visual"></div>
+                  <h3>Start from the chain you already know</h3>
+                  <p>Strategy Builder opens from the Options tab on a short intro, and Create Strategy drops traders onto the option chain they already use to read prices.</p>
+                  <div class="cs-solution-block__visual cs-shots cs-shots--1"><figure class="cs-phone cs-phone--video" aria-labelledby="osb-cap-4"><div class="cs-phone__screen"><span class="cs-phone__media"><img src="/assets/osb/osb-entry-poster.webp?v=2" width="720" height="1600" alt="" loading="lazy" decoding="async" /><video muted loop playsinline preload="none" data-src="/assets/osb/osb-entry.mp4?v=2" aria-hidden="true"></video></span></div><figcaption class="cs-phone__cap"><button class="cs-phone__toggle" type="button" hidden data-cursor="36" aria-label="Play recording: The intro, then Create Strategy"><span class="cs-phone__icon" aria-hidden="true"></span></button><span class="cs-phone__label" id="osb-cap-4">The intro, then Create Strategy</span></figcaption></figure></div>
                 </div>
               </div>
 
               <div class="cs-solution-block" data-reveal>
                 <div class="cs-solution-block__label">
                   <div class="cs-solution-block__number">02</div>
-                  <div class="cs-solution-block__tag">Graph</div>
+                  <div class="cs-solution-block__tag">Legs</div>
                 </div>
                 <div class="cs-solution-block__body">
-                  <h3>The payoff graph never moves</h3>
-                  <p>Anchored in one spot, full-width, and scrubbable along the curve. Change a strike, watch the P&amp;L shift. It&apos;s the fastest way to feel the trade before you place it.</p>
-                  <div class="cs-solution-block__visual"></div>
+                  <h3>Pick legs where the prices are</h3>
+                  <p>Tap any strike for Buy and Sell, so each leg is two taps, with a running count of legs added at the top. One tap on the payoff button then opens the builder with every leg in place.</p>
+                  <div class="cs-solution-block__visual cs-shots cs-shots--1"><figure class="cs-phone cs-phone--video" aria-labelledby="osb-cap-5"><div class="cs-phone__screen"><span class="cs-phone__media"><img src="/assets/osb/osb-workspace-poster.webp?v=2" width="720" height="1600" alt="" loading="lazy" decoding="async" /><video muted loop playsinline preload="none" data-src="/assets/osb/osb-workspace.mp4?v=2" aria-hidden="true"></video></span></div><figcaption class="cs-phone__cap"><button class="cs-phone__toggle" type="button" hidden data-cursor="36" aria-label="Play recording: Four legs, picked from the chain"><span class="cs-phone__icon" aria-hidden="true"></span></button><span class="cs-phone__label" id="osb-cap-5">Four legs, picked from the chain</span></figcaption></figure></div>
                 </div>
               </div>
 
               <div class="cs-solution-block" data-reveal>
                 <div class="cs-solution-block__label">
                   <div class="cs-solution-block__number">03</div>
-                  <div class="cs-solution-block__tag">Entry</div>
+                  <div class="cs-solution-block__tag">Graph</div>
                 </div>
                 <div class="cs-solution-block__body">
-                  <h3>Blank canvas or named strategy</h3>
-                  <p>Start from scratch or pick an Iron Condor, Bull Call Spread, or Butterfly. Either route lands in the same builder, so nothing has to be relearned.</p>
-                  <div class="cs-solution-block__visual"></div>
+                  <h3>A payoff graph you can scrub</h3>
+                  <p>Full-width and touchable: drag along the curve to read the index level, today&apos;s P&amp;L and the P&amp;L at expiry at that point. Adjust lets traders change days to expiry and volatility, and the curve redraws for each change before they commit.</p>
+                  <div class="cs-solution-block__visual cs-shots cs-shots--1"><figure class="cs-phone cs-phone--video" aria-labelledby="osb-cap-6"><div class="cs-phone__screen"><span class="cs-phone__media"><img src="/assets/osb/osb-graph-poster.webp?v=2" width="720" height="1600" alt="" loading="lazy" decoding="async" /><video muted loop playsinline preload="none" data-src="/assets/osb/osb-graph.mp4?v=2" aria-hidden="true"></video></span></div><figcaption class="cs-phone__cap"><button class="cs-phone__toggle" type="button" hidden data-cursor="36" aria-label="Play recording: Scrub the curve, then try what-ifs"><span class="cs-phone__icon" aria-hidden="true"></span></button><span class="cs-phone__label" id="osb-cap-6">Scrub the curve, then try what-ifs</span></figcaption></figure></div>
                 </div>
               </div>
 
@@ -359,8 +389,8 @@
                 </div>
                 <div class="cs-solution-block__body">
                   <h3>Depth on demand</h3>
-                  <p>Greeks, margin breakup, per-leg breakeven: all there, none of it in your face. Beginners aren&apos;t overwhelmed; pros tap once and get the maths.</p>
-                  <div class="cs-solution-block__visual"></div>
+                  <p>The Payoff tab holds the graph and the numbers that decide a trade: max profit, max loss, breakevens and net Greeks, with the margin required pinned to the bottom of the screen. Greeks for each leg and a P&amp;L table by target price are one tab away. Beginners aren&apos;t overwhelmed; pros tap once and get the maths.</p>
+                  <div class="cs-solution-block__visual cs-shots cs-shots--1"><figure class="cs-phone cs-phone--video" aria-labelledby="osb-cap-7"><div class="cs-phone__screen"><span class="cs-phone__media"><img src="/assets/osb/osb-layering-poster.webp?v=2" width="720" height="1600" alt="" loading="lazy" decoding="async" /><video muted loop playsinline preload="none" data-src="/assets/osb/osb-layering.mp4?v=2" aria-hidden="true"></video></span></div><figcaption class="cs-phone__cap"><button class="cs-phone__toggle" type="button" hidden data-cursor="36" aria-label="Play recording: Greeks for each leg, one tab away"><span class="cs-phone__icon" aria-hidden="true"></span></button><span class="cs-phone__label" id="osb-cap-7">Greeks for each leg, one tab away</span></figcaption></figure></div>
                 </div>
               </div>
 
@@ -370,9 +400,9 @@
                   <div class="cs-solution-block__tag">Order</div>
                 </div>
                 <div class="cs-solution-block__body">
-                  <h3>One review screen, every leg</h3>
-                  <p>Before placing, you see all of it: legs, margin, net premium, worst case. One tap places the whole basket, and partial fills tell you what&apos;s live and what to do next.</p>
-                  <div class="cs-solution-block__visual"></div>
+                  <h3>One summary before the swipe</h3>
+                  <p>A stop-loss and target can be set for the whole strategy before it goes out. The summary then lists how many orders will be sent, the funds required and the charges, above a single swipe-to-place control.</p>
+                  <div class="cs-solution-block__visual cs-shots cs-shots--1"><figure class="cs-phone cs-phone--video" aria-labelledby="osb-cap-8"><div class="cs-phone__screen"><span class="cs-phone__media"><img src="/assets/osb/osb-order-poster.webp?v=2" width="720" height="1600" alt="" loading="lazy" decoding="async" /><video muted loop playsinline preload="none" data-src="/assets/osb/osb-order.mp4?v=2" aria-hidden="true"></video></span></div><figcaption class="cs-phone__cap"><button class="cs-phone__toggle" type="button" hidden data-cursor="36" aria-label="Play recording: Stop-loss and target, then the summary"><span class="cs-phone__icon" aria-hidden="true"></span></button><span class="cs-phone__label" id="osb-cap-8">Stop-loss and target, then the summary</span></figcaption></figure></div>
                 </div>
               </div>
             </section>
@@ -380,7 +410,7 @@
             <!-- ===== Research ===== -->
             <section class="cs-section" id="research" data-reveal>
               <span class="cs-eyebrow">Research</span>
-              <h3 class="cs-section-title">18 traders, three very different jobs.</h3>
+              <h2 class="cs-section-title">18 traders, three very different jobs.</h2>
               <p class="cs-section-subtitle">Same app, three levels of trader, three different things they needed from it.</p>
               <div class="cs-card-grid" data-stagger>
                 <div class="cs-card">
@@ -417,7 +447,7 @@
             <!-- ===== Exploring the Landscape ===== -->
             <section class="cs-section" id="exploring" data-reveal>
               <span class="cs-eyebrow">Exploring the Landscape</span>
-              <h3 class="cs-section-title">Everyone solved a piece; nobody solved all of it.</h3>
+              <h2 class="cs-section-title">Everyone solved a piece; nobody solved all of it.</h2>
               <div class="cs-compare-grid" data-stagger>
                 <div class="cs-card">
                   <div class="cs-card__tag">Competitor</div>
@@ -425,7 +455,7 @@
                   <div class="cs-card__label">Strengths</div>
                   <p class="cs-card__text">Deep analytical tools and a real reputation among serious options traders.</p>
                   <div class="cs-card__label">Weaknesses</div>
-                  <p class="cs-card__text">Ends where trading begins. You plan there and execute somewhere else.</p>
+                  <p class="cs-card__text">In our sessions, traders planned here and then switched to Upstox to place the trade.</p>
                 </div>
                 <div class="cs-card">
                   <div class="cs-card__tag">Competitor</div>
@@ -441,11 +471,11 @@
                   <div class="cs-card__label">Strengths</div>
                   <p class="cs-card__text">The best charts in the world, plus community, scripts, and custom indicators.</p>
                   <div class="cs-card__label">Weaknesses</div>
-                  <p class="cs-card__text">Nothing built for the Indian options market. Anything but charting feels misplaced.</p>
+                  <p class="cs-card__text">Charting comes first. Options analysis and placing the trade sit outside its core flow.</p>
                 </div>
               </div>
 
-              <h3 class="cs-eyebrow" style="margin-top: var(--space-2xl)">Why one screen</h3>
+              <h3 class="cs-eyebrow" style="margin-top: var(--space-2xl)">Why build it into Upstox</h3>
               <div class="cs-card-grid" data-stagger>
                 <div class="cs-card">
                   <div class="cs-card__title">Enhance the core app</div>
@@ -453,11 +483,11 @@
                 </div>
                 <div class="cs-card">
                   <div class="cs-card__title">Play to our strength</div>
-                  <p class="cs-card__text">Upstox already owns execution. Attaching decision-making to it is the natural moat.</p>
+                  <p class="cs-card__text">Upstox already owns execution. Putting the decision next to it is the obvious moat.</p>
                 </div>
                 <div class="cs-card">
                   <div class="cs-card__title">Cheaper to win</div>
-                  <p class="cs-card__text">One well-designed screen beats a separate analytics product on cost and adoption.</p>
+                  <p class="cs-card__text">One well-designed flow beats a separate analytics product on cost and adoption.</p>
                 </div>
               </div>
             </section>
@@ -465,7 +495,7 @@
             <!-- ===== Prototyping & Testing ===== -->
             <section class="cs-section" id="prototyping" data-reveal>
               <span class="cs-eyebrow">Prototyping &amp; Testing</span>
-              <h3 class="cs-section-title">Five rounds, each tested and cut or kept.</h3>
+              <h2 class="cs-section-title">Five rounds, each tested and cut or kept.</h2>
               <p class="cs-section-subtitle">We put each round in front of 12 traders, four at each skill level, and watched where they hesitated.</p>
 
               <div class="cs-timeline">
@@ -482,7 +512,7 @@
                 <div class="cs-timeline__item">
                   <div class="cs-timeline__version">V5</div>
                   <div class="cs-timeline__label">Risk, felt before the order</div>
-                  <p class="cs-timeline__text">The confirmation screen felt cold and people hesitated. A card showing worst case, best case, and breakeven moved the risk to before the tap.</p>
+                  <p class="cs-timeline__text">The confirmation screen felt cold and people hesitated. A card showing worst case, best case, and breakeven put the risk in front of them before the order.</p>
                 </div>
               </div>
 
@@ -505,7 +535,7 @@
             <!-- ===== Design Decisions ===== -->
             <section class="cs-section" id="decisions" data-reveal>
               <span class="cs-eyebrow">Design Decisions</span>
-              <h3 class="cs-section-title">The calls that shaped the build.</h3>
+              <h2 class="cs-section-title">The calls that shaped the build.</h2>
               <p class="cs-section-subtitle">The two hardest, and why they went the way they did.</p>
 
               <div class="cs-solution-block" data-reveal>
@@ -517,10 +547,10 @@
                   <h3>A dedicated screen, not a modal</h3>
                   <div class="cs-decision">
                     <div class="cs-decision__row"><span class="cs-decision__key">Decision</span><p>Give the builder its own full screen instead of a modal over the option chain.</p></div>
-                    <div class="cs-decision__row"><span class="cs-decision__key">Why</span><p>In testing, a modal kept traders anchored to the chain and they treated the builder as a lookup, not a workspace. A dedicated screen was the only version where people committed to constructing a multi-leg strategy.</p></div>
+                    <div class="cs-decision__row"><span class="cs-decision__key">Why</span><p>In testing, a modal kept traders anchored to the chain and they treated the builder as a lookup, not a workspace. Only on a dedicated screen did people actually commit to building a multi-leg strategy.</p></div>
                     <div class="cs-decision__row"><span class="cs-decision__key">Rejected</span><p>A bottom sheet. It capped at two legs before the payoff graph got squeezed off-screen.</p></div>
                   </div>
-                  <div class="cs-solution-block__visual"></div>
+                  <div class="cs-solution-block__visual cs-shots cs-shots--2 cs-shots--zoom"><figure class="cs-phone" aria-labelledby="osb-cap-9"><div class="cs-phone__screen"><span class="cs-phone__media"><img src="/assets/osb/osb-builder.webp?v=2" width="720" height="1600" alt="builder screen with four legs, net premium and the Payoff, P&amp;L Table and Greeks tabs" loading="lazy" decoding="async" /></span></div><figcaption class="cs-phone__cap"><span class="cs-phone__label" id="osb-cap-9">Every leg and the net premium up top</span></figcaption></figure><figure class="cs-phone" aria-labelledby="osb-cap-10"><div class="cs-phone__screen"><span class="cs-phone__media"><img src="/assets/osb/osb-payoff.webp?v=2" width="720" height="1600" alt="builder scrolled to the full-width payoff graph, net Greeks, max profit, max loss and breakevens" loading="lazy" decoding="async" /></span></div><figcaption class="cs-phone__cap"><span class="cs-phone__label" id="osb-cap-10">Payoff and risk numbers below</span></figcaption></figure></div>
                 </div>
               </div>
 
@@ -532,11 +562,11 @@
                 <div class="cs-solution-block__body">
                   <h3>Progressive disclosure over one dense screen</h3>
                   <div class="cs-decision">
-                    <div class="cs-decision__row"><span class="cs-decision__key">Decision</span><p>Keep the decision-critical view visible and put Greeks and margin one tap away.</p></div>
+                    <div class="cs-decision__row"><span class="cs-decision__key">Decision</span><p>Keep the payoff and the headline numbers on the default tab, and put per-leg Greeks, the P&amp;L table and the what-if sliders one tap away.</p></div>
                     <div class="cs-decision__row"><span class="cs-decision__key">Why</span><p>The first prototype showed everything at once and users bounced. Layering cut density by about 40% and matched how people actually read a trade.</p></div>
                     <div class="cs-decision__row"><span class="cs-decision__key">Rejected</span><p>A single dense &ldquo;pro&rdquo; screen. Even advanced traders wanted speed and confidence over everything-at-once.</p></div>
                   </div>
-                  <div class="cs-solution-block__visual"></div>
+                  <div class="cs-solution-block__visual cs-shots cs-shots--2 cs-shots--zoom"><figure class="cs-phone" aria-labelledby="osb-cap-11"><div class="cs-phone__screen"><span class="cs-phone__media"><img src="/assets/osb/osb-greeks.webp?v=2" width="720" height="1600" alt="Greeks tab listing delta, theta, gamma and vega for each of the four legs" loading="lazy" decoding="async" /></span></div><figcaption class="cs-phone__cap"><span class="cs-phone__label" id="osb-cap-11">Greeks for each leg</span></figcaption></figure><figure class="cs-phone cs-phone--focus-bottom" aria-labelledby="osb-cap-12"><div class="cs-phone__screen"><span class="cs-phone__media"><img src="/assets/osb/osb-adjust.webp?v=2" width="720" height="1600" alt="Adjust sheet with days to expiry, implied volatility and underlying sliders" loading="lazy" decoding="async" /></span></div><figcaption class="cs-phone__cap"><span class="cs-phone__label" id="osb-cap-12">What-if sliders</span></figcaption></figure></div>
                 </div>
               </div>
             </section>
@@ -544,8 +574,8 @@
             <!-- ===== Impact ===== -->
             <section class="cs-section" id="impact" data-reveal>
               <span class="cs-eyebrow">Impact</span>
-              <h3 class="cs-section-title">First quarter after launch.</h3>
-              <p class="cs-section-subtitle">Measured on the active F&amp;O cohort. The builder shipped alongside an in-app education push, so it was a necessary part of these moves, not the sole cause.</p>
+              <h2 class="cs-section-title">First quarter after launch.</h2>
+              <p class="cs-section-subtitle">Measured on the active F&amp;O cohort. The builder shipped alongside an in-app education push, so it was a necessary part of these numbers, though not the only cause.</p>
               <div class="cs-metrics" data-stagger>
                 <div class="cs-metric-card">
                   <div class="cs-metric-card__number">228K+</div>
@@ -565,20 +595,20 @@
             <!-- ===== Reflection ===== -->
             <section class="cs-section" id="reflection" data-reveal>
               <span class="cs-eyebrow">Reflection</span>
-              <h3 class="cs-section-title">What I learned.</h3>
+              <h2 class="cs-section-title">What I learned.</h2>
               <div class="cs-learnings">
                 <div class="cs-learning" data-reveal>
                   <div class="cs-learning__number"></div>
                   <div>
                     <h3 class="cs-learning__title">In fintech, the UI is the decision</h3>
-                    <p class="cs-learning__text">Every pixel is either helping someone risk money more clearly or getting in the way. Design for what happens after the tap, not the tap itself.</p>
+                    <p class="cs-learning__text">Every pixel either helps someone see what they&apos;re risking or gets in the way. I design for what happens after the tap.</p>
                   </div>
                 </div>
                 <div class="cs-learning" data-reveal>
                   <div class="cs-learning__number"></div>
                   <div>
                     <h3 class="cs-learning__title">Show less, always</h3>
-                    <p class="cs-learning__text">Showing everything made people less confident, not more. Traders wanted control over what came into view and when. Layer the information; let them pull.</p>
+                    <p class="cs-learning__text">Showing everything made people less sure of themselves. Traders wanted control over what came into view and when. Layer the information; let them pull.</p>
                   </div>
                 </div>
                 <div class="cs-learning" data-reveal>
@@ -595,31 +625,43 @@
         </div>
 
         <!-- ===== Project Nav ===== -->
-        <div class="cs-project-nav cs-container" data-reveal>
-          <a class="cs-back-link" href="/work">
-            <span aria-hidden="true">&larr;</span>
-            <span>Back to all projects</span>
+        <!-- The four case studies loop: Account Opening leads back to Options. -->
+        <nav class="cs-project-nav cs-container" aria-label="More case studies" data-reveal>
+          <a class="cs-next-card cs-next-card--prev" href="/accountopening">
+            <span class="cs-next-card__thumb">
+              <img src="/assets/covers/Account%20opening.webp?v=2" srcset="/assets/covers/Account%20opening-800.webp 800w, /assets/covers/Account%20opening.webp?v=2 1800w" sizes="(min-width: 1520px) 152px, (min-width: 960px) 10vw, 96px" alt="" width="1800" height="1124" loading="lazy" decoding="async" />
+            </span>
+            <span class="cs-next-card__text">
+              <span class="cs-next-card__dir"><span aria-hidden="true">&larr;</span> Previous project</span>
+              <span class="cs-next-card__title">Simplifying Account Opening</span>
+            </span>
           </a>
-          <a class="cs-back-link" href="/homepage">
-            <span>Next project: Homepage Reimagined</span>
-            <span aria-hidden="true">&rarr;</span>
+          <a class="cs-next-card cs-next-card--next" href="/homepage">
+            <span class="cs-next-card__thumb">
+              <img src="/assets/covers/Home%20page.webp?v=2" srcset="/assets/covers/Home%20page-800.webp 800w, /assets/covers/Home%20page.webp?v=2 1800w" sizes="(min-width: 1520px) 152px, (min-width: 960px) 10vw, 96px" alt="" width="1800" height="1124" loading="lazy" decoding="async" />
+            </span>
+            <span class="cs-next-card__text">
+              <span class="cs-next-card__dir">Next project <span aria-hidden="true">&rarr;</span></span>
+              <span class="cs-next-card__title">Homepage Reimagined</span>
+            </span>
           </a>
-        </div>
+        </nav>
 
         <!-- ===== Closing ===== -->
         <section class="section closing-section cs-closing" id="contact" data-reveal>
           <div class="closing-panel glass-panel">
             <h2>Let&rsquo;s have a word?</h2>
             <p>
-              I take on freelance work and full-time roles. Fintech, healthtech,
-              and messy product problems especially welcome.
+              I&rsquo;m open to freelance projects, full-time opportunities, and
+              interesting product challenges. Got a problem worth solving?
+              I&rsquo;d love to hear about it.
             </p>
             <div class="closing-actions">
-              <a class="button button-primary magnetic" href="mailto:siddharthsingawne@gmail.com">
-                siddharthsingawne@gmail.com
+              <a class="button button-primary magnetic" data-slot="button" href="mailto:siddharthsingawne@gmail.com">
+                siddharthsingawne<wbr>@gmail.com
               </a>
               <button
-                class="button button-icon copy-button"
+                class="button button-icon copy-button" data-sound="copy"
                 type="button"
                 data-copy="siddharthsingawne@gmail.com"
                 aria-label="Copy email to clipboard"
@@ -722,7 +764,7 @@
             <span class="footer-arrow" aria-hidden="true"></span>
           </a>
         </div>
-        <p class="footer-note">Designed + Vibe Coded by Siddharth</p>
+        <p class="footer-note">This site uses Microsoft Clarity for anonymous usage analytics.</p>
       </footer>
     </div>
 
@@ -735,26 +777,134 @@
         links.forEach(function (l) { map[l.getAttribute("href").slice(1)] = l; });
         var visible = {};
         var order = Object.keys(map);
+        /* The deepest section in the band wins (a section scrolled to
+           lands at the band's top edge while the previous one still
+           shows). An empty band (a gap between sections, the footer, or a
+           jump that skipped past them) falls back to the last section
+           whose top has passed the band; above the first section (on the
+           cover) nothing is current, so the highlight clears instead of
+           going stale. */
+        var current;
+        function update() {
+          var active = null;
+          for (var i = order.length - 1; i >= 0; i--) {
+            if (visible[order[i]]) { active = order[i]; break; }
+          }
+          for (var j = order.length - 1; !active && j >= 0; j--) {
+            var sec = document.getElementById(order[j]);
+            if (sec && sec.getBoundingClientRect().top <= 110) active = order[j];
+          }
+          if (active === current) return;
+          current = active;
+          links.forEach(function (l) {
+            var on = l === map[active];
+            l.classList.toggle("is-active", on);
+            /* Screen readers hear which section is current, not just a colour change. */
+            if (on) l.setAttribute("aria-current", "true");
+            else l.removeAttribute("aria-current");
+          });
+        }
         var obs = new IntersectionObserver(
           function (entries) {
             entries.forEach(function (e) {
-              if (e.isIntersecting) visible[e.target.id] = true;
+              if (e.isIntersecting && e.intersectionRect.height > 0) visible[e.target.id] = true;
               else delete visible[e.target.id];
             });
-            var active = null;
-            for (var i = 0; i < order.length; i++) {
-              if (visible[order[i]]) { active = order[i]; break; }
-            }
-            links.forEach(function (l) { l.classList.remove("is-active"); });
-            if (active && map[active]) map[active].classList.add("is-active");
+            update();
           },
-          { rootMargin: "-100px 0px -55% 0px", threshold: 0 }
+          { rootMargin: "-110px 0px -55% 0px", threshold: 0 }
         );
         order.forEach(function (id) {
           var el = document.getElementById(id);
           if (el) obs.observe(el);
         });
+        /* The observer only fires when a section enters or leaves the band,
+           so a jump between two empty-band spots (footer to cover) would
+           skip it. A light, frame-throttled scroll check covers that. */
+        var queued = false;
+        window.addEventListener("scroll", function () {
+          if (queued) return;
+          queued = true;
+          requestAnimationFrame(function () { queued = false; update(); });
+        }, { passive: true });
       })();
     </script>
+    <script>
+      /* Phone screens. Recordings load when they come into view and play
+         while visible; each has its own pause/play button (WCAG 2.2.2), and
+         under reduced motion they wait for a press. Without this script the
+         posters still show (they are plain lazy images) and the pause
+         buttons stay hidden. (The click-to-enlarge view was removed on
+         2026-12-06 at the user's ask.) */
+      (function () {
+        var figs = Array.prototype.slice.call(document.querySelectorAll(".cs-phone"));
+        if (!figs.length) return;
+        var root = document.documentElement;
+        var mq = window.matchMedia ? matchMedia("(prefers-reduced-motion: reduce)") : null;
+        var calm = !!(mq && mq.matches);
+        var recs = [];
+
+        function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        function load(v) { if (!v.getAttribute("src")) v.src = v.getAttribute("data-src"); }
+        function label(rec, playing) {
+          rec.btn.setAttribute("aria-label", (playing ? "Pause recording: " : "Play recording: ") + rec.cap);
+          rec.btn.classList.toggle("is-paused", !playing);
+        }
+        /* Play a clip that is on screen, unless the visitor paused it, motion
+           is reduced, or the enlarged view is open. */
+        function auto(rec) {
+          if (rec.visible && !rec.held) { load(rec.v); play(rec.v); }
+        }
+        function recOf(v) {
+          for (var i = 0; i < recs.length; i++) if (recs[i].v === v) return recs[i];
+          return null;
+        }
+
+        figs.forEach(function (fig) {
+          var v = fig.querySelector("video");
+          if (!v) return;
+          var rec = {
+            v: v,
+            btn: fig.querySelector(".cs-phone__toggle"),
+            cap: fig.querySelector(".cs-phone__label").textContent,
+            held: calm,
+            visible: false
+          };
+          recs.push(rec);
+          rec.btn.hidden = false;
+          label(rec, false);
+          v.addEventListener("play", function () { label(rec, true); });
+          v.addEventListener("pause", function () { label(rec, false); });
+          rec.btn.addEventListener("click", function () {
+            if (v.paused) { rec.held = false; load(v); play(v); }
+            else { rec.held = true; v.pause(); }
+          });
+        });
+
+        if ("IntersectionObserver" in window) {
+          var seen = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+              var rec = recOf(e.target);
+              if (!rec) return;
+              rec.visible = e.isIntersecting;
+              if (rec.visible) auto(rec); else rec.v.pause();
+            });
+          }, { threshold: 0.35 });
+          recs.forEach(function (r) { seen.observe(r.v); });
+        }
+
+        /* The motion preference can change during a visit. */
+        function motionChanged() {
+          calm = mq.matches;
+          recs.forEach(function (r) { r.held = calm; if (calm) r.v.pause(); else auto(r); });
+        }
+        if (mq) {
+          if (mq.addEventListener) mq.addEventListener("change", motionChanged);
+          else if (mq.addListener) mq.addListener(motionChanged);
+        }
+
+      })();
+    </script>
+    <div class="cursor" aria-hidden="true"></div>
   </body>
 </html>

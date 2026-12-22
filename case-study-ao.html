@@ -5,44 +5,47 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Case study on Simplifying Account Opening at Upstox: taking a 24-step onboarding flow down to 16 without dropping compliance."
+      content="How I took the Upstox account opening flow from 24 steps to 16 without dropping a single compliance check."
     />
     <meta name="theme-color" content="#050505" />
     <title>Simplifying Account Opening · Upstox | Siddharth</title>
     <link
       rel="icon"
       type="image/svg+xml"
-      href="./assets/favicons/fav-light.svg"
+      href="/assets/favicons/fav-light.svg"
       media="(prefers-color-scheme: light)"
     />
     <link
       rel="icon"
       type="image/svg+xml"
-      href="./assets/favicons/fav-dark.svg"
+      href="/assets/favicons/fav-dark.svg"
       media="(prefers-color-scheme: dark)"
     />
-    <link rel="icon" type="image/svg+xml" href="./assets/favicons/fav-dark.svg" />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicons/fav-dark.svg" />
     <script>
-      (function () {
-        try {
-          var stored = localStorage.getItem("theme");
-          var theme =
-            stored === "light" || stored === "dark"
-              ? stored
-              : window.matchMedia("(prefers-color-scheme: light)").matches
-                ? "light"
-                : "dark";
-          document.documentElement.setAttribute("data-theme", theme);
-        } catch (e) {
-          document.documentElement.setAttribute("data-theme", "dark");
-        }
-      })();
-      /* Decide the loader's fate before first paint, so a repeat visit
-         never flashes the panel. is-loading also gates the page's
+      /* Decide the loader's fate before first paint: it plays on every
+         fresh load and refresh, and is skipped only when arriving through
+         one of our own links (the page transition covers that) or under
+         reduced motion. is-loading also gates the page's
          reveal animations so they do not play behind it. */
+      /* js: the reveal styles may hide content before the module runs.
+         Watchdog: if the scripts never start (network error, very old
+         browser), show the plain page after 8s instead of hidden sections. */
+      document.documentElement.classList.add("js");
+      setTimeout(function () {
+        if (!window.__sidBooted) document.documentElement.classList.remove("js", "pt-enter");
+      }, 8000);
       (function () {
         try {
-          var seen = sessionStorage.getItem("sid:loaded") === "1";
+          /* Arriving through one of our own links: cover the page from the
+             first frame; the page transition lifts this sheet away. */
+          var viaLink = sessionStorage.getItem("sid:pt") === "1";
+          if (viaLink) {
+            sessionStorage.removeItem("sid:pt");
+            if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+              document.documentElement.classList.add("pt-enter");
+          }
+          var seen = viaLink;
           var still = window.matchMedia("(prefers-reduced-motion: reduce)")
             .matches;
           document.documentElement.classList.add(
@@ -57,26 +60,24 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="preload"
-      href="./assets/fonts/tiempos/TiemposHeadline-Bold.otf"
-      as="font"
-      type="font/otf"
-      crossorigin
-    />
-    <link
-      rel="preload"
       as="style"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700&display=swap"
       onload="this.onload=null;this.rel='stylesheet'"
     />
     <noscript>
       <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700&display=swap"
         rel="stylesheet"
       />
     </noscript>
-    <link rel="stylesheet" href="styles.css?v=123" />
-    <link rel="stylesheet" href="case-study.css?v=26" />
-    <script defer src="script.js?v=42"></script>
+    <!-- Paint dark from the very first frame (before any stylesheet) -->
+    <style>html{background:#050505;color-scheme:dark}</style>
+    <link rel="stylesheet" href="/src/styles/site.css" />
+    <link rel="stylesheet" href="/src/styles/case-study.css" />
+    <link rel="stylesheet" href="/src/styles/cursor.css" />
+    <link rel="stylesheet" href="/src/styles/case-particles.css" />
+    <link rel="stylesheet" href="/src/styles/containers.css" />
+    <script type="module" src="/src/case.js"></script>
     <!-- Microsoft Clarity -->
     <script type="text/javascript">
       (function(c,l,a,r,i,t,y){
@@ -87,55 +88,50 @@
     </script>
     <noscript><style>.site-loader{display:none !important}</style></noscript>
   </head>
-  <body>
+  <body class="cs-theme-accountopening">
     <a class="skip-link" href="#top">Skip to content</a>
     <div class="site-loader" data-loader aria-hidden="true">
-      <div class="site-loader__mark">
-        <img class="site-loader__logo" src="./assets/Sid-logo.svg" alt="" />
-      </div>
       <p class="site-loader__count">
         <span data-loader-num>0</span><span class="site-loader__pct">%</span>
       </p>
     </div>
-    <canvas id="code-rain" aria-hidden="true"></canvas>
+    <canvas class="webgl" aria-hidden="true"></canvas>
     <div class="site-shell">
 
       <!-- ===== Header ===== -->
       <header class="site-header">
         <nav class="floating-nav glass-panel" aria-label="Primary navigation">
           <a class="nav-logo" href="/" aria-label="Siddharth home">
-            <img class="logo-mark" src="./assets/Sid-logo.svg" alt="Siddharth logo" />
+            <img class="logo-mark" src="/assets/Sid-logo.svg" alt="Siddharth logo" width="53" height="44" />
           </a>
           <div class="nav-links">
-            <a href="/work"><span data-text="Work">Work</span></a>
-            <a href="/highlights"><span data-text="Highlights">Highlights</span></a>
-            <a href="/about"><span data-text="About">About</span></a>
-            <a href="https://drive.google.com/file/d/1tf4_a-trdSXjQFLbAFXDJW-W_ELM4SUa/view?usp=drive_link" target="_blank" rel="noopener"><span data-text="Resume">Resume</span></a>
+            <a data-slot="nav-link" href="/work"><span data-text="Work">Work</span></a>
+            <a data-slot="nav-link" href="/highlights"><span data-text="Highlights">Highlights</span></a>
+            <a data-slot="nav-link" href="/about"><span data-text="About">About</span></a>
+            <a data-slot="nav-link" href="https://drive.google.com/file/d/1tf4_a-trdSXjQFLbAFXDJW-W_ELM4SUa/view?usp=drive_link" target="_blank" rel="noopener noreferrer"><span data-text="Resume">Resume</span></a>
           </div>
           <div class="nav-actions">
-            <button class="theme-toggle" type="button" aria-label="Switch to light theme">
-              <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5" />
-                <path
-                  d="M12 2.5V5M12 19v2.5M21.5 12H19M5 12H2.5M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8M18.7 18.7l-1.8-1.8M7.1 7.1L5.3 5.3"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                />
-              </svg>
-              <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path
-                  d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linejoin="round"
-                />
+            <button class="sound-toggle" type="button" data-sound-toggle data-sound="swoosh" aria-label="Turn sound off" aria-pressed="false">
+              <svg data-muted="false" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <mask id="sound-mask">
+                  <rect width="24" height="24" fill="white" />
+                  <path class="sound-slash" d="M2 2 22 22" pathLength="1" stroke="black" stroke-width="4" />
+                </mask>
+                <g mask="url(#sound-mask)">
+                  <path class="sound-speaker" d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" />
+                  <path class="sound-wave sound-wave-inner" d="M16 9a5 5 0 0 1 0 6" />
+                  <path class="sound-wave sound-wave-outer" d="M19.364 18.364a9 9 0 0 0 0-12.728" />
+                </g>
+                <path class="sound-slash" d="M2 2 22 22" pathLength="1" />
               </svg>
             </button>
-            <a class="button button-primary nav-cta magnetic" href="/contact">Get in touch</a>
+            <!-- Copy the email from any page, same chip as the home nav
+                 (site.css); hidden at 820px and below (the drawer has its own). -->
+            <a class="button button-primary nav-cta magnetic" data-slot="button" href="/contact">Get in touch</a>
           <button
             class="nav-toggle"
             type="button"
+            data-slot="drawer-trigger"
             aria-expanded="false"
             aria-controls="mobile-drawer"
             aria-label="Open navigation menu"
@@ -154,10 +150,26 @@
         </nav>
         <div class="mobile-drawer-shell" id="mobile-drawer">
           <div class="mobile-drawer glass-panel">
-            <a class="mobile-drawer-link" href="/work">Work</a>
-            <a class="mobile-drawer-link" href="/highlights">Highlights</a>
-            <a class="mobile-drawer-link" href="/about">About</a>
-            <a class="mobile-drawer-link" href="https://drive.google.com/file/d/1tf4_a-trdSXjQFLbAFXDJW-W_ELM4SUa/view?usp=drive_link" target="_blank" rel="noopener">Resume</a>
+            <a class="mobile-drawer-link" data-slot="drawer-link" href="/work">Work</a>
+            <a class="mobile-drawer-link" data-slot="drawer-link" href="/highlights">Highlights</a>
+            <a class="mobile-drawer-link" data-slot="drawer-link" href="/about">About</a>
+            <a class="mobile-drawer-link" data-slot="drawer-link" href="https://drive.google.com/file/d/1tf4_a-trdSXjQFLbAFXDJW-W_ELM4SUa/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Resume</a>
+            <button class="mobile-drawer-copy copy-button" data-sound="copy" type="button" data-copy="siddharthsingawne@gmail.com" aria-label="Copy email to clipboard">
+              <span class="mobile-drawer-copy-text">
+                <span class="copy-text" data-idle="Copy email" data-done="Email copied">Copy email</span>
+                <span class="mobile-drawer-copy-address">siddharthsingawne@gmail.com</span>
+              </span>
+              <span class="mobile-drawer-copy-icon" aria-hidden="true">
+                <svg class="copy-icon copy-icon-default" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666" />
+                  <path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1" />
+                </svg>
+                <svg class="copy-icon copy-icon-check" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12l5 5l10 -10" />
+                </svg>
+              </span>
+              <span class="sr-only copy-live" aria-live="polite"></span>
+            </button>
             <a class="button button-primary mobile-drawer-cta" href="/contact">Get in touch</a>
           </div>
         </div>
@@ -173,7 +185,7 @@
             <a class="cs-toc__link" href="#problem">Problem</a>
             <a class="cs-toc__link" href="#opportunity">Opportunity</a>
             <a class="cs-toc__link" href="#solution">Solution</a>
-            <a class="cs-toc__link" href="#core-flows">Core Flows</a>
+            <a class="cs-toc__link" href="#core-flows">Key Changes</a>
             <a class="cs-toc__link" href="#research">Research</a>
             <a class="cs-toc__link" href="#exploring">Exploring the Landscape</a>
             <a class="cs-toc__link" href="#prototyping">Prototyping &amp; Testing</a>
@@ -186,11 +198,16 @@
           <div class="cs-doc__body">
 
             <!-- ===== Cover ===== -->
+            <a class="cs-back-link cs-work-link" href="/work">
+              <span aria-hidden="true">&larr;</span>
+              <span>Work</span>
+            </a>
             <header class="cs-hero cs-doc-hero" data-reveal>
-              <h2 class="cs-hero__title">Simplifying Account Opening</h2>
+              <h1 class="cs-hero__title">Simplifying Account Opening</h1>
               <p class="cs-hero__intro">The Upstox account opening flow was 24 screens. We got it to 16 without dropping a single compliance check. This is how.</p>
               <div class="cs-hero__image cs-hero__image--media">
-                <img class="cs-hero__media" src="./assets/covers/Account%20opening.webp?v=2" alt="Simplifying Account Opening preview" decoding="async" onerror="this.style.display='none'" />
+                <img class="cs-hero__media" src="/assets/covers/Account%20opening.webp?v=2" srcset="/assets/covers/Account%20opening-800.webp 800w, /assets/covers/Account%20opening-1200.webp 1200w, /assets/covers/Account%20opening.webp?v=2 1800w" sizes="(max-width: 820px) calc(100vw - 42px), min(70vw, 1002px)" width="1800" height="1124" alt="Simplifying Account Opening preview" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false" />
+                <p class="cs-hero__fallback" hidden>Simplifying Account Opening preview (image unavailable)</p>
               </div>
               <div class="cs-meta cs-meta--row">
                 <div class="cs-meta__item">
@@ -209,14 +226,26 @@
                   <div class="cs-meta__label">Skills</div>
                   <div class="cs-meta__value">Product Design, UX Research, Interaction</div>
                 </div>
+                <div class="cs-meta__item cs-meta__item--outcome">
+                  <div class="cs-meta__label">Outcome</div>
+                  <div class="cs-meta__value">24 &rarr; 16 steps, 41% shorter onboarding</div>
+                </div>
               </div>
+              <dl class="cs-tldr">
+                <dt class="cs-tldr__key">Problem</dt>
+                <dd class="cs-tldr__val">Opening an account took 24 screens, and about a quarter of starters never reached a first trade. The PAN and DOB screens alone lost 22% of starters.</dd>
+                <dt class="cs-tldr__key">My role</dt>
+                <dd class="cs-tldr__val">Product Designer over 4 weeks, with PM, engineering, compliance and research: walked ten competitor flows, read four months of drop-off data, and rebuilt the flow.</dd>
+                <dt class="cs-tldr__key">Outcome</dt>
+                <dd class="cs-tldr__val"><strong>24 &rarr; 16 steps</strong> without dropping a compliance check, identity asks cut from 3 to 1, and a <strong>41%</strong> shorter median onboarding time.</dd>
+              </dl>
             </header>
 
             <!-- ===== Overview ===== -->
             <section class="cs-section" id="overview" data-reveal>
               <span class="cs-eyebrow">Overview</span>
-              <h3 class="cs-section-title">Take the first thing every user does and make it shorter.</h3>
-              <p class="cs-section-subtitle">Account opening is the first thing every Upstox user does. If they can&apos;t get through it, nothing else matters. I audited every screen, read four months of drop-off data, and rebuilt the flow around two ideas: fewer steps, and one clear ask at a time.</p>
+              <h2 class="cs-section-title">Take the first thing every user does and make it shorter.</h2>
+              <p class="cs-section-subtitle">Every Upstox user starts here. If they can&apos;t get through it, nothing else matters. I audited every screen, read four months of drop-off data, and rebuilt the flow around two ideas: fewer steps, and one clear ask at a time.</p>
               <div class="cs-card-grid" data-stagger>
                 <div class="cs-card">
                   <div class="cs-card__title">Audit the field</div>
@@ -236,15 +265,15 @@
             <!-- ===== Problem ===== -->
             <section class="cs-section" id="problem" data-reveal>
               <span class="cs-eyebrow">Problem</span>
-              <h3 class="cs-section-title">Twenty-four steps, and the identity screens were a cliff.</h3>
+              <h2 class="cs-section-title">Twenty-four steps, and the identity screens were a cliff.</h2>
               <div class="cs-content cs-prose">
                 <p>Five things kept showing up in the data:</p>
                 <ul>
                   <li>Twenty-four steps, with branches. Nobody knew how much longer they had to go.</li>
-                  <li>Two big cliffs in the drop-off chart. PAN and DOB were losing 22% of starters. Personal Details lost another 18%.</li>
+                  <li>Two big cliffs in the drop-off data. PAN and DOB were losing 22% of starters. Personal Details lost another 18%.</li>
                   <li>We were asking for identity four times: PAN, then DOB, then Digilocker, then Aadhaar. Overlapping data, four ways to fail.</li>
                   <li>Micro-screens made decisions bigger than they needed to be. Picking a segment, a plan, a payment mode: each its own screen, each a chance to bail.</li>
-                  <li>The screen at the end of the flow read like a receipt. No warmth, no product, no Upstox.</li>
+                  <li>The screen at the end of the flow read like a receipt. Nothing about it felt like Upstox.</li>
                 </ul>
               </div>
             </section>
@@ -252,8 +281,8 @@
             <!-- ===== Opportunity ===== -->
             <section class="cs-section" id="opportunity" data-reveal>
               <span class="cs-eyebrow">Opportunity</span>
-              <h3 class="cs-section-title">A quarter of starters never reach a first trade.</h3>
-              <p class="cs-section-subtitle">Roughly a quarter of the people who started a session never got to a first trade. That&apos;s the cost of the current flow, and it multiplies across millions of new accounts a year.</p>
+              <h2 class="cs-section-title">A quarter of starters never reach a first trade.</h2>
+              <p class="cs-section-subtitle">Roughly a quarter of the people who started a session never got to a first trade. That was the cost of the old flow, and it multiplies across millions of new accounts a year.</p>
               <div class="cs-card-grid" data-stagger>
                 <div class="cs-card">
                   <div class="cs-card__tag">01</div>
@@ -268,7 +297,7 @@
                 <div class="cs-card">
                   <div class="cs-card__tag">03</div>
                   <div class="cs-card__title">First to feel calm and fast</div>
-                  <p class="cs-card__text">Across the market, light flows were long and short flows felt heavy. Nobody had been both. That gap was ours to take.</p>
+                  <p class="cs-card__text">Across the market, light flows were long and short flows felt heavy. Nobody had managed both, so that&apos;s the gap we went after.</p>
                 </div>
               </div>
             </section>
@@ -276,9 +305,9 @@
             <!-- ===== Solution ===== -->
             <section class="cs-section" id="solution" data-reveal>
               <span class="cs-eyebrow">Solution</span>
-              <h3 class="cs-section-title">Sixteen steps, one clear ask at a time.</h3>
-              <p class="cs-section-subtitle">The rebuilt flow keeps every mandated capture but folds the redundant asks together and reads as six plain chapters, in the order you actually walk through them.</p>
-              <div class="cs-visual cs-visual--hero"></div>
+              <h2 class="cs-section-title">Sixteen steps, one clear ask at a time.</h2>
+              <p class="cs-section-subtitle">The new flow keeps every mandated capture, folds the repeated asks together, and splits into six plain chapters, in the order you actually hit them.</p>
+              <div class="cs-visual cs-visual--hero cs-shots cs-shots--3"><figure class="cs-phone" aria-labelledby="ao-cap-1"><div class="cs-phone__screen"><span class="cs-phone__media"><img src="/assets/ao/ao-pan.webp?v=1" width="720" height="1600" alt="Confirm your PAN details: PAN number and date of birth on one screen, with KYC consent" loading="lazy" decoding="async" /></span></div><figcaption class="cs-phone__cap"><span class="cs-phone__label" id="ao-cap-1">Confirm PAN once</span></figcaption></figure><figure class="cs-phone" aria-labelledby="ao-cap-2"><div class="cs-phone__screen"><span class="cs-phone__media"><img src="/assets/ao/ao-sign-drawn.webp?v=1" width="720" height="1600" alt="Draw your signature screen, with the PAN card shown above the drawing area" loading="lazy" decoding="async" /></span></div><figcaption class="cs-phone__cap"><span class="cs-phone__label" id="ao-cap-2">Sign as on your PAN</span></figcaption></figure><figure class="cs-phone" aria-labelledby="ao-cap-3"><div class="cs-phone__screen"><span class="cs-phone__media"><img src="/assets/ao/ao-upi.webp?v=1" width="720" height="1600" alt="Verify your bank account via UPI, with Google Pay, PhonePe, Cred and other UPI apps" loading="lazy" decoding="async" /></span></div><figcaption class="cs-phone__cap"><span class="cs-phone__label" id="ao-cap-3">UPI first</span></figcaption></figure></div>
               <div class="cs-flow">
                 <div class="cs-flow__node">
                   <div class="cs-flow__node-title">Registration</div>
@@ -301,8 +330,8 @@
                 </div>
                 <div class="cs-flow__connector"></div>
                 <div class="cs-flow__node">
-                  <div class="cs-flow__node-title">Sign &amp; Picture</div>
-                  <div class="cs-flow__node-desc">Landscape sign, guided selfie</div>
+                  <div class="cs-flow__node-title">Signature</div>
+                  <div class="cs-flow__node-desc">Drawn on screen, matched to PAN</div>
                 </div>
                 <div class="cs-flow__connector"></div>
                 <div class="cs-flow__node">
@@ -312,11 +341,12 @@
               </div>
             </section>
 
-            <!-- ===== Core Flows ===== -->
+            <!-- ===== Key Changes ===== -->
             <section class="cs-section" id="core-flows" data-reveal>
-              <span class="cs-eyebrow">Core Flows</span>
-              <h3 class="cs-section-title">The six moves that carried the redesign.</h3>
+              <span class="cs-eyebrow">Key Changes</span>
+              <h2 class="cs-section-title">The six moves that carried the redesign.</h2>
               <p class="cs-section-subtitle">The regulator&apos;s captures were fixed. These are the steps we&apos;d added on top, reworked or removed.</p>
+              <p class="cs-media-note">Screens are from the final Android designs; names and numbers in them are sample data.</p>
 
               <div class="cs-solution-block" data-reveal>
                 <div class="cs-solution-block__label">
@@ -325,8 +355,8 @@
                 </div>
                 <div class="cs-solution-block__body">
                   <h3>One identity moment instead of three</h3>
-                  <p>The NSDL PAN check runs quietly in the background and users go straight into Digilocker. PAN and DOB no longer need their own screen. If the check fails, we ask inline. Three screens become one.</p>
-                  <div class="cs-solution-block__visual"></div>
+                  <p>PAN and date of birth now share one screen. The NSDL check runs quietly in the background while people move on to DigiLocker, where a single Aadhaar OTP fills in the rest. If the check fails, we ask inline. Three screens become one.</p>
+                  <div class="cs-solution-block__visual cs-shots cs-shots--2"><figure class="cs-phone" aria-labelledby="ao-cap-4"><div class="cs-phone__screen"><span class="cs-phone__media"><img src="/assets/ao/ao-digilocker.webp?v=1" width="720" height="1600" alt="DigiLocker sign-in asking for the Aadhaar OTP, inside the account-opening flow" loading="lazy" decoding="async" /></span></div><figcaption class="cs-phone__cap"><span class="cs-phone__label" id="ao-cap-4">Aadhaar through DigiLocker</span></figcaption></figure><figure class="cs-phone" aria-labelledby="ao-cap-5"><div class="cs-phone__screen"><span class="cs-phone__media"><img src="/assets/ao/ao-verifying.webp?v=1" width="720" height="1600" alt="Verifying your details with the government database, with a progress bar" loading="lazy" decoding="async" /></span></div><figcaption class="cs-phone__cap"><span class="cs-phone__label" id="ao-cap-5">Checked in the background</span></figcaption></figure></div>
                 </div>
               </div>
 
@@ -337,8 +367,8 @@
                 </div>
                 <div class="cs-solution-block__body">
                   <h3>Kill the standalone plan screen</h3>
-                  <p>Pricing moves into the welcome video and inline help on the registration screen. T&amp;C gets its own moment at consent, where it belongs. The screen goes without losing a word of disclosure.</p>
-                  <div class="cs-solution-block__visual"></div>
+                  <p>Pricing moves into the welcome video and inline help on the registration screen. T&amp;C moves to the consent step. The screen goes without losing a word of disclosure. In its place, the flow opens on a three-step map showing the &#8377;250 brokerage cash each step unlocks, so people can see the end before they start.</p>
+                  <div class="cs-solution-block__visual cs-shots cs-shots--1"><figure class="cs-phone" aria-labelledby="ao-cap-6"><div class="cs-phone__screen"><span class="cs-phone__media"><img src="/assets/ao/ao-stepper.webp?v=1" width="720" height="1600" alt="Start screen: get Rs 250 free brokerage cash, with three steps and the cash each one unlocks" loading="lazy" decoding="async" /></span></div><figcaption class="cs-phone__cap"><span class="cs-phone__label" id="ao-cap-6">Rewards in place of a plan screen</span></figcaption></figure></div>
                 </div>
               </div>
 
@@ -348,9 +378,9 @@
                   <div class="cs-solution-block__tag">Form ergonomics</div>
                 </div>
                 <div class="cs-solution-block__body">
-                  <h3>A signature that fits, a selfie that works first try</h3>
-                  <p>Rotating the signature box to landscape gives real room to sign. The selfie step gets a live face mask and framing hints, so the photo passes the first time instead of the third.</p>
-                  <div class="cs-solution-block__visual"></div>
+                  <h3>A signature you can match, checked on the spot</h3>
+                  <p>The signature pad sits right under a preview of your PAN card, so you know exactly what to match. Draw it with a finger, redo it with one tap, and the check comes back while you&apos;re still on the screen, not as a rejection after you&apos;ve submitted.</p>
+                  <div class="cs-solution-block__visual cs-shots cs-shots--2"><figure class="cs-phone" aria-labelledby="ao-cap-7"><div class="cs-phone__screen"><span class="cs-phone__media"><img src="/assets/ao/ao-sign-drawn.webp?v=1" width="720" height="1600" alt="Draw your signature screen, with the PAN card shown above the drawing area" loading="lazy" decoding="async" /></span></div><figcaption class="cs-phone__cap"><span class="cs-phone__label" id="ao-cap-7">Sign as on your PAN</span></figcaption></figure><figure class="cs-phone" aria-labelledby="ao-cap-8"><div class="cs-phone__screen"><span class="cs-phone__media"><img src="/assets/ao/ao-sign-ok.webp?v=1" width="720" height="1600" alt="Signature verified successfully sheet over the signature screen" loading="lazy" decoding="async" /></span></div><figcaption class="cs-phone__cap"><span class="cs-phone__label" id="ao-cap-8">Verified in seconds</span></figcaption></figure></div>
                 </div>
               </div>
 
@@ -361,8 +391,8 @@
                 </div>
                 <div class="cs-solution-block__body">
                   <h3>UPI first, bank statement as backup</h3>
-                  <p>UPI app selection sits on the same screen as payment mode: one tap, one OTP, done. The slower account-aggregator path is there when UPI can&apos;t handle it. A short line above the field explains how the data is used, in plain English.</p>
-                  <div class="cs-solution-block__visual"></div>
+                  <p>Bank verification opens on UPI: pick your app, approve a &#8377;1 payment that&apos;s refunded instantly, done. The slower account-aggregator path is there when UPI can&apos;t handle it. A short line under the list says, in plain English, that the details are safe with us.</p>
+                  <div class="cs-solution-block__visual cs-shots cs-shots--2"><figure class="cs-phone" aria-labelledby="ao-cap-9"><div class="cs-phone__screen"><span class="cs-phone__media"><img src="/assets/ao/ao-upi.webp?v=1" width="720" height="1600" alt="Verify your bank account via UPI, with Google Pay, PhonePe, Cred and other UPI apps" loading="lazy" decoding="async" /></span></div><figcaption class="cs-phone__cap"><span class="cs-phone__label" id="ao-cap-9">UPI first</span></figcaption></figure><figure class="cs-phone" aria-labelledby="ao-cap-10"><div class="cs-phone__screen"><span class="cs-phone__media"><img src="/assets/ao/ao-bank-ok.webp?v=1" width="720" height="1600" alt="Congratulations, bank account verified sheet" loading="lazy" decoding="async" /></span></div><figcaption class="cs-phone__cap"><span class="cs-phone__label" id="ao-cap-10">One tap, then done</span></figcaption></figure></div>
                 </div>
               </div>
 
@@ -372,9 +402,9 @@
                   <div class="cs-solution-block__tag">Compliance, gently</div>
                 </div>
                 <div class="cs-solution-block__body">
-                  <h3>Nominee, moved up and explained in ten seconds</h3>
-                  <p>Nominee used to sit at the end and get skipped constantly. It moved earlier and got a ten-second explainer about the SEBI mandate. More people complete it, fewer skip it.</p>
-                  <div class="cs-solution-block__visual"></div>
+                  <h3>Nominee, moved up and asked in one line</h3>
+                  <p>Nominee used to sit at the end and get skipped constantly. It moved earlier and became one plain question, with one line on why it matters: your portfolio passes to the people you name. &ldquo;Later&rdquo; is still an honest option. More people complete it, fewer skip it.</p>
+                  <div class="cs-solution-block__visual cs-shots cs-shots--1"><figure class="cs-phone" aria-labelledby="ao-cap-11"><div class="cs-phone__screen"><span class="cs-phone__media"><img src="/assets/ao/ao-nominee.webp?v=1" width="720" height="1600" alt="Do you want to add a nominee? with No, I will do this later and Yes, add nominee" loading="lazy" decoding="async" /></span></div><figcaption class="cs-phone__cap"><span class="cs-phone__label" id="ao-cap-11">Nominee, asked plainly</span></figcaption></figure></div>
                 </div>
               </div>
 
@@ -385,8 +415,8 @@
                 </div>
                 <div class="cs-solution-block__body">
                   <h3>An ending that feels like the beginning</h3>
-                  <p>The old closure screen was a receipt. The new one greets you by name, points you at the first thing to try, and puts a real face on it. It keeps feeling like Upstox at the finish line.</p>
-                  <div class="cs-solution-block__visual"></div>
+                  <p>The old closure screen was a receipt. The new one celebrates, says plainly what happens next (NSE reviews the application in 12 to 24 hours and we let you know) and sends you straight into the app. The review status stays pinned on home, so nobody is left waiting on a dead end.</p>
+                  <div class="cs-solution-block__visual cs-shots cs-shots--2"><figure class="cs-phone" aria-labelledby="ao-cap-12"><div class="cs-phone__screen"><span class="cs-phone__media"><img src="/assets/ao/ao-submitted.webp?v=1" width="720" height="1600" alt="Congratulations, your application is submitted, with the review time and Explore the app" loading="lazy" decoding="async" /></span></div><figcaption class="cs-phone__cap"><span class="cs-phone__label" id="ao-cap-12">Submitted, with what happens next</span></figcaption></figure><figure class="cs-phone" aria-labelledby="ao-cap-13"><div class="cs-phone__screen"><span class="cs-phone__media"><img src="/assets/ao/ao-home.webp?v=1" width="720" height="1600" alt="Upstox home after sign-up, with trending stocks and a free brokerage offer" loading="lazy" decoding="async" /></span></div><figcaption class="cs-phone__cap"><span class="cs-phone__label" id="ao-cap-13">Straight into the app</span></figcaption></figure></div>
                 </div>
               </div>
             </section>
@@ -394,7 +424,7 @@
             <!-- ===== Research ===== -->
             <section class="cs-section" id="research" data-reveal>
               <span class="cs-eyebrow">Research</span>
-              <h3 class="cs-section-title">Four months of drop-off data, three jobs every step had to do.</h3>
+              <h2 class="cs-section-title">Four months of drop-off data, three jobs every step had to do.</h2>
               <p class="cs-section-subtitle">The data showed where people left. The synthesis showed what every screen had to pull off at once.</p>
               <div class="cs-card-grid" data-stagger>
                 <div class="cs-card">
@@ -419,7 +449,7 @@
                   <div class="cs-card__label">What we saw</div>
                   <p class="cs-card__text">A standalone plan screen, a separate payment-mode picker, a page of price and T&amp;C. Three interruptions right when someone was almost done.</p>
                   <div class="cs-card__label">What was really going on</div>
-                  <p class="cs-card__text">Three small screens doing the job of one. Each one added a fresh doubt at the point of least tolerance.</p>
+                  <p class="cs-card__text">Three small screens doing the job of one. Each one gave people a new reason to doubt, right when their patience was thinnest.</p>
                 </div>
               </div>
 
@@ -451,8 +481,8 @@
             <!-- ===== Exploring the Landscape ===== -->
             <section class="cs-section" id="exploring" data-reveal>
               <span class="cs-eyebrow">Exploring the Landscape</span>
-              <h3 class="cs-section-title">Every app nailed one axis and missed the other.</h3>
-              <p class="cs-section-subtitle">Ten broker flows walked end to end, on two axes: how heavy each screen feels, and how many screens the whole thing takes.</p>
+              <h2 class="cs-section-title">Every app nailed one axis and missed the other.</h2>
+              <p class="cs-section-subtitle">Ten broker flows walked end to end and judged on two things: how heavy each screen feels, and how many screens the whole thing takes.</p>
 
               <div class="cs-compare-grid" data-stagger>
                 <div class="cs-card">
@@ -490,19 +520,19 @@
             <!-- ===== Prototyping & Testing ===== -->
             <section class="cs-section" id="prototyping" data-reveal>
               <span class="cs-eyebrow">Prototyping &amp; Testing</span>
-              <h3 class="cs-section-title">Two sixteen-step routes, tested against the old drop-off zones.</h3>
-              <p class="cs-section-subtitle">We carried two routes into moderated sessions with first-time investors and lapsed users, watching whether the identity collapse, the landscape signature, and the new ending actually held.</p>
+              <h2 class="cs-section-title">Two sixteen-step routes, tested against the old drop-off zones.</h2>
+              <p class="cs-section-subtitle">We carried two routes into moderated sessions with first-time investors and lapsed users, watching whether the identity collapse, the new signature step, and the new ending actually held.</p>
 
               <div class="cs-timeline">
                 <div class="cs-timeline__item">
                   <div class="cs-timeline__version">V0</div>
                   <div class="cs-timeline__label">Where we started</div>
-                  <p class="cs-timeline__text">Twenty-four steps. Branched paths. Five bad drop-off zones. Visually heavy without being clear. This was the flow we were fixing.</p>
+                  <p class="cs-timeline__text">Twenty-four steps. Branched paths. Five bad drop-off zones. Heavy to look at and still hard to follow.</p>
                 </div>
                 <div class="cs-timeline__item">
                   <div class="cs-timeline__version">V1</div>
                   <div class="cs-timeline__label">Explain first, ask second</div>
-                  <p class="cs-timeline__text">Sixteen steps. Every screen opens with a small explainer: what we&apos;re about to ask, why, and where the data goes. Prevent the mistake before it happens.</p>
+                  <p class="cs-timeline__text">Sixteen steps. Every screen opens with a small explainer: what we&apos;re about to ask, why, and where the data goes. The idea was to stop mistakes before they happen.</p>
                 </div>
                 <div class="cs-timeline__item">
                   <div class="cs-timeline__version">V2</div>
@@ -535,8 +565,8 @@
             <!-- ===== Design Decisions ===== -->
             <section class="cs-section" id="decisions" data-reveal>
               <span class="cs-eyebrow">Design Decisions</span>
-              <h3 class="cs-section-title">The two calls that shaped the build.</h3>
-              <p class="cs-section-subtitle">The two hardest, and why they went the way they did.</p>
+              <h2 class="cs-section-title">The two calls that shaped the flow.</h2>
+              <p class="cs-section-subtitle">Where identity gets checked, and when the flow explains before it asks.</p>
 
               <div class="cs-solution-block" data-reveal>
                 <div class="cs-solution-block__label">
@@ -546,11 +576,11 @@
                 <div class="cs-solution-block__body">
                   <h3>One identity check, not three</h3>
                   <div class="cs-decision">
-                    <div class="cs-decision__row"><span class="cs-decision__key">Decision</span><p>Run the PAN check in the background and send people straight to Digilocker, collapsing PAN, DOB, and Digilocker into one identity step.</p></div>
-                    <div class="cs-decision__row"><span class="cs-decision__key">Why</span><p>The drop-off data put the single biggest cliff, 22%, at the PAN and DOB screen. The root cause was repetition, not any one field: we were asking for identity three separate times. Checking once and reusing it removes two of the three chances to fail.</p></div>
+                    <div class="cs-decision__row"><span class="cs-decision__key">Decision</span><p>Ask for PAN and date of birth once, on one screen, run the check in the background, and send people straight on to DigiLocker, collapsing three identity asks into one step.</p></div>
+                    <div class="cs-decision__row"><span class="cs-decision__key">Why</span><p>The drop-off data put the single biggest cliff, 22%, at the PAN and DOB screen. The real cause was repetition: we were asking for identity three separate times. Checking once and reusing it removes two of the three chances to fail.</p></div>
                     <div class="cs-decision__row"><span class="cs-decision__key">Rejected</span><p>Pre-filling everything from PAN alone. It couldn&apos;t satisfy the KRA address and photo requirements, so Digilocker still had to happen.</p></div>
                   </div>
-                  <div class="cs-solution-block__visual"></div>
+                  <div class="cs-solution-block__visual cs-shots cs-shots--2 cs-shots--zoom"><figure class="cs-phone" aria-labelledby="ao-cap-14"><div class="cs-phone__screen"><span class="cs-phone__media"><img src="/assets/ao/ao-pan.webp?v=1" width="720" height="1600" alt="Confirm your PAN details: PAN number and date of birth on one screen, with KYC consent" loading="lazy" decoding="async" /></span></div><figcaption class="cs-phone__cap"><span class="cs-phone__label" id="ao-cap-14">Confirm PAN once</span></figcaption></figure><figure class="cs-phone" aria-labelledby="ao-cap-15"><div class="cs-phone__screen"><span class="cs-phone__media"><img src="/assets/ao/ao-digilocker.webp?v=1" width="720" height="1600" alt="DigiLocker sign-in asking for the Aadhaar OTP, inside the account-opening flow" loading="lazy" decoding="async" /></span></div><figcaption class="cs-phone__cap"><span class="cs-phone__label" id="ao-cap-15">Aadhaar through DigiLocker</span></figcaption></figure></div>
                 </div>
               </div>
 
@@ -566,7 +596,7 @@
                     <div class="cs-decision__row"><span class="cs-decision__key">Why</span><p>In testing, explain-first prevented mistakes on the high-stakes screens, while confident users on the lighter screens just wanted to move. One rule for the whole flow helped one group and slowed the other.</p></div>
                     <div class="cs-decision__row"><span class="cs-decision__key">Rejected</span><p>A single approach everywhere. Explain-first throughout dragged for confident users; ask-first throughout left first-timers exposed exactly where the stakes were highest.</p></div>
                   </div>
-                  <div class="cs-solution-block__visual"></div>
+                  <div class="cs-solution-block__visual cs-shots cs-shots--2 cs-shots--zoom"><figure class="cs-phone" aria-labelledby="ao-cap-16"><div class="cs-phone__screen"><span class="cs-phone__media"><img src="/assets/ao/ao-upi.webp?v=1" width="720" height="1600" alt="Verify your bank account via UPI, with Google Pay, PhonePe, Cred and other UPI apps" loading="lazy" decoding="async" /></span></div><figcaption class="cs-phone__cap"><span class="cs-phone__label" id="ao-cap-16">UPI first</span></figcaption></figure><figure class="cs-phone" aria-labelledby="ao-cap-17"><div class="cs-phone__screen"><span class="cs-phone__media"><img src="/assets/ao/ao-segments.webp?v=1" width="720" height="1600" alt="You are all done: equity, F&amp;O, commodities and currency, all selected" loading="lazy" decoding="async" /></span></div><figcaption class="cs-phone__cap"><span class="cs-phone__label" id="ao-cap-17">Every product on by default</span></figcaption></figure></div>
                 </div>
               </div>
             </section>
@@ -574,7 +604,7 @@
             <!-- ===== Designing within Constraints ===== -->
             <section class="cs-section" id="constraints" data-reveal>
               <span class="cs-eyebrow">Designing within Constraints</span>
-              <h3 class="cs-section-title">Real limits we designed inside.</h3>
+              <h2 class="cs-section-title">Real limits we designed inside.</h2>
 
               <div class="cs-challenge" data-reveal>
                 <div class="cs-challenge__content">
@@ -589,7 +619,7 @@
                 <div class="cs-challenge__content">
                   <div class="cs-challenge__number">02</div>
                   <div class="cs-challenge__title">Heavy data, light room</div>
-                  <p class="cs-challenge__text">This flow collects PAN, Aadhaar, bank data, a photo, a signature, nominee, and income info in one sitting. Any of those, on a bad screen, is a bailout. Every screen got one ask, one visual, and one clear signal of how much was left.</p>
+                  <p class="cs-challenge__text">This flow collects PAN, Aadhaar, bank data, a photo, a signature, nominee, and income info in one sitting. Any of those, on a bad screen, is a bailout. So every screen got one ask and one visual, plus a clear sign of how much was left.</p>
                 </div>
                 <div class="cs-challenge__visual"></div>
               </div>
@@ -598,7 +628,7 @@
                 <div class="cs-challenge__content">
                   <div class="cs-challenge__number">03</div>
                   <div class="cs-challenge__title">Make it feel like Upstox all the way through</div>
-                  <p class="cs-challenge__text">For most of the flow, onboarding read like a form that Upstox happened to sit behind. The redesign treats it as part of the app instead: same voice, same type, same motion, right through to a closing screen that greets you by name.</p>
+                  <p class="cs-challenge__text">For most of the flow, onboarding read like a separate KYC form. The redesign treats it as part of the app, with the same voice, type and motion right through to a closing screen that celebrates and tells you what happens next.</p>
                 </div>
                 <div class="cs-challenge__visual"></div>
               </div>
@@ -607,7 +637,7 @@
             <!-- ===== Impact ===== -->
             <section class="cs-section" id="impact" data-reveal>
               <span class="cs-eyebrow">Impact</span>
-              <h3 class="cs-section-title">A shorter flow, a lighter one, and an ending that fits.</h3>
+              <h2 class="cs-section-title">A shorter, lighter flow with a better ending.</h2>
               <p class="cs-section-subtitle">Measured against the twenty-four-step flow we started with.</p>
               <div class="cs-metrics" data-stagger>
                 <div class="cs-metric-card">
@@ -628,7 +658,7 @@
             <!-- ===== Reflection ===== -->
             <section class="cs-section" id="reflection" data-reveal>
               <span class="cs-eyebrow">Reflection</span>
-              <h3 class="cs-section-title">What this project changed my mind about.</h3>
+              <h2 class="cs-section-title">What this project changed my mind about.</h2>
               <div class="cs-learnings">
                 <div class="cs-learning" data-reveal>
                   <div class="cs-learning__number"></div>
@@ -665,31 +695,43 @@
         </div>
 
         <!-- ===== Project Nav ===== -->
-        <div class="cs-project-nav cs-container" data-reveal>
-          <a class="cs-back-link" href="/arcds">
-            <span aria-hidden="true">&larr;</span>
-            <span>Previous project: Arc Design System</span>
+        <!-- The four case studies loop: Account Opening leads back to Options. -->
+        <nav class="cs-project-nav cs-container" aria-label="More case studies" data-reveal>
+          <a class="cs-next-card cs-next-card--prev" href="/arcds">
+            <span class="cs-next-card__thumb">
+              <img src="/assets/covers/DS.webp?v=2" alt="" width="1169" height="730" loading="lazy" decoding="async" />
+            </span>
+            <span class="cs-next-card__text">
+              <span class="cs-next-card__dir"><span aria-hidden="true">&larr;</span> Previous project</span>
+              <span class="cs-next-card__title">Arc Design System</span>
+            </span>
           </a>
-          <a class="cs-back-link" href="/work">
-            <span>Back to all projects</span>
-            <span aria-hidden="true">&rarr;</span>
+          <a class="cs-next-card cs-next-card--next" href="/optionsstrategy">
+            <span class="cs-next-card__thumb">
+              <img src="/assets/covers/Strategy.webp?v=2" srcset="/assets/covers/Strategy-800.webp 800w, /assets/covers/Strategy.webp?v=2 1800w" sizes="(min-width: 1520px) 152px, (min-width: 960px) 10vw, 96px" alt="" width="1800" height="1124" loading="lazy" decoding="async" />
+            </span>
+            <span class="cs-next-card__text">
+              <span class="cs-next-card__dir">Next project <span aria-hidden="true">&rarr;</span></span>
+              <span class="cs-next-card__title">Options Strategy Builder</span>
+            </span>
           </a>
-        </div>
+        </nav>
 
         <!-- ===== Closing ===== -->
         <section class="section closing-section cs-closing" id="contact" data-reveal>
           <div class="closing-panel glass-panel">
             <h2>Let&rsquo;s have a word?</h2>
             <p>
-              I take on freelance work and full-time roles. Fintech, healthtech,
-              and messy product problems especially welcome.
+              I&rsquo;m open to freelance projects, full-time opportunities, and
+              interesting product challenges. Got a problem worth solving?
+              I&rsquo;d love to hear about it.
             </p>
             <div class="closing-actions">
-              <a class="button button-primary magnetic" href="mailto:siddharthsingawne@gmail.com">
-                siddharthsingawne@gmail.com
+              <a class="button button-primary magnetic" data-slot="button" href="mailto:siddharthsingawne@gmail.com">
+                siddharthsingawne<wbr>@gmail.com
               </a>
               <button
-                class="button button-icon copy-button"
+                class="button button-icon copy-button" data-sound="copy"
                 type="button"
                 data-copy="siddharthsingawne@gmail.com"
                 aria-label="Copy email to clipboard"
@@ -792,7 +834,7 @@
             <span class="footer-arrow" aria-hidden="true"></span>
           </a>
         </div>
-        <p class="footer-note">Designed + Vibe Coded by Siddharth</p>
+        <p class="footer-note">This site uses Microsoft Clarity for anonymous usage analytics.</p>
       </footer>
     </div>
 
@@ -805,26 +847,58 @@
         links.forEach(function (l) { map[l.getAttribute("href").slice(1)] = l; });
         var visible = {};
         var order = Object.keys(map);
+        /* The deepest section in the band wins (a section scrolled to
+           lands at the band's top edge while the previous one still
+           shows). An empty band (a gap between sections, the footer, or a
+           jump that skipped past them) falls back to the last section
+           whose top has passed the band; above the first section (on the
+           cover) nothing is current, so the highlight clears instead of
+           going stale. */
+        var current;
+        function update() {
+          var active = null;
+          for (var i = order.length - 1; i >= 0; i--) {
+            if (visible[order[i]]) { active = order[i]; break; }
+          }
+          for (var j = order.length - 1; !active && j >= 0; j--) {
+            var sec = document.getElementById(order[j]);
+            if (sec && sec.getBoundingClientRect().top <= 110) active = order[j];
+          }
+          if (active === current) return;
+          current = active;
+          links.forEach(function (l) {
+            var on = l === map[active];
+            l.classList.toggle("is-active", on);
+            /* Screen readers hear which section is current, not just a colour change. */
+            if (on) l.setAttribute("aria-current", "true");
+            else l.removeAttribute("aria-current");
+          });
+        }
         var obs = new IntersectionObserver(
           function (entries) {
             entries.forEach(function (e) {
-              if (e.isIntersecting) visible[e.target.id] = true;
+              if (e.isIntersecting && e.intersectionRect.height > 0) visible[e.target.id] = true;
               else delete visible[e.target.id];
             });
-            var active = null;
-            for (var i = 0; i < order.length; i++) {
-              if (visible[order[i]]) { active = order[i]; break; }
-            }
-            links.forEach(function (l) { l.classList.remove("is-active"); });
-            if (active && map[active]) map[active].classList.add("is-active");
+            update();
           },
-          { rootMargin: "-100px 0px -55% 0px", threshold: 0 }
+          { rootMargin: "-110px 0px -55% 0px", threshold: 0 }
         );
         order.forEach(function (id) {
           var el = document.getElementById(id);
           if (el) obs.observe(el);
         });
+        /* The observer only fires when a section enters or leaves the band,
+           so a jump between two empty-band spots (footer to cover) would
+           skip it. A light, frame-throttled scroll check covers that. */
+        var queued = false;
+        window.addEventListener("scroll", function () {
+          if (queued) return;
+          queued = true;
+          requestAnimationFrame(function () { queued = false; update(); });
+        }, { passive: true });
       })();
     </script>
+    <div class="cursor" aria-hidden="true"></div>
   </body>
 </html>

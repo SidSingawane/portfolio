@@ -1,12 +1,77 @@
 {
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/case-study-voice.html",
+      "destination": "/homepage",
+      "permanent": true
+    }
+  ],
   "rewrites": [
-    { "source": "/optionsstrategy", "destination": "/case-study-options.html" },
-    { "source": "/homepage", "destination": "/case-study-voice.html" },
-    { "source": "/arcds", "destination": "/case-study-arc.html" },
-    { "source": "/accountopening", "destination": "/case-study-ao.html" },
-    { "source": "/work", "destination": "/index.html" },
-    { "source": "/highlights", "destination": "/index.html" },
-    { "source": "/about", "destination": "/index.html" },
-    { "source": "/contact", "destination": "/index.html" }
+    {
+      "source": "/optionsstrategy",
+      "destination": "/case-study-options.html"
+    },
+    {
+      "source": "/homepage",
+      "destination": "/case-study-homepage.html"
+    },
+    {
+      "source": "/arcds",
+      "destination": "/case-study-arc.html"
+    },
+    {
+      "source": "/accountopening",
+      "destination": "/case-study-ao.html"
+    },
+    {
+      "source": "/work",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/highlights",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.clarity.ms https://*.clarity.ms; connect-src 'self' https://*.clarity.ms; img-src 'self' data: blob: https://*.clarity.ms https://c.bing.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' blob:; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains; preload"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        }
+      ]
+    }
   ]
 }

@@ -1,0 +1,1815 @@
+/* ===== Case Study — Styles ===== */
+/* Base, tokens, header, footer, nav & reveal styles come from styles.css.
+   Every type and spacing value below consumes the shared token scale. */
+
+.cs-container {
+  width: min(var(--max-width), calc(100% - var(--gutter) * 2));
+  margin: 0 auto;
+}
+
+/* Narrow prose wrapper — sits inside cs-container */
+.cs-prose {
+  max-width: var(--measure-prose);
+}
+
+.cs-prose--spaced {
+  margin-bottom: var(--space-xl);
+}
+
+/* ===== Section Spacing ===== */
+
+.cs-section {
+  padding: var(--space-section) 0;
+}
+
+.cs-section + .cs-section {
+  border-top: 1px solid var(--border);
+}
+
+/* ===== Hero ===== */
+
+.cs-hero {
+  padding: var(--space-hero) 0 var(--space-fluid-lg);
+  text-align: center;
+}
+
+
+.cs-hero__title {
+  font-family: var(--heading-font);
+  font-size: var(--display-lg);
+  font-weight: var(--title-weight);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+  margin: 0 0 var(--space-md);
+  padding-bottom: 4px;
+  background: linear-gradient(180deg, var(--display-grad-top) 0%, var(--display-grad-bottom) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.cs-hero__intro {
+  font-size: var(--text-md);
+  color: var(--text-muted);
+  max-width: var(--measure);
+  margin: 0 auto;
+  line-height: var(--leading-body);
+}
+
+/* Per-project backdrop colours, sampled from the top edge of each cover
+   image (public/assets/covers). */
+body {
+  --cs-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='1' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  14 0 0 0 -9.4'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0.11'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
+}
+body.cs-theme-options { --cs-glow: 98 80 46; }
+body.cs-theme-homepage { --cs-glow: 52 68 62; --cs-glow-at: 74% 6%; }
+body.cs-theme-accountopening { --cs-glow: 38 66 76; }
+body.cs-theme-arc { --cs-glow: 60 50 88; }
+
+/* Shared placeholder treatment — visible frame with a centered image
+   glyph so empty visuals never read as "missing content". The icon SVG
+   uses currentColor so it inherits the placeholder-glyph token. */
+.cs-hero__image,
+.cs-visual,
+.cs-challenge__visual,
+.cs-solution-block__visual {
+  position: relative;
+  /* The same backdrop as this project's cover on the home page: near-black
+     with a soft wash of the cover's colour from the top edge, and a fine
+     grain (2026-12-06, at the user's ask; softened the same day to match
+     their references: charcoal base, a dim off-centre light, a faint floor
+     light, a gentle vignette and barely-there grain). Each case study sets its own
+     colour on <body> (cs-theme-*, below); the neutral default is grey. */
+  background:
+    var(--cs-grain),
+    radial-gradient(ellipse 120% 90% at 50% 50%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.38) 100%),
+    radial-gradient(ellipse 95% 80% at var(--cs-glow-at, 32% 8%), rgb(var(--cs-glow, 34 34 34) / 0.62) 0%, rgb(var(--cs-glow, 34 34 34) / 0.26) 34%, rgb(var(--cs-glow, 34 34 34) / 0.08) 58%, rgb(var(--cs-glow, 34 34 34) / 0) 82%),
+    radial-gradient(ellipse 70% 45% at 50% 108%, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0) 70%),
+    linear-gradient(180deg, #121215 0%, #0c0c0f 55%, #09090b 100%);
+  border: 1px solid var(--border-strong);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  color: var(--placeholder-glyph);
+}
+
+.cs-hero__image::after,
+.cs-visual::after,
+.cs-challenge__visual::after,
+.cs-solution-block__visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: clamp(40px, 6vw, 64px);
+  height: clamp(40px, 6vw, 64px);
+  background-color: currentColor;
+  /* External SVG file rather than an inline data URI. Chrome had a
+     repaint bug where mask-image data URIs sometimes failed to render
+     until a viewport-toggle invalidated layout — a real file path is
+     parsed once, cached, and renders deterministically across themes
+     and breakpoints. */
+  -webkit-mask-image: url("/assets/icons/placeholder-image.svg");
+  mask-image: url("/assets/icons/placeholder-image.svg");
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  pointer-events: none;
+}
+
+.cs-hero__image {
+  margin-top: var(--space-fluid-lg);
+  border-radius: var(--radius);
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+}
+
+/* Filled hero: real cover image on black, no placeholder glyph. Matches
+   the homepage card cover for the same project. */
+.cs-hero__image--media {
+  background: #000;
+}
+
+.cs-hero__image--media::after {
+  display: none;
+}
+
+.cs-hero__media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Shown by the cover's onerror (it un-hides this and hides the img): a
+   broken cover keeps its frame and says what should be there, instead of
+   the frame silently collapsing to an empty black box. */
+.cs-hero__fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: var(--space-lg);
+  text-align: center;
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  color: var(--text-soft);
+}
+
+/* display:flex above would otherwise beat the hidden attribute */
+.cs-hero__fallback[hidden] {
+  display: none;
+}
+
+/* ===== Project Overview ===== */
+
+.cs-overview {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: var(--space-fluid-lg);
+}
+
+.cs-meta {
+  position: sticky;
+  top: 120px;
+  align-self: start;
+}
+
+.cs-meta__item {
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.cs-meta__item:first-child {
+  padding-top: 0;
+}
+
+.cs-meta__label {
+  font-size: var(--text-overline);
+  font-weight: var(--weight-medium);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-caps);
+  color: var(--text-muted);
+  margin-bottom: var(--space-3xs);
+}
+
+.cs-meta__value {
+  font-size: var(--text-sm);
+  color: var(--text);
+}
+
+.cs-content h2,
+.cs-content h3 {
+  font-family: var(--heading-font);
+  font-size: var(--heading-lg);
+  font-weight: var(--title-weight);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+  margin: 0 0 var(--space-md);
+  color: var(--text);
+}
+
+.cs-content h2:not(:first-child),
+.cs-content h3:not(:first-child) {
+  margin-top: var(--space-2xl);
+}
+
+.cs-content p {
+  font-size: var(--text-md);
+  line-height: var(--leading-body);
+  color: var(--text-soft);
+  margin: 0 0 var(--space-sm);
+}
+
+.cs-content ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--space-md);
+}
+
+.cs-content ul li {
+  position: relative;
+  padding-left: var(--space-md);
+  margin-bottom: var(--space-xs);
+  font-size: var(--text-md);
+  line-height: var(--leading-body);
+  color: var(--text-soft);
+}
+
+.cs-content ul li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* ===== Impact Metrics ===== */
+
+.cs-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-sm);
+}
+
+.cs-metric-card {
+  padding: var(--pad-card);
+  border-radius: 24px;
+  background: linear-gradient(180deg, var(--panel-grad-top), var(--panel-grad-bottom));
+  border: 1px solid var(--border);
+  transition: border-color var(--dur-hover) ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cs-metric-card:hover {
+    border-color: var(--border-strong);
+  }
+}
+
+.cs-metric-card__number {
+  font-family: var(--body-font);
+  font-size: var(--display-sm);
+  font-weight: var(--title-weight);
+  letter-spacing: var(--tracking-display);
+  line-height: var(--leading-none);
+  color: var(--text);
+  margin-bottom: var(--space-xs);
+}
+
+.cs-metric-card__label {
+  font-size: var(--text-sm);
+  /* Soft, not muted: these labels are the proof under the big numbers,
+     so they get the stronger body contrast. */
+  color: var(--text-soft);
+  line-height: var(--leading-snug);
+}
+
+/* ===== Full Width Visuals ===== */
+
+.cs-visual {
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.cs-visual--hero {
+  aspect-ratio: 16 / 9;
+}
+
+.cs-visual--wide {
+  aspect-ratio: 21 / 9;
+}
+
+.cs-visual--square {
+  aspect-ratio: 1 / 1;
+}
+
+.cs-visual-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-sm);
+}
+
+.cs-visual-grid .cs-visual {
+  aspect-ratio: 4 / 3;
+}
+
+.cs-visual-spacer {
+  padding: var(--space-fluid-md) 0;
+}
+
+/* ===== Quote Block ===== */
+
+.cs-quote {
+  padding: var(--space-fluid-md) 0;
+  text-align: center;
+}
+
+.cs-quote__text {
+  font-family: var(--heading-font);
+  font-size: var(--heading-lg);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-heading);
+  color: var(--text);
+  max-width: var(--measure-quote);
+  margin: 0 auto var(--space-sm);
+  font-style: italic;
+}
+
+.cs-quote__source {
+  font-size: var(--text-caption);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-caps);
+}
+
+/* ===== Section Headings ===== */
+
+.cs-section-title {
+  font-family: var(--heading-font);
+  font-size: var(--heading-lg);
+  font-weight: var(--title-weight);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+  margin: 0 0 var(--space-md);
+  color: var(--text);
+}
+
+.cs-section-subtitle {
+  font-size: var(--text-md);
+  line-height: var(--leading-body);
+  color: var(--text-muted);
+  max-width: var(--measure);
+  margin: 0 0 var(--space-xl);
+}
+
+/* ===== TL;DR scan block =====
+   Result first: Problem / My role / Outcome sit right under the cover, so
+   someone skimming the first screen gets the numbers without scrolling
+   to Impact. Same glass as the cards (containers.css): black 40%, a
+   light 6px frost, no border, no shadow. Only the outcome numbers are
+   bold, so the eye lands on them. */
+.cs-tldr {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--space-sm) var(--space-lg);
+  align-items: baseline;
+  margin: var(--space-lg) 0 0;
+  padding: var(--pad-card);
+  border-radius: 24px;
+  /* fill + 6px frost: containers.css */
+}
+
+.cs-tldr__key {
+  font-size: var(--text-overline);
+  font-weight: var(--weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-caps);
+  color: var(--accent-ink);
+}
+
+.cs-tldr__val {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: var(--leading-body);
+  color: var(--text-soft);
+}
+
+.cs-tldr__val strong {
+  font-weight: var(--weight-semibold);
+  color: var(--text);
+}
+
+/* ===== Constraints + Decision/Why ===== */
+.cs-constraints {
+  margin: var(--space-lg) 0 0;
+  padding: var(--space-md) var(--space-lg);
+  border-left: 2px solid var(--border-strong);
+  background: var(--hover-wash);
+  border-radius: 0 14px 14px 0;
+}
+
+.cs-constraints__key {
+  display: block;
+  font-size: var(--text-overline);
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: var(--space-2xs);
+}
+
+.cs-constraints p {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: var(--leading-body);
+  color: var(--text-soft);
+}
+
+.cs-decision {
+  margin-top: var(--space-md);
+}
+
+.cs-decision__row {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--space-2xs) var(--space-sm);
+  margin-top: var(--space-xs);
+}
+
+.cs-decision__key {
+  /* Match the row paragraph's size so the label and body read as one row */
+  font-size: 1.125rem;
+  line-height: var(--leading-body);
+  font-weight: var(--weight-semibold);
+  color: var(--text);
+}
+
+.cs-decision__row p {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: var(--leading-body);
+  color: var(--text-soft);
+}
+
+/* ===== Research Cards ===== */
+
+.cs-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-sm);
+}
+
+.cs-card {
+  padding: var(--pad-card);
+  border-radius: 24px;
+  background: linear-gradient(180deg, var(--panel-grad-top), var(--panel-grad-bottom));
+  border: 1px solid var(--border);
+  transition: border-color var(--dur-hover) ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cs-card:hover {
+    border-color: var(--border-strong);
+  }
+}
+
+.cs-card__tag {
+  font-size: var(--text-overline);
+  font-weight: var(--weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-caps);
+  color: var(--accent-ink);
+  /* Tightened from --space-sm (16px) to halve the eyebrow-to-title gap */
+  margin-bottom: var(--space-2xs);
+}
+
+.cs-card__title {
+  font-family: var(--body-font);
+  font-size: var(--heading-sm);
+  font-weight: var(--title-weight);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-heading);
+  margin: 0 0 var(--space-sm);
+  color: var(--text);
+}
+
+.cs-card__text {
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: var(--text-soft);
+  margin: 0;
+}
+
+.cs-card__text + .cs-card__text {
+  margin-top: var(--space-xs);
+}
+
+.cs-card__label {
+  font-size: var(--text-overline);
+  font-weight: var(--weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-caps);
+  color: var(--text-muted);
+  margin-top: var(--space-md);
+  margin-bottom: var(--space-2xs);
+}
+
+/* ===== Comparison Cards ===== */
+
+.cs-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-sm);
+}
+
+/* ===== Jobs To Be Done ===== */
+
+.cs-jtbd-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-sm);
+}
+
+/* ===== Architecture Flow ===== */
+
+.cs-flow {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  overflow-x: auto;
+  padding: var(--space-sm) 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.cs-flow__node {
+  flex-shrink: 0;
+  padding: var(--space-md) var(--space-lg);
+  border-radius: 12px;
+  background: linear-gradient(180deg, var(--panel-grad-top), var(--bg-soft));
+  border: 1px solid var(--border);
+  text-align: center;
+  min-width: 140px;
+}
+
+.cs-flow__node-title {
+  font-family: var(--body-font);
+  font-size: var(--text-lg);
+  font-weight: var(--title-weight);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-heading);
+  color: var(--text);
+  margin-bottom: var(--space-2xs);
+}
+
+.cs-flow__node-desc {
+  font-size: var(--text-caption);
+  color: var(--text-muted);
+  line-height: var(--leading-snug);
+}
+
+.cs-flow__connector {
+  flex-shrink: 0;
+  width: 40px;
+  height: 2px;
+  background: var(--border-strong);
+  position: relative;
+}
+
+.cs-flow__connector::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  top: -4px;
+  width: 0;
+  height: 0;
+  border-left: 6px solid var(--border-strong);
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+}
+
+/* ===== Challenges — Alternating ===== */
+
+.cs-challenge {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-fluid-md);
+  align-items: center;
+}
+
+.cs-challenge:not(:last-child) {
+  margin-bottom: var(--space-fluid-lg);
+}
+
+.cs-challenge--reverse {
+  direction: rtl;
+}
+
+.cs-challenge--reverse > * {
+  direction: ltr;
+}
+
+.cs-challenge__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.cs-challenge__number {
+  font-family: var(--body-font);
+  font-size: var(--display-sm);
+  font-weight: var(--title-weight);
+  line-height: var(--leading-none);
+  color: var(--ghost-ink);
+  letter-spacing: var(--tracking-display);
+}
+
+.cs-challenge__title {
+  font-family: var(--body-font);
+  font-size: var(--heading-md);
+  font-weight: var(--title-weight);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-heading);
+  color: var(--text);
+}
+
+.cs-challenge__text {
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  color: var(--text-soft);
+}
+
+.cs-challenge__visual {
+  border-radius: 24px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+}
+
+/* ===== Solution Blocks ===== */
+
+.cs-solution-block {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: var(--space-fluid-md);
+  padding: var(--space-fluid-md) 0;
+}
+
+.cs-solution-block:not(:last-child) {
+  border-bottom: 1px solid var(--border);
+}
+
+.cs-solution-block__label {
+  position: sticky;
+  top: 120px;
+  align-self: start;
+}
+
+.cs-solution-block__number {
+  font-family: var(--body-font);
+  font-size: var(--display-sm);
+  font-weight: var(--title-weight);
+  line-height: var(--leading-none);
+  color: var(--ghost-ink);
+  letter-spacing: var(--tracking-display);
+  margin-bottom: var(--space-2xs);
+}
+
+.cs-solution-block__tag {
+  font-size: var(--text-overline);
+  font-weight: var(--weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-caps);
+  color: var(--accent-ink);
+}
+
+.cs-solution-block__body h3 {
+  font-family: var(--body-font);
+  font-size: var(--heading-md);
+  font-weight: var(--title-weight);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-heading);
+  margin: 0 0 var(--space-sm);
+  color: var(--text);
+}
+
+.cs-solution-block__body p {
+  font-size: var(--text-md);
+  line-height: var(--leading-body);
+  color: var(--text-soft);
+  margin: 0 0 var(--space-md);
+}
+
+.cs-solution-block__visual {
+  border-radius: 24px;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+}
+
+/* ===== Timeline / Iterations ===== */
+
+.cs-timeline {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  padding-bottom: var(--space-xs);
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.cs-timeline__item {
+  flex-shrink: 0;
+  width: 240px;
+  position: relative;
+  padding: var(--space-lg) var(--space-md) var(--space-md);
+}
+
+.cs-timeline__item::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: var(--space-md);
+  right: 0;
+  height: 2px;
+  background: var(--border);
+}
+
+.cs-timeline__item::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: var(--space-md);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--page-bg);
+}
+
+.cs-timeline__version {
+  font-family: var(--body-font);
+  font-size: var(--heading-sm);
+  font-weight: var(--title-weight);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-heading);
+  color: var(--text);
+  margin-bottom: var(--space-xs);
+}
+
+.cs-timeline__label {
+  font-size: var(--text-overline);
+  font-weight: var(--weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-caps);
+  color: var(--text-muted);
+  margin-bottom: var(--space-3xs);
+}
+
+.cs-timeline__text {
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: var(--text-soft);
+  margin-bottom: var(--space-xs);
+}
+
+/* ===== Quote Cards ===== */
+
+.cs-quote-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-sm);
+}
+
+.cs-quote-card {
+  padding: var(--pad-card);
+  border-radius: 24px;
+  background: linear-gradient(180deg, var(--panel-grad-top), var(--panel-grad-bottom));
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 200px;
+  transition: border-color var(--dur-hover) ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cs-quote-card:hover {
+    border-color: var(--border-strong);
+  }
+}
+
+.cs-quote-card__text {
+  font-family: var(--heading-font);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-heading);
+  color: var(--text);
+  font-style: italic;
+}
+
+.cs-quote-card__source {
+  font-size: var(--text-caption);
+  color: var(--text-muted);
+  margin-top: var(--space-md);
+}
+
+/* ===== Learnings / Numbered List ===== */
+
+.cs-learnings {
+  counter-reset: learning;
+}
+
+.cs-learning {
+  counter-increment: learning;
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: var(--space-md);
+  padding: var(--space-fluid-sm) 0;
+}
+
+.cs-learning:not(:last-child) {
+  border-bottom: 1px solid var(--border);
+}
+
+.cs-learning__number {
+  font-family: var(--body-font);
+  font-size: var(--display-sm);
+  font-weight: var(--title-weight);
+  line-height: var(--leading-none);
+  letter-spacing: var(--tracking-display);
+  color: var(--ghost-ink);
+}
+
+.cs-learning__number::before {
+  content: counter(learning, decimal-leading-zero);
+}
+
+.cs-learning__title {
+  font-family: var(--body-font);
+  font-size: var(--heading-sm);
+  font-weight: var(--title-weight);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-heading);
+  color: var(--text);
+  margin: 0 0 var(--space-xs);
+}
+
+.cs-learning__text {
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  color: var(--text-soft);
+  margin: 0;
+}
+
+/* ===== Future Opportunity Cards ===== */
+
+.cs-opportunity-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-sm);
+}
+
+.cs-opportunity-card {
+  padding: var(--pad-card);
+  border-radius: 24px;
+  background: linear-gradient(135deg, var(--accent-soft), transparent 70%),
+    linear-gradient(180deg, var(--panel-grad-top), var(--panel-grad-bottom));
+  border: 1px solid var(--border);
+  transition: border-color var(--dur-hover) ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cs-opportunity-card:hover {
+    border-color: rgba(180, 185, 194, 0.2);
+    border-color: color-mix(in srgb, var(--accent) 25%, transparent);
+  }
+}
+
+.cs-opportunity-card__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  display: grid;
+  place-items: center;
+  margin-bottom: var(--space-md);
+  font-size: var(--text-base);
+}
+
+.cs-opportunity-card__title {
+  font-family: var(--body-font);
+  font-size: var(--heading-sm);
+  font-weight: var(--title-weight);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-heading);
+  color: var(--text);
+  margin-bottom: var(--space-xs);
+}
+
+.cs-opportunity-card__text {
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: var(--text-muted);
+}
+
+/* ===== Reflection / Closing ===== */
+
+.cs-reflection {
+  text-align: center;
+  padding: var(--space-section-xl) 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.cs-reflection::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 100%, rgba(180, 185, 194, 0.06) 0%, transparent 70%);
+  background: radial-gradient(
+    ellipse at 50% 100%,
+    color-mix(in srgb, var(--accent) 8%, transparent) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.cs-reflection__title {
+  font-family: var(--body-font);
+  font-size: var(--display-md);
+  font-weight: var(--title-weight);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+  margin: 0 0 var(--space-md);
+  color: var(--text);
+  position: relative;
+}
+
+.cs-reflection__text {
+  font-size: var(--text-md);
+  line-height: var(--leading-body);
+  color: var(--text-soft);
+  max-width: var(--measure);
+  margin: 0 auto var(--space-sm);
+  position: relative;
+}
+
+/* ===== Back to Top / Project Nav ===== */
+
+.cs-project-nav {
+  /* Match the content column used by the rest of the layout */
+  width: min(var(--max-width), calc(100% - var(--gutter) * 2));
+  margin: 0 auto;
+  padding: var(--space-fluid-lg) 0 var(--space-md);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+
+/* Tighten the gap to the Let's connect panel — the nav's bottom
+   padding already provides the breathing room. */
+.cs-closing {
+  padding-top: 0;
+}
+
+.cs-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  /* 44px tall so the small text link is still a comfortable tap target */
+  min-height: 44px;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  transition: color var(--dur-hover) ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cs-back-link:hover {
+    color: var(--text);
+  }
+}
+
+/* "← Work" above the cover. It takes the top of the hero's padding and
+   lines up with the first ToC link, so the title only moves down by
+   the link's own height. */
+.cs-work-link {
+  margin-top: var(--space-fluid-lg);
+}
+
+.cs-work-link + .cs-doc-hero {
+  padding-top: var(--space-sm);
+}
+
+/* Previous / next project: small glass cards with the cover as a thumbnail.
+   Same fill and frost as the content cards; not in floatCards, so they sit
+   still where people aim for them. */
+.cs-next-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  min-width: 0;
+  min-height: 44px;
+  padding: var(--space-sm);
+  border-radius: 24px;
+  /* fill + 6px frost: containers.css */
+  color: var(--text);
+  text-decoration: none;
+  touch-action: manipulation;
+  transition:
+    transform var(--dur-hover) var(--ease-out),
+    translate var(--press-ms, var(--dur-press)) var(--ease-out),
+    scale var(--press-ms, var(--dur-press)) var(--ease-out);
+}
+
+/* a link, so it may lift — on a mouse only (a tap would leave it up) */
+@media (hover: hover) and (pointer: fine) {
+  .cs-next-card:hover {
+    transform: translateY(-4px);
+  }
+}
+
+/* Next mirrors Previous: thumbnail on the outside edge, text inside */
+.cs-next-card--next {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+
+.cs-next-card__thumb {
+  flex: 0 0 auto;
+  width: clamp(96px, 10vw, 152px);
+  aspect-ratio: 16 / 10;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #000;
+}
+
+.cs-next-card__thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 250ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cs-next-card:hover .cs-next-card__thumb img {
+    transform: scale(1.05);
+  }
+}
+
+.cs-next-card__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+  min-width: 0;
+}
+
+.cs-next-card__dir {
+  font-size: var(--text-overline);
+  font-weight: var(--weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-caps);
+  color: var(--text-soft);
+}
+
+.cs-next-card__title {
+  font-size: var(--heading-sm);
+  font-weight: var(--title-weight);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-heading);
+  /* large text sizes: a long word breaks instead of running off screen */
+  overflow-wrap: break-word;
+}
+
+/* ===== Responsive ===== */
+
+@media (max-width: 1120px) {
+  .cs-overview {
+    grid-template-columns: 220px 1fr;
+  }
+
+  .cs-solution-block {
+    grid-template-columns: 160px 1fr;
+  }
+}
+
+@media (max-width: 820px) {
+  .cs-overview {
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+  }
+
+  .cs-meta {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-sm);
+  }
+
+  .cs-meta__item {
+    border-bottom: none;
+    padding: var(--space-sm);
+    border-radius: 12px;
+    background: linear-gradient(180deg, var(--panel-grad-top), var(--bg-soft));
+    border: 1px solid var(--border);
+  }
+
+  .cs-metrics {
+    grid-template-columns: 1fr;
+    gap: var(--space-sm);
+  }
+
+  .cs-card-grid,
+  .cs-compare-grid,
+  .cs-jtbd-grid,
+  .cs-quote-cards {
+    grid-template-columns: 1fr;
+    gap: var(--space-sm);
+  }
+
+  .cs-challenge {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+
+  .cs-challenge--reverse {
+    direction: ltr;
+  }
+
+  .cs-solution-block {
+    grid-template-columns: 1fr;
+    gap: var(--space-sm);
+  }
+
+  .cs-solution-block__label {
+    position: static;
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
+  .cs-solution-block__number {
+    margin-bottom: 0;
+  }
+
+  .cs-opportunity-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-sm);
+  }
+
+  .cs-visual-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cs-learning {
+    grid-template-columns: 60px 1fr;
+    gap: var(--space-sm);
+  }
+}
+
+@media (max-width: 560px) {
+  .cs-meta {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .cs-timeline {
+    flex-direction: column;
+  }
+
+  .cs-timeline__item {
+    width: 100%;
+    padding-left: var(--space-lg);
+    padding-top: 0;
+    padding-bottom: var(--space-md);
+  }
+
+  .cs-timeline__item::before {
+    top: 0;
+    bottom: 0;
+    left: 12px;
+    right: auto;
+    width: 2px;
+    height: auto;
+  }
+
+  .cs-timeline__item::after {
+    top: 4px;
+    left: 7px;
+  }
+}
+
+/* ============================================================
+   Doc layout: sticky table-of-contents rail + eyebrow sections
+   (Rachel-style structure — used on pages wrapped in .cs-doc)
+   ============================================================ */
+.cs-doc {
+  width: min(var(--max-width), calc(100% - var(--gutter) * 2));
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 172px minmax(0, 1fr);
+  gap: var(--space-2xl);
+  align-items: start;
+}
+
+.cs-doc__body {
+  min-width: 0;
+}
+
+/* Sticky table-of-contents rail */
+.cs-toc {
+  position: sticky;
+  top: 112px;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+  padding-top: var(--space-fluid-lg);
+  transition: opacity 0.25s ease, visibility 0s linear 0s;
+}
+
+/* At the end of the article the rail is pushed up; it fades out before it
+   reaches the floating nav (src/site/tocTuck.js adds the class). */
+.cs-toc.is-tucked {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+}
+
+.cs-toc__link {
+  font-size: var(--text-sm);
+  line-height: 1.35;
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 6px 0 6px var(--space-sm);
+  border-left: 2px solid transparent;
+  margin-left: -2px;
+  transition: color var(--dur-hover) ease, border-color var(--dur-hover) ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cs-toc__link:hover {
+    color: var(--text);
+  }
+}
+
+.cs-toc__link.is-active {
+  color: var(--text);
+  border-left-color: var(--accent);
+  font-weight: var(--weight-medium);
+}
+
+/* Left-aligned hero inside the doc grid */
+.cs-doc-hero {
+  text-align: left;
+  padding: var(--space-fluid-lg) 0 var(--space-lg);
+}
+
+.cs-doc-hero .cs-hero__intro {
+  margin: 0;
+  max-width: var(--measure);
+}
+
+/* Small uppercase label above a section statement */
+.cs-eyebrow {
+  display: block;
+  font-size: var(--text-overline);
+  font-weight: var(--weight-medium);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-caps);
+  color: var(--accent-ink);
+  margin: 0 0 var(--space-sm);
+}
+
+/* Sections inside the doc: anchor offset for the floating nav */
+.cs-doc__body .cs-section {
+  scroll-margin-top: 100px;
+}
+
+/* Horizontal metadata row (under the cover) */
+.cs-meta--row {
+  position: static;
+  display: grid;
+  /* Role, Timeline, Team, Skills, Outcome */
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-lg);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--border);
+}
+
+.cs-meta--row .cs-meta__item {
+  padding: 0;
+  border: none;
+  background: none;
+  border-radius: 0;
+}
+
+/* The headline result: the one value in the row that reads at full weight */
+.cs-meta__item--outcome .cs-meta__value {
+  font-weight: var(--weight-semibold);
+}
+
+@media (max-width: 980px) {
+  .cs-doc {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .cs-toc {
+    display: none;
+  }
+}
+
+@media (max-width: 820px) {
+  .cs-meta--row {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .cs-meta--row {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-md);
+  }
+
+  /* Five items in two columns: the outcome takes the last row whole */
+  .cs-meta__item--outcome {
+    grid-column: 1 / -1;
+  }
+
+  /* One column on phones, a size down, so the summary stays a quick read */
+  .cs-tldr {
+    grid-template-columns: 1fr;
+    gap: var(--space-2xs);
+    padding: var(--pad-card-sm);
+  }
+
+  .cs-tldr__val {
+    font-size: var(--text-base);
+  }
+
+  .cs-tldr__val + .cs-tldr__key {
+    margin-top: var(--space-sm);
+  }
+
+  .cs-project-nav {
+    grid-template-columns: 1fr;
+  }
+
+  /* Stacked full width, both cards read the same way round */
+  .cs-next-card--next {
+    flex-direction: row;
+    text-align: left;
+  }
+}
+
+/* Printing: nothing waits for a scroll reveal, the floating cards sit flat,
+   and the loader, WebGL canvas and cursor stay off the paper. !important
+   beats the floating cards' inline transforms. */
+@media print {
+  [data-reveal],
+  [data-stagger] > *,
+  .is-floating {
+    opacity: 1 !important;
+    transform: none !important;
+    visibility: visible !important;
+  }
+
+  .site-loader,
+  canvas.webgl,
+  .cursor {
+    display: none !important;
+  }
+}
+
+/* ============================================================
+   Flat cards — no stroke, no drop shadow. The "shadow" was the
+   top-to-bottom panel gradient; flatten it to a solid fill.
+   (containers.css then turns every card into glass: its fill, frost
+   and silver rim win over these.)
+   ============================================================ */
+.cs-card,
+.cs-metric-card,
+.cs-quote-card,
+.cs-opportunity-card {
+  border: none;
+  box-shadow: none;
+  background: var(--panel-grad-top);
+}
+
+.cs-card:hover,
+.cs-metric-card:hover,
+.cs-quote-card:hover,
+.cs-opportunity-card:hover {
+  border-color: transparent;
+}
+
+/* ============================================================
+   Stress-test fixes (Nov 2026)
+   ============================================================ */
+
+/* Version timeline: it was a sideways scroller of fixed 240px tracks, so
+   in the ~700px column (tablet, and laptops beside the contents rail) the
+   fourth version — "What we shipped" — sat out of view, and a three-item
+   timeline left an empty fourth track at wide sizes. Now the tracks share
+   the column equally, whatever their count, and four tracks fold into a
+   2 × 2 grid where the column is too narrow for four. */
+.cs-timeline {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  row-gap: var(--space-md);
+  overflow: visible;
+}
+
+.cs-timeline__item {
+  width: auto;
+  min-width: 0;
+}
+
+@media (max-width: 1279px) {
+  .cs-timeline:has(> :nth-child(4)) {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .cs-timeline,
+  .cs-timeline:has(> :nth-child(4)) {
+    grid-auto-flow: row;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
+  }
+}
+
+/* Flow strip: 6–7 step cards in a sideways scroller, clipped mid-card
+   ("Money in, money o…") with nothing saying it scrolls. Lay every step
+   out in a grid instead, numbered so the order still reads without the
+   arrows: three across for six steps, four across for seven, two on
+   phones. */
+.cs-flow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-xs);
+  overflow: visible;
+  counter-reset: flow-step;
+}
+
+.cs-flow:has(> :nth-child(13)) {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.cs-flow__connector {
+  display: none;
+}
+
+.cs-flow__node {
+  min-width: 0;
+  padding: var(--space-sm);
+  text-align: left;
+  counter-increment: flow-step;
+}
+
+.cs-flow__node::before {
+  content: counter(flow-step, decimal-leading-zero) " →";
+  display: block;
+  margin-bottom: var(--space-2xs);
+  font-size: var(--text-overline);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-caps);
+  color: var(--text-muted);
+}
+
+.cs-flow__node:last-child::before {
+  content: counter(flow-step, decimal-leading-zero);
+}
+
+@media (max-width: 767px) {
+  .cs-flow,
+  .cs-flow:has(> :nth-child(13)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* "Real limits…" goes straight from its heading into item 01 (no
+   subtitle), which left the number ~30px under the title while every other
+   section has a subtitle's worth of air there. */
+.cs-section-title + .cs-challenge {
+  margin-top: var(--space-xl);
+}
+
+/* Previous / next row: the same centred card column as the "Let's have a
+   word?" panel under it (site.css, .closing-panel), so the closing block
+   shares one pair of edges instead of three. */
+@media (min-width: 768px) {
+  .cs-project-nav {
+    width: min(100% - var(--gutter) * 2, 86vw, 887px);
+    margin-inline: auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cs-project-nav {
+    width: min(100% - var(--gutter) * 2, 887px);
+  }
+}
+
+@media (min-width: 1280px) {
+  .cs-project-nav {
+    width: min(100% - var(--gutter) * 2, max(887px, 61.59vw), 1030px);
+  }
+}
+
+/* ===== Phone screens in visual slots (2026-12-05; revised twice after audits) =====
+   A filled slot (.cs-shots) keeps the placeholder panel as its backdrop,
+   drops the glyph and the fixed aspect ratio, and lays out one to three
+   phone-framed screens (720x1600 stills or recordings, status bar included).
+
+   - A phone is sized from its width but never taller than the viewport
+     (--phone-fit), so a whole recording can be watched at once.
+   - The media box keeps the screen's own aspect ratio: nothing is cropped.
+   - A recording is a lazy poster image with the video laid over it, so a
+     still shows before the clip loads and when JavaScript is off.
+   - Each phone has a caption row; recordings get a pause/play button there.
+   - The group is centred with auto margins, not justify-content, so that
+     when a row overflows on a small screen it starts at phone one and can
+     be scrolled (centring would push phone one out of reach). */
+.cs-visual.cs-shots,
+.cs-solution-block__visual.cs-shots {
+  --phone-fit: max(200px, calc((100vh - 170px) * 0.43));
+  aspect-ratio: auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: clamp(14px, 3vw, 32px);
+  padding: clamp(20px, 4vw, 44px) clamp(16px, 3vw, 36px) clamp(16px, 3vw, 28px);
+}
+
+@supports (height: 100svh) {
+  .cs-visual.cs-shots,
+  .cs-solution-block__visual.cs-shots {
+    --phone-fit: max(200px, calc((100svh - 170px) * 0.43));
+  }
+}
+
+.cs-visual.cs-shots::after,
+.cs-solution-block__visual.cs-shots::after {
+  content: none;
+}
+
+.cs-phone {
+  /* the frame below is drawn in cqi (1% of this phone's width), so the
+     bezel, rim, buttons and camera scale with the phone */
+  container-type: inline-size;
+  margin: 0;
+  min-width: 0;
+  flex: 0 1 min(340px, var(--phone-fit));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.cs-shots > .cs-phone:first-child { margin-left: auto; }
+.cs-shots > .cs-phone:last-child { margin-right: auto; }
+
+.cs-shots--2 .cs-phone { flex-basis: min(300px, var(--phone-fit)); }
+.cs-shots--3 .cs-phone { flex-basis: min(260px, var(--phone-fit)); }
+
+/* Device frame (2026-12-06): a dark metal rim, a black bezel, side buttons
+   (volume rocker on the left, power on the right) and a punch-hole camera
+   in the status bar. The rim is this element's background; the bezel is a
+   spread shadow on the screen inside it. */
+.cs-phone__screen {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 3.6cqi;
+  border: 0;
+  border-radius: 13cqi;
+  background: linear-gradient(150deg, #5b5b63 0%, #232327 22%, #161619 50%, #2a2a2f 78%, #6a6a72 100%);
+  box-shadow:
+    inset 0 0 0 0.35cqi rgba(255, 255, 255, 0.14),
+    0 24px 50px rgba(0, 0, 0, 0.45),
+    0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Volume up and down (the second key is the shadow copy), then power. */
+.cs-phone__screen::before,
+.cs-phone__screen::after {
+  content: "";
+  position: absolute;
+  width: 1.1cqi;
+  border-radius: 1cqi;
+  background: linear-gradient(90deg, #6d6d75, #2b2b30 60%, #45454c);
+}
+
+.cs-phone__screen::before {
+  left: -0.9cqi;
+  top: 19%;
+  height: 7.5%;
+  box-shadow: 0 calc(7.5cqi * 2.2 + 2.5cqi) 0 0 #3a3a40;
+}
+
+.cs-phone__screen::after {
+  right: -0.9cqi;
+  top: 25%;
+  height: 11%;
+}
+
+/* Dark until the image arrives, so a slow connection never flashes white. */
+.cs-phone__media {
+  position: relative;
+  display: block;
+  aspect-ratio: 720 / 1600;
+  overflow: hidden;
+  border-radius: 9.6cqi;
+  background: #17171a;
+  box-shadow: 0 0 0 2.6cqi #050506;
+}
+
+/* the punch-hole camera, centred in the status bar */
+.cs-phone__media::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: 2.05%;
+  left: 50%;
+  width: 3.4cqi;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #3b4250 0 18%, #0b0c10 45%, #000 70%);
+  box-shadow: 0 0 0 0.3cqi rgba(255, 255, 255, 0.06);
+}
+
+.cs-phone__media img,
+.cs-phone__media video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cs-phone__media video {
+  position: absolute;
+  inset: 0;
+}
+
+.cs-phone__cap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: 100%;
+  font-size: var(--text-caption);
+  line-height: 1.35;
+  color: var(--text-soft);
+  text-align: center;
+}
+
+.cs-phone__toggle {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background: var(--surface-strong);
+  color: var(--text);
+  cursor: pointer;
+}
+
+/* The author display above would otherwise win over the hidden attribute. */
+.cs-phone__toggle[hidden] { display: none; }
+
+.cs-phone__toggle:hover { border-color: var(--text-soft); }
+
+.cs-phone__toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Pause icon (two bars) while playing; play triangle when paused. */
+.cs-phone__icon {
+  width: 9px;
+  height: 10px;
+  background:
+    linear-gradient(currentColor, currentColor) left / 3px 100% no-repeat,
+    linear-gradient(currentColor, currentColor) right / 3px 100% no-repeat;
+}
+
+.cs-phone__toggle.is-paused .cs-phone__icon {
+  width: 0;
+  height: 0;
+  margin-left: 2px;
+  background: none;
+  border-style: solid;
+  border-width: 5.5px 0 5.5px 9px;
+  border-color: transparent transparent transparent currentColor;
+}
+
+/* One line under a section subtitle that says how the media was made. */
+.cs-media-note {
+  max-width: var(--measure);
+  margin: calc(var(--space-lg) * -1) 0 var(--space-xl);
+  font-size: var(--text-caption);
+  line-height: var(--leading-body);
+  color: var(--text-muted);
+}
+
+/* ----- Zoomed variant (.cs-shots--zoom) -----
+   For a slot about one part of the screen: bigger phones cropped by the
+   panel, fading into its backdrop (a mask, so the glow and grain show
+   through). Top focus by default; .cs-phone--focus-bottom shows the lower
+   part instead. The caption sits over the faded edge. The full screens appear
+   in the Core Flows recordings above. */
+.cs-visual.cs-shots--zoom,
+.cs-solution-block__visual.cs-shots--zoom {
+  container-type: size;
+  aspect-ratio: 16 / 11;
+  overflow: hidden;
+  align-items: stretch;
+  padding-bottom: 0;
+}
+
+.cs-shots--zoom .cs-phone {
+  position: relative;
+  flex: 0 1 330px;
+  justify-content: flex-start;
+}
+
+.cs-shots--zoom .cs-phone__screen {
+  flex: none;
+  -webkit-mask-image: linear-gradient(180deg, #000 0, #000 46cqh, transparent 86cqh);
+  mask-image: linear-gradient(180deg, #000 0, #000 46cqh, transparent 86cqh);
+}
+
+.cs-shots--zoom .cs-phone__cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(14px, 4cqh, 26px);
+  z-index: 1;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8);
+}
+
+/* sits on the panel's bottom edge (a little above it) and overflows at the top */
+.cs-shots--zoom .cs-phone--focus-bottom {
+  align-self: flex-end;
+  margin-bottom: 5cqh;
+}
+
+.cs-shots--zoom .cs-phone--focus-bottom .cs-phone__screen {
+  -webkit-mask-image: linear-gradient(0deg, #000 0, #000 46cqh, transparent 86cqh);
+  mask-image: linear-gradient(0deg, #000 0, #000 46cqh, transparent 86cqh);
+}
+
+.cs-shots--zoom .cs-phone--focus-bottom .cs-phone__cap {
+  top: calc(100% + 5cqh - 100cqh + clamp(14px, 4cqh, 26px));
+  bottom: auto;
+}
+
+@media (max-width: 820px) {
+  /* Two or three screens become a swipeable row instead of shrinking. */
+  .cs-shots.cs-shots--2,
+  .cs-shots.cs-shots--3 {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: clamp(16px, 3vw, 36px);
+    scrollbar-width: none;
+  }
+
+  .cs-shots.cs-shots--2::-webkit-scrollbar,
+  .cs-shots.cs-shots--3::-webkit-scrollbar { display: none; }
+
+  .cs-shots.cs-shots--2 .cs-phone,
+  .cs-shots.cs-shots--3 .cs-phone {
+    flex: 0 0 min(68%, 320px, var(--phone-fit));
+    scroll-snap-align: center;
+  }
+
+  /* A pair fits side by side on a tablet without scrolling. */
+  .cs-shots.cs-shots--2 .cs-phone { flex-basis: min(68%, 300px, var(--phone-fit)); }
+
+  .cs-shots.cs-shots--1 .cs-phone { flex-basis: min(78%, 360px, var(--phone-fit)); }
+
+  .cs-visual.cs-shots--zoom,
+  .cs-solution-block__visual.cs-shots--zoom { aspect-ratio: 4 / 5; }
+
+  .cs-shots.cs-shots--zoom .cs-phone { flex: 0 0 min(72%, 300px); }
+}
+

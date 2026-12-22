@@ -5,44 +5,50 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Siddharth is a product designer crafting premium AI-first digital experiences, from voice tools and workflow systems to thoughtful product interfaces."
+      content="Siddharth Singawne is a design engineer building fintech products and design systems: options trading, onboarding, the home screen and the Arc design system."
     />
     <meta name="theme-color" content="#050505" />
-    <title>Siddharth | Product Designer for AI Experiences</title>
+    <title>Siddharth Singawne · Design Engineer</title>
     <link
       rel="icon"
       type="image/svg+xml"
-      href="./assets/favicons/fav-light.svg"
+      href="/assets/favicons/fav-light.svg"
       media="(prefers-color-scheme: light)"
     />
     <link
       rel="icon"
       type="image/svg+xml"
-      href="./assets/favicons/fav-dark.svg"
+      href="/assets/favicons/fav-dark.svg"
       media="(prefers-color-scheme: dark)"
     />
-    <link rel="icon" type="image/svg+xml" href="./assets/favicons/fav-dark.svg" />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicons/fav-dark.svg" />
     <script>
-      (function () {
-        try {
-          var stored = localStorage.getItem("theme");
-          var theme =
-            stored === "light" || stored === "dark"
-              ? stored
-              : window.matchMedia("(prefers-color-scheme: light)").matches
-                ? "light"
-                : "dark";
-          document.documentElement.setAttribute("data-theme", theme);
-        } catch (e) {
-          document.documentElement.setAttribute("data-theme", "dark");
-        }
-      })();
-      /* Decide the loader's fate before first paint, so a repeat visit
-         never flashes the panel. is-loading also gates the page's
+      /* Decide the loader's fate before first paint: it plays on every
+         fresh load and refresh, and is skipped only when arriving through
+         one of our own links (the page transition covers that) or under
+         reduced motion. is-loading also gates the page's
          reveal animations so they do not play behind it. */
+      /* js: the reveal styles may hide content before the module runs.
+         is-intro: the page stays hidden until the particle entrance.
+         Watchdog: if the scripts never start (network error, very old
+         browser), show the plain page after 8s instead of a blank one.
+         scrollRestoration: the entrance always starts at the top. */
+      document.documentElement.classList.add("js", "is-intro");
+      setTimeout(function () {
+        if (!window.__sidBooted) document.documentElement.classList.remove("js", "is-intro", "pt-enter");
+      }, 8000);
+      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
       (function () {
         try {
-          var seen = sessionStorage.getItem("sid:loaded") === "1";
+          /* Arriving through one of our own links: cover the page from the
+             first frame; the page transition lifts this sheet away. */
+          var viaLink = sessionStorage.getItem("sid:pt") === "1";
+          if (viaLink) {
+            sessionStorage.removeItem("sid:pt");
+            if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+              document.documentElement.classList.add("pt-enter");
+          }
+          var seen = viaLink;
           var still = window.matchMedia("(prefers-reduced-motion: reduce)")
             .matches;
           document.documentElement.classList.add(
@@ -57,7 +63,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="preload"
-      href="./assets/fonts/tiempos/TiemposHeadline-Bold.otf"
+      href="/assets/fonts/tiempos/TiemposHeadline-Regular.otf"
       as="font"
       type="font/otf"
       crossorigin
@@ -65,17 +71,22 @@
     <link
       rel="preload"
       as="style"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700&display=swap"
       onload="this.onload=null;this.rel='stylesheet'"
     />
     <noscript>
       <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700&display=swap"
         rel="stylesheet"
       />
     </noscript>
-    <link rel="stylesheet" href="styles.css?v=123" />
-    <script defer src="script.js?v=42"></script>
+    <!-- Paint dark from the very first frame (before any stylesheet) -->
+    <style>html{background:#050505;color-scheme:dark}</style>
+    <link rel="stylesheet" href="/src/styles/site.css" />
+    <link rel="stylesheet" href="/src/styles/cursor.css" />
+    <link rel="stylesheet" href="/src/styles/engine.css" />
+    <link rel="stylesheet" href="/src/styles/containers.css" />
+    <script type="module" src="/src/main.js"></script>
     <!-- Microsoft Clarity -->
     <script type="text/javascript">
       (function(c,l,a,r,i,t,y){
@@ -89,50 +100,43 @@
   <body>
     <a class="skip-link" href="#top">Skip to content</a>
     <div class="site-loader" data-loader aria-hidden="true">
-      <div class="site-loader__mark">
-        <img class="site-loader__logo" src="./assets/Sid-logo.svg" alt="" />
-      </div>
       <p class="site-loader__count">
         <span data-loader-num>0</span><span class="site-loader__pct">%</span>
       </p>
     </div>
-    <canvas id="code-rain" aria-hidden="true"></canvas>
+    <canvas class="webgl" aria-hidden="true"></canvas>
     <div class="site-shell">
       <header class="site-header">
         <nav class="floating-nav glass-panel" aria-label="Primary navigation">
-          <a class="nav-logo" href="/" aria-label="Siddharth home">
-            <img class="logo-mark" src="./assets/Sid-logo.svg" alt="Siddharth logo" />
+          <a class="nav-logo" data-cursor="64" href="/" aria-label="Siddharth home">
+            <img class="logo-mark" src="/assets/Sid-logo.svg" alt="Siddharth logo" width="53" height="44" />
           </a>
           <div class="nav-links">
-            <a href="/work"><span data-text="Work">Work</span></a>
-            <a href="/highlights"><span data-text="Highlights">Highlights</span></a>
-            <a href="/about"><span data-text="About">About</span></a>
-            <a href="https://drive.google.com/file/d/1tf4_a-trdSXjQFLbAFXDJW-W_ELM4SUa/view?usp=drive_link" target="_blank" rel="noopener"><span data-text="Resume">Resume</span></a>
+            <a data-slot="nav-link" data-cursor="56" href="/work"><span data-text="Work">Work</span></a>
+            <a data-slot="nav-link" data-cursor="56" href="/highlights"><span data-text="Highlights">Highlights</span></a>
+            <a data-slot="nav-link" data-cursor="56" href="/about"><span data-text="About">About</span></a>
+            <a data-slot="nav-link" data-cursor="56" href="https://drive.google.com/file/d/1tf4_a-trdSXjQFLbAFXDJW-W_ELM4SUa/view?usp=drive_link" target="_blank" rel="noopener noreferrer"><span data-text="Resume">Resume</span></a>
           </div>
           <div class="nav-actions">
-            <button class="theme-toggle" type="button" aria-label="Switch to light theme">
-              <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5" />
-                <path
-                  d="M12 2.5V5M12 19v2.5M21.5 12H19M5 12H2.5M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8M18.7 18.7l-1.8-1.8M7.1 7.1L5.3 5.3"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                />
-              </svg>
-              <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path
-                  d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linejoin="round"
-                />
+            <button class="sound-toggle" data-cursor="48" type="button" data-sound-toggle data-sound="swoosh" aria-label="Turn sound off" aria-pressed="false">
+              <svg data-muted="false" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <mask id="sound-mask">
+                  <rect width="24" height="24" fill="white" />
+                  <path class="sound-slash" d="M2 2 22 22" pathLength="1" stroke="black" stroke-width="4" />
+                </mask>
+                <g mask="url(#sound-mask)">
+                  <path class="sound-speaker" d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" />
+                  <path class="sound-wave sound-wave-inner" d="M16 9a5 5 0 0 1 0 6" />
+                  <path class="sound-wave sound-wave-outer" d="M19.364 18.364a9 9 0 0 0 0-12.728" />
+                </g>
+                <path class="sound-slash" d="M2 2 22 22" pathLength="1" />
               </svg>
             </button>
-            <a class="button button-primary nav-cta magnetic" href="/contact">Get in touch</a>
+            <a class="button button-primary nav-cta magnetic" data-slot="button" href="/contact">Get in touch</a>
           <button
             class="nav-toggle"
             type="button"
+            data-slot="drawer-trigger"
             aria-expanded="false"
             aria-controls="mobile-drawer"
             aria-label="Open navigation menu"
@@ -185,10 +189,26 @@
         </nav>
         <div class="mobile-drawer-shell" id="mobile-drawer">
           <div class="mobile-drawer glass-panel">
-            <a class="mobile-drawer-link" href="/work">Work</a>
-            <a class="mobile-drawer-link" href="/highlights">Highlights</a>
-            <a class="mobile-drawer-link" href="/about">About</a>
-            <a class="mobile-drawer-link" href="https://drive.google.com/file/d/1tf4_a-trdSXjQFLbAFXDJW-W_ELM4SUa/view?usp=drive_link" target="_blank" rel="noopener">Resume</a>
+            <a class="mobile-drawer-link" data-slot="drawer-link" href="/work">Work</a>
+            <a class="mobile-drawer-link" data-slot="drawer-link" href="/highlights">Highlights</a>
+            <a class="mobile-drawer-link" data-slot="drawer-link" href="/about">About</a>
+            <a class="mobile-drawer-link" data-slot="drawer-link" href="https://drive.google.com/file/d/1tf4_a-trdSXjQFLbAFXDJW-W_ELM4SUa/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Resume</a>
+            <button class="mobile-drawer-copy copy-button" data-sound="copy" type="button" data-copy="siddharthsingawne@gmail.com" aria-label="Copy email to clipboard">
+              <span class="mobile-drawer-copy-text">
+                <span class="copy-text" data-idle="Copy email" data-done="Email copied">Copy email</span>
+                <span class="mobile-drawer-copy-address">siddharthsingawne@gmail.com</span>
+              </span>
+              <span class="mobile-drawer-copy-icon" aria-hidden="true">
+                <svg class="copy-icon copy-icon-default" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666" />
+                  <path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1" />
+                </svg>
+                <svg class="copy-icon copy-icon-check" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12l5 5l10 -10" />
+                </svg>
+              </span>
+              <span class="sr-only copy-live" aria-live="polite"></span>
+            </button>
             <a class="button button-primary mobile-drawer-cta" href="/contact">Get in touch</a>
           </div>
         </div>
@@ -196,40 +216,62 @@
       <div class="mobile-drawer-backdrop" aria-hidden="true"></div>
 
       <main id="top" tabindex="-1">
-        <section class="section hero" data-reveal>
-          <div class="hero-backdrop" aria-hidden="true"></div>
-          <div class="hero-rays" data-side-rays aria-hidden="true"></div>
-          <div class="hero-cursor" aria-hidden="true">
-            <img class="hero-cursor-icon" src="./assets/blue_cursor.svg" alt="" />
-            <span class="hero-cursor-tag">You</span>
-          </div>
+        <section class="section hero" id="hero">
           <div class="hero-copy">
-            <h1>Creating artifacts imbued with shared <br />understanding, legible to users.</h1>
+            <!-- Who, before the poetic line. Not .eyebrow: depthGauge.js reads
+                 each section's .eyebrow as its depth label, and the hero
+                 should keep inheriting "Above the surface". -->
+            <p class="hero-eyebrow"><span>Siddharth Singawne</span> <span class="hero-eyebrow-dot" aria-hidden="true">&middot;</span> <span>Design Engineer</span></p>
+            <h1 data-split="heading">Creating artifacts imbued with shared <br />understanding, legible to users.</h1>
           </div>
-          <div class="hero-visual" data-water>
-            <img
-              class="hero-iceberg"
-              src="./assets/iceberg-dark.webp?v=1"
-              alt=""
-              aria-hidden="true"
-              width="1039"
-              height="407"
-              fetchpriority="high"
-              decoding="async"
-            />
+          <div class="hero-visual">
+            <!-- The hero scene, "launch from the sea": the particles are drawn
+                 exactly over this picture (config: sections.hero.anchor), which
+                 spans the hero behind the copy; upright phones get a tall
+                 version. It lives in here so that upright screens can place it
+                 from the end of the headline (site.css: .hero-launch). Painted by scripts/paint-hero-launch.py. -->
+            <picture>
+              <source media="(max-aspect-ratio: 9/10) and (max-width: 600px)" srcset="/assets/hero-launch-tall.webp" width="900" height="1500" />
+              <img
+                class="hero-launch"
+                src="/assets/hero-launch.webp"
+                alt=""
+                aria-hidden="true"
+                width="2600"
+                height="900"
+                fetchpriority="high"
+                decoding="async"
+              />
+            </picture>
+            <!-- The gap under the headline, where the scene's sea and cloud
+                 bank show through -->
+            <span class="hero-scene-spacer" aria-hidden="true"></span>
+            <!-- Proof, from numbers already on the page (the project stats
+                 and the About cards), under the gap. -->
+            <ul class="hero-proof" aria-label="Selected results">
+              <li><strong>5+ yrs</strong> fintech &amp; healthtech</li>
+              <li><strong>228K+</strong> orders via Strategy Builder</li>
+              <li><strong>90%</strong> token adoption &middot; Arc</li>
+              <li><strong>41%</strong> shorter onboarding</li>
+            </ul>
           </div>
         </section>
 
-        <section class="section work-section" id="work" data-reveal>
+        <!-- space between sections: the particles dissolve into dust here and gather into the next section's shape -->
+
+        <div class="particle-gap" id="gap-work" aria-hidden="true"></div>
+
+        <section class="section work-section" id="work">
           <div class="section-heading work-heading">
-            <p class="eyebrow">Above the surface</p>
-            <h2>Featured work</h2>
+            <p class="eyebrow">Case studies &middot; Upstox</p>
+            <h2 data-split="heading">Featured work</h2>
           </div>
 
           <div class="project-stack">
             <article class="project-card" style="--card-index: 1">
               <div class="project-inner">
                 <div class="project-copy">
+                  <p class="project-label">Upstox · Options trading</p>
                   <h3>Options Strategy Builder</h3>
                   <p>A place inside Upstox where options traders can build a strategy, see the risk, and place the order without opening a second app.</p>
                   <div class="project-stats">
@@ -240,7 +282,15 @@
                 </div>
                 <div class="project-image">
                   <div class="image-placeholder image-placeholder--media">
-                    <img class="placeholder-media" src="./assets/covers/Strategy.webp?v=2" alt="Options Strategy Builder preview" loading="lazy" decoding="async" onerror="this.style.display='none'" />
+                    <!-- Covers are 16:10 cropped into a square frame (object-fit:
+                         cover), so the drawn width is ~1.6x the frame: sizes
+                         says that width, so the browser fetches a file sharp
+                         enough for the crop. Phones get a square crop made
+                         around the Payoff chart instead of the centre cut. -->
+                    <picture>
+                      <source media="(max-width: 820px)" srcset="/assets/covers/Strategy-mobile.webp 800w" sizes="calc(100vw - 76px)" width="800" height="800" />
+                      <img class="placeholder-media" src="/assets/covers/Strategy.webp?v=2" srcset="/assets/covers/Strategy-800.webp 800w, /assets/covers/Strategy-1200.webp 1200w, /assets/covers/Strategy.webp?v=2 1800w" sizes="(max-width: 820px) calc(160vw - 120px), min(69vw, 936px)" width="1800" height="1124" alt="Options Strategy Builder preview" loading="lazy" decoding="async" onerror="this.style.display='none'" />
+                    </picture>
                   </div>
                 </div>
               </div>
@@ -249,8 +299,9 @@
             <article class="project-card" style="--card-index: 2">
               <div class="project-inner">
                 <div class="project-copy">
+                  <p class="project-label">Upstox · Home screen</p>
                   <h3>Homepage Reimagined</h3>
-                  <p>Rebuilding the Upstox home screen after it had quietly turned into a parking lot for every feature launch of the year.</p>
+                  <p>Rebuilding the Upstox home screen after it had quietly turned into a parking lot for eighteen months of feature launches.</p>
                   <div class="project-stats">
                     <div class="stat-chip"><span class="stat-value">3&times; <span class="stat-arrow" aria-hidden="true">&#9650;</span><span class="sr-only"> increase</span></span><span class="stat-label">Impressions after the redesign</span></div>
                     <div class="stat-chip"><span class="stat-value">2.3&times; <span class="stat-arrow" aria-hidden="true">&#9650;</span><span class="sr-only"> increase</span></span><span class="stat-label">Order conversions from Home</span></div>
@@ -259,7 +310,7 @@
                 </div>
                 <div class="project-image">
                   <div class="image-placeholder image-placeholder--media">
-                    <img class="placeholder-media" src="./assets/covers/Home%20page.webp?v=2" alt="Homepage Reimagined preview" loading="lazy" decoding="async" onerror="this.style.display='none'" />
+                    <img class="placeholder-media" src="/assets/covers/Home%20page.webp?v=2" srcset="/assets/covers/Home%20page-800.webp 800w, /assets/covers/Home%20page-1200.webp 1200w, /assets/covers/Home%20page.webp?v=2 1800w" sizes="(max-width: 820px) calc(160vw - 120px), min(69vw, 936px)" width="1800" height="1124" alt="Homepage Reimagined preview" loading="lazy" decoding="async" onerror="this.style.display='none'" />
                   </div>
                 </div>
               </div>
@@ -268,6 +319,7 @@
             <article class="project-card" style="--card-index: 3">
               <div class="project-inner">
                 <div class="project-copy">
+                  <p class="project-label">Upstox · Design system</p>
                   <h3>Arc Design System</h3>
                   <p>Upstox&apos;s cross-platform design system. Started when the same button was shipping in five slightly different shapes and designers were fighting the system instead of using it.</p>
                   <div class="project-stats">
@@ -278,7 +330,7 @@
                 </div>
                 <div class="project-image">
                   <div class="image-placeholder image-placeholder--media">
-                    <img class="placeholder-media" src="./assets/covers/DS.webp?v=2" alt="Arc Design System preview" loading="lazy" decoding="async" onerror="this.style.display='none'" />
+                    <img class="placeholder-media" src="/assets/covers/DS.webp?v=2" width="1169" height="730" alt="Arc Design System preview" loading="lazy" decoding="async" onerror="this.style.display='none'" />
                   </div>
                 </div>
               </div>
@@ -287,6 +339,7 @@
             <article class="project-card" style="--card-index: 4">
               <div class="project-inner">
                 <div class="project-copy">
+                  <p class="project-label">Upstox · Onboarding</p>
                   <h3>Simplifying Account Opening</h3>
                   <p>The account opening flow was 24 screens. We got it to 16 without dropping a single compliance check.</p>
                   <div class="project-stats">
@@ -297,7 +350,7 @@
                 </div>
                 <div class="project-image">
                   <div class="image-placeholder image-placeholder--media">
-                    <img class="placeholder-media" src="./assets/covers/Account%20opening.webp?v=2" alt="Simplifying Account Opening preview" loading="lazy" decoding="async" onerror="this.style.display='none'" />
+                    <img class="placeholder-media" src="/assets/covers/Account%20opening.webp?v=2" srcset="/assets/covers/Account%20opening-800.webp 800w, /assets/covers/Account%20opening-1200.webp 1200w, /assets/covers/Account%20opening.webp?v=2 1800w" sizes="(max-width: 820px) calc(160vw - 120px), min(69vw, 936px)" width="1800" height="1124" alt="Simplifying Account Opening preview" loading="lazy" decoding="async" onerror="this.style.display='none'" />
                   </div>
                 </div>
               </div>
@@ -306,85 +359,102 @@
           </div>
         </section>
 
-        <section class="section" id="highlights" data-reveal>
+        <!-- space between sections: the particles dissolve into dust here and gather into the next section's shape -->
+
+        <div class="particle-gap" id="gap-highlights" aria-hidden="true"></div>
+
+        <section class="section" id="highlights">
           <div class="section-heading">
-            <p class="eyebrow">At the waterline</p>
-            <h2>Other Noteworthy Highlights</h2>
-            <p class="section-text">A few more things worth showing: a side project and some design-system tooling I built along the way.</p>
+            <p class="eyebrow">Side projects &amp; wins</p>
+            <h2 data-split="heading">A few other highlights</h2>
           </div>
 
           <div class="bento-grid" data-stagger>
-            <div class="bento-item">
-              <div class="bento-placeholder bento-placeholder--video">
-                <video class="bento-video" muted loop playsinline preload="metadata" poster="./assets/covers/tally-poster.webp?v=2">
-                  <source src="./assets/covers/tally-app.mp4?v=3" type="video/mp4" />
-                </video>
-              </div>
-              <div class="bento-caption">
-                <span class="bento-tag">Reimagined tally counter app</span>
-                <span class="bento-name">Beyond the Counter</span>
-                <span class="bento-desc">A habit-first spiritual companion built around dhikr, prayer, and calm.</span>
-              </div>
-            </div>
-            <div class="bento-item">
+            <div class="bento-item bento-tile--a" role="group" aria-labelledby="hl-tokens">
               <div class="bento-placeholder bento-placeholder--fill bento-placeholder--letterbox">
-                <video class="bento-media" muted loop playsinline preload="metadata" poster="./assets/covers/arclens-poster.webp?v=3">
-                  <source src="./assets/covers/arclens.mp4?v=3" type="video/mp4" />
+                <video class="bento-media" aria-hidden="true" muted loop playsinline preload="metadata" poster="/assets/covers/arclens-poster.webp?v=3">
+                  <source src="/assets/covers/arclens.mp4?v=3" type="video/mp4" />
                 </video>
               </div>
               <div class="bento-caption">
-                <span class="bento-tag">Design System &middot; Tooling</span>
-                <span class="bento-name">Token Visualiser</span>
-                <span class="bento-desc">A dashboard to see every design-system token, where it&apos;s used, and exactly which foreground-on-background pairings fail contrast.</span>
+                <span class="bento-name" id="hl-tokens">Arc Lens</span>
+                <span class="bento-desc">A token visualiser: every design-system token, where it&apos;s used, and exactly which foreground-on-background pairings fail contrast.</span>
               </div>
             </div>
-            <div class="bento-item">
-              <div class="bento-placeholder bento-placeholder--fill">
-                <video class="bento-media" muted loop playsinline preload="metadata" poster="./assets/covers/arc-icon-poster.webp?v=4">
-                  <source src="./assets/covers/arc-icon.mp4?v=4" type="video/mp4" />
+            <div class="bento-item bento-tile--b" role="group" aria-labelledby="hl-tally">
+              <!-- The recording comes with its own phone and camera moves (top of the
+                   phone, the count, then the whole phone for the last tap's wave) on
+                   black, so it fills any tile shape. -->
+              <div class="bento-placeholder bento-placeholder--framed">
+                <video class="bento-video" aria-hidden="true" muted loop playsinline preload="metadata" width="720" height="1080" poster="/assets/covers/tally-poster.webp?v=8">
+                  <source src="/assets/covers/tally-app.mp4?v=8" type="video/mp4" />
                 </video>
               </div>
               <div class="bento-caption">
-                <span class="bento-tag">Design System &middot; Figma Plugin</span>
-                <span class="bento-name">Automated Icon Creation</span>
-                <span class="bento-desc">A Figma skill that draws new icons and adds them straight into the design system, on brand and ready to use.</span>
+                <span class="bento-name" id="hl-tally">Tasbih</span>
+                <span class="bento-desc">Beyond the Counter</span>
+              </div>
+            </div>
+            <div class="bento-item bento-item--stat bento-tile--c" role="group" aria-labelledby="hl-orders hl-orders-desc">
+              <div class="bento-placeholder bento-placeholder--fill">
+                <img class="bento-media" src="/assets/covers/Strategy.webp?v=2" width="1800" height="1124" alt="" loading="lazy" decoding="async" />
+              </div>
+              <div class="bento-caption">
+                <span class="bento-stat" id="hl-orders">Figma skill</span>
+                <span class="bento-desc" id="hl-orders-desc">Orders placed through the Options Strategy Builder</span>
+              </div>
+            </div>
+            <div class="bento-item bento-tile--d" role="group" aria-labelledby="hl-icons">
+              <div class="bento-placeholder bento-placeholder--fill">
+                <video class="bento-media" aria-hidden="true" muted loop playsinline preload="metadata" poster="/assets/covers/arc-icon-poster.webp?v=4">
+                  <source src="/assets/covers/arc-icon.mp4?v=4" type="video/mp4" />
+                </video>
+              </div>
+              <div class="bento-caption">
+                <span class="bento-name" id="hl-icons">Automated Icon Creation</span>
+                <span class="bento-desc">A Figma skill that takes a raw icon, fits it to the 20px grid and stroke, binds the colour token, names it and publishes it as a library component.</span>
+              </div>
+            </div>
+            <div class="bento-item bento-item--stat bento-tile--e" role="group" aria-labelledby="hl-tokens-stat hl-tokens-stat-desc">
+              <div class="bento-placeholder bento-placeholder--fill">
+                <img class="bento-media" src="/assets/covers/DS.webp?v=2" width="1169" height="730" alt="" loading="lazy" decoding="async" />
+              </div>
+              <div class="bento-caption">
+                <span class="bento-stat" id="hl-tokens-stat">90%</span>
+                <span class="bento-desc" id="hl-tokens-stat-desc">Token adoption across product teams with Arc</span>
               </div>
             </div>
           </div>
         </section>
 
-        <section class="section about-section" id="about" data-reveal>
+        <!-- space between sections: the particles dissolve into dust here and gather into the next section's shape -->
+
+        <div class="particle-gap" id="gap-about" aria-hidden="true"></div>
+
+        <section class="section about-section" id="about">
           <div class="section-heading">
-            <p class="eyebrow">Beneath the surface</p>
-            <h2>A Bit About Me</h2>
+            <p class="eyebrow">Product designer &middot; Bengaluru</p>
+            <h2 data-split="heading">A bit about me</h2>
           </div>
 
           <div class="about-layout">
             <div class="about-copy glass-panel">
-              <h3>Hello, I&apos;m Siddharth!</h3>
+              <h3 data-split="heading">Hello, I&rsquo;m Siddharth!</h3>
               <p>
-                I&apos;m a product designer based in Bengaluru, India and I am
-                constantly looking for ground-breaking solutions to issues that
-                arise in daily life. In my work, I spend most of my time coming
-                up with innovative solutions to user problems. (That&apos;s not
-                entirely true, I just enjoy creating fun experiences on digital
-                platforms but let&apos;s keep it professional 🙂).
+                I&rsquo;m a product designer based in Bengaluru. My job title
+                says I solve user problems. My browser history says I mostly
+                want to make the internet more fun.
               </p>
               <p>
                 I stumbled into NIFT Mumbai by accident, and it turned into the
-                thing I love most. Maybe the best things arrive without a plan.
-                What still feels like magic is watching an idea evolve into
-                something real, something people use, rely on, and enjoy.
+                thing I love most. What still feels a bit like magic is watching a
+                rough idea turn into something real that people use, rely on
+                and actually like.
               </p>
               <p>
-                These days, I design for fintech, with a growing focus on
-                scalable design systems and products that balance business goals
-                with genuinely good user experiences.
-              </p>
-              <p>
-                I&apos;m always open to meaningful conversations, full-time
-                opportunities, and freelance projects where there&apos;s a
-                problem worth solving.
+                These days I design for fintech, more and more on design
+                systems, and on products that work for the business without
+                shortchanging the user.
               </p>
             </div>
 
@@ -413,45 +483,45 @@
               <div class="memory-rail">
                 <div class="memory-track">
                   <figure class="memory-card tilt-left">
-                    <div class="memory-photo"><img src="./assets/gallery/mem-1.webp" alt="" loading="lazy" decoding="async" /></div>
+                    <div class="memory-photo"><img src="/assets/gallery/mem-1.webp" srcset="/assets/gallery/mem-1-300.webp 300w, /assets/gallery/mem-1-600.webp 600w, /assets/gallery/mem-1.webp 776w" sizes="(min-width: 1318px) 260px, (min-width: 1000px) calc(22vw - 30px), 190px" width="776" height="1080" alt="Campus spaceframe" loading="lazy" decoding="async" /></div>
                     <figcaption>Campus / Spaceframe</figcaption>
                   </figure>
                   <figure class="memory-card tilt-right">
-                    <div class="memory-photo"><img src="./assets/gallery/mem-2.webp" alt="" loading="lazy" decoding="async" /></div>
+                    <div class="memory-photo"><img src="/assets/gallery/mem-2.webp" srcset="/assets/gallery/mem-2-300.webp 300w, /assets/gallery/mem-2-600.webp 600w" sizes="(min-width: 1318px) 260px, (min-width: 1000px) calc(22vw - 30px), 190px" width="600" height="900" alt="Heritage atrium" loading="lazy" decoding="async" /></div>
                     <figcaption>Heritage Atrium</figcaption>
                   </figure>
                   <figure class="memory-card tilt-left-soft">
-                    <div class="memory-photo"><img src="./assets/gallery/mem-3.webp" alt="" loading="lazy" decoding="async" /></div>
+                    <div class="memory-photo"><img src="/assets/gallery/mem-3.webp" srcset="/assets/gallery/mem-3-300.webp 300w, /assets/gallery/mem-3-600.webp 600w, /assets/gallery/mem-3.webp 1080w" sizes="(min-width: 1318px) 318px, (min-width: 1000px) calc(26.8vw - 37px), 232px" width="1080" height="1080" alt="Taj Palace, Colaba" loading="lazy" decoding="async" /></div>
                     <figcaption>Taj Palace / Colaba</figcaption>
                   </figure>
                   <figure class="memory-card tilt-right-soft">
-                    <div class="memory-photo"><img src="./assets/gallery/mem-4.webp" alt="" loading="lazy" decoding="async" /></div>
+                    <div class="memory-photo"><img src="/assets/gallery/mem-4.webp" srcset="/assets/gallery/mem-4-300.webp 300w, /assets/gallery/mem-4-600.webp 600w, /assets/gallery/mem-4.webp 898w" sizes="(min-width: 1318px) 260px, (min-width: 1000px) calc(22vw - 30px), 190px" width="898" height="1080" alt="Gateway of India" loading="lazy" decoding="async" /></div>
                     <figcaption>Gateway of India</figcaption>
                   </figure>
                   <figure class="memory-card tilt-left">
-                    <div class="memory-photo"><img src="./assets/gallery/mem-5.webp" alt="" loading="lazy" decoding="async" /></div>
+                    <div class="memory-photo"><img src="/assets/gallery/mem-5.webp" srcset="/assets/gallery/mem-5-300.webp 300w, /assets/gallery/mem-5-600.webp 600w, /assets/gallery/mem-5.webp 854w" sizes="(min-width: 1318px) 260px, (min-width: 1000px) calc(22vw - 30px), 190px" width="854" height="1056" alt="Lakeside at dusk" loading="lazy" decoding="async" /></div>
                     <figcaption>Lakeside / Dusk</figcaption>
                   </figure>
                 </div>
                 <div class="memory-track" aria-hidden="true">
                   <figure class="memory-card tilt-left">
-                    <div class="memory-photo"><img src="./assets/gallery/mem-1.webp" alt="" loading="lazy" decoding="async" /></div>
+                    <div class="memory-photo"><img src="/assets/gallery/mem-1.webp" srcset="/assets/gallery/mem-1-300.webp 300w, /assets/gallery/mem-1-600.webp 600w, /assets/gallery/mem-1.webp 776w" sizes="(min-width: 1318px) 260px, (min-width: 1000px) calc(22vw - 30px), 190px" width="776" height="1080" alt="" loading="lazy" decoding="async" /></div>
                     <figcaption>Campus / Spaceframe</figcaption>
                   </figure>
                   <figure class="memory-card tilt-right">
-                    <div class="memory-photo"><img src="./assets/gallery/mem-2.webp" alt="" loading="lazy" decoding="async" /></div>
+                    <div class="memory-photo"><img src="/assets/gallery/mem-2.webp" srcset="/assets/gallery/mem-2-300.webp 300w, /assets/gallery/mem-2-600.webp 600w" sizes="(min-width: 1318px) 260px, (min-width: 1000px) calc(22vw - 30px), 190px" width="600" height="900" alt="" loading="lazy" decoding="async" /></div>
                     <figcaption>Heritage Atrium</figcaption>
                   </figure>
                   <figure class="memory-card tilt-left-soft">
-                    <div class="memory-photo"><img src="./assets/gallery/mem-3.webp" alt="" loading="lazy" decoding="async" /></div>
+                    <div class="memory-photo"><img src="/assets/gallery/mem-3.webp" srcset="/assets/gallery/mem-3-300.webp 300w, /assets/gallery/mem-3-600.webp 600w, /assets/gallery/mem-3.webp 1080w" sizes="(min-width: 1318px) 318px, (min-width: 1000px) calc(26.8vw - 37px), 232px" width="1080" height="1080" alt="" loading="lazy" decoding="async" /></div>
                     <figcaption>Taj Palace / Colaba</figcaption>
                   </figure>
                   <figure class="memory-card tilt-right-soft">
-                    <div class="memory-photo"><img src="./assets/gallery/mem-4.webp" alt="" loading="lazy" decoding="async" /></div>
+                    <div class="memory-photo"><img src="/assets/gallery/mem-4.webp" srcset="/assets/gallery/mem-4-300.webp 300w, /assets/gallery/mem-4-600.webp 600w, /assets/gallery/mem-4.webp 898w" sizes="(min-width: 1318px) 260px, (min-width: 1000px) calc(22vw - 30px), 190px" width="898" height="1080" alt="" loading="lazy" decoding="async" /></div>
                     <figcaption>Gateway of India</figcaption>
                   </figure>
                   <figure class="memory-card tilt-left">
-                    <div class="memory-photo"><img src="./assets/gallery/mem-5.webp" alt="" loading="lazy" decoding="async" /></div>
+                    <div class="memory-photo"><img src="/assets/gallery/mem-5.webp" srcset="/assets/gallery/mem-5-300.webp 300w, /assets/gallery/mem-5-600.webp 600w, /assets/gallery/mem-5.webp 854w" sizes="(min-width: 1318px) 260px, (min-width: 1000px) calc(22vw - 30px), 190px" width="854" height="1056" alt="" loading="lazy" decoding="async" /></div>
                     <figcaption>Lakeside / Dusk</figcaption>
                   </figure>
                 </div>
@@ -461,10 +531,14 @@
 
         </section>
 
-        <section class="section testimonial-section" data-reveal>
+        <!-- space between sections: the particles dissolve into dust here and gather into the next section's shape -->
+
+        <div class="particle-gap" id="gap-soundings" aria-hidden="true"></div>
+
+        <section class="section testimonial-section" id="soundings">
           <div class="section-heading">
-            <p class="eyebrow">Soundings</p>
-            <h2>Perspective on My Work</h2>
+            <p class="eyebrow">From people I&rsquo;ve worked with</p>
+            <h2 data-split="heading">In their words</h2>
           </div>
 
           <div class="testimonial-grid" data-stagger>
@@ -493,25 +567,29 @@
                 teams and consistently focuses on building experiences that are
                 simple, thoughtful, and impactful."
               </p>
-              <span>Mehul Jain (Product Head)</span>
+              <span>Orpheus Almeida (Director - Product Management)</span>
             </article>
           </div>
         </section>
 
-        <section class="section closing-section" id="contact" data-reveal>
+        <!-- space between sections: the particles dissolve into dust here and gather into the next section's shape -->
+
+        <div class="particle-gap" id="gap-contact" aria-hidden="true"></div>
+
+        <section class="section closing-section" id="contact">
           <div class="closing-panel glass-panel">
-            <h2>Let&rsquo;s have a word?</h2>
+            <h2 data-split="heading">Let&rsquo;s have a word?</h2>
             <p>
-              I&rsquo;m open to freelance projects, full-time opportunities, and
-              interesting product challenges. Got a problem worth solving?
-              I&rsquo;d love to hear about it.
+              I&rsquo;m open to freelance work, full-time roles, or just a good
+              product problem. Got one worth solving? I&rsquo;d love to hear
+              about it.
             </p>
             <div class="closing-actions">
-              <a class="button button-primary magnetic" href="mailto:siddharthsingawne@gmail.com">
-                siddharthsingawne@gmail.com
+              <a class="button button-primary magnetic" data-slot="button" href="mailto:siddharthsingawne@gmail.com">
+                siddharthsingawne<wbr>@gmail.com
               </a>
               <button
-                class="button button-icon copy-button"
+                class="button button-icon copy-button" data-cursor="64" data-sound="copy"
                 type="button"
                 data-copy="siddharthsingawne@gmail.com"
                 aria-label="Copy email to clipboard"
@@ -611,8 +689,9 @@
             <span class="footer-arrow" aria-hidden="true"></span>
           </a>
         </div>
-        <p class="footer-note">Designed + Vibe Coded by Siddharth</p>
+        <p class="footer-note">This site uses Microsoft Clarity for anonymous usage analytics.</p>
       </footer>
     </div>
+    <div class="cursor" aria-hidden="true"></div>
   </body>
 </html>
